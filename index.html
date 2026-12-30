@@ -29,6 +29,15 @@ main{max-width:1200px;margin:auto;padding:20px}
 .card p{margin:0;color:var(--mut);font-size:14px}
 .cmd{position:relative;background:var(--code);color:#d6e2ff;border-radius:6px;padding:8px 54px 8px 10px;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all;margin-top:auto}
 .cmd button{position:absolute;top:6px;right:6px;font-size:11px;padding:2px 8px;border-radius:4px;border:1px solid #475569;background:#1e293b;color:#cbd5e1;cursor:pointer}
+select{margin-top:10px;padding:6px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)}
+.rate{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut)}
+.stars{color:#f59e0b;font-size:16px;letter-spacing:1px}
+.card.s5{border-color:#f59e0b}
+p.why{color:var(--fg);font-size:13px;background:rgba(245,158,11,.1);border-radius:6px;padding:4px 8px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 16px;margin-top:14px;font-size:14px}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-size:13px}
+td,th{border-bottom:1px solid var(--bd);padding:4px 8px;text-align:left;vertical-align:top}
 footer{max-width:1200px;margin:auto;padding:20px;color:var(--mut);font-size:12px}
 </style>
 </head>
@@ -36,9 +45,27 @@ footer{max-width:1200px;margin:auto;padding:20px;color:var(--mut);font-size:12px
 <header>
   <h1>🧰 モダン開発ツール カタログ</h1>
   <p>システム開発で使えるツールを、コンテナで気軽に試せる形でまとめました。コマンドは検証用の最小構成です。本番利用時は永続化・認証・バージョン固定を行ってください。</p>
+<details>
+    <summary>📊 評価の見方 と 網羅性（開発工程ごとのカバー状況）</summary>
+    <p><b>★の基準：</b>「定番度 × 導入のしやすさ × 汎用性」を私が総合評価した主観的な目安です。★5=迷ったらまずこれ / ★4=有力 / ★3=用途が合えば / ★2=ニッチ。同じ★の中は掲載順で、順位は参考値です。チームの規模・既存環境で最適解は変わります。</p>
+    <table>
+      <tr><th>工程</th><th>カバー</th><th>備考</th></tr>
+      <tr><td>企画・設計・ドキュメント</td><td>◎</td><td>図・Wiki・API仕様・デザインまで</td></tr>
+      <tr><td>開発環境・API・DB</td><td>○</td><td>言語別のlinter/formatter/IDEは対象外</td></tr>
+      <tr><td>ソース管理・CI/CD</td><td>◎</td><td>SaaS(GitHub Actions等)は対象外</td></tr>
+      <tr><td>テスト</td><td>◎</td><td>単体テストFW(JUnit/pytest等)は言語依存のため除外</td></tr>
+      <tr><td>セキュリティ</td><td>○</td><td>ペネトレ・WAF・コンプライアンス系は薄い</td></tr>
+      <tr><td>インフラ・IaC・K8s</td><td>○</td><td>クラウド固有サービスは対象外</td></tr>
+      <tr><td>監視・運用</td><td>○</td><td>インシデント管理/オンコール(PagerDuty代替)は弱い</td></tr>
+      <tr><td>プロジェクト管理・コミュニケーション</td><td>○</td><td></td></tr>
+      <tr><td>データ・メッセージング・AI</td><td>△</td><td>主要なものに絞った代表例のみ</td></tr>
+    </table>
+    <p>⚠ 「システム開発の全ツールを網羅」したものではなく、<b>コンテナで気軽に試せる主要OSS</b>を厳選した一覧です。</p>
+  </details>
 </header>
 <div class="bar"><div>
   <input id="q" type="search" placeholder="🔍 ツール名・用途で検索（例: テスト, wiki, 監視）">
+  <select id="sort"><option value="rank">おすすめ順</option><option value="list">掲載順(カテゴリ別)</option></select>
   <div class="chips" id="chips"></div>
 </div></div>
 <main>
@@ -146,29 +173,212 @@ const TOOLS = [
 ["Appsmith","AI・ローコード","社内ツール向けローコード開発。","https://docs.appsmith.com/","docker run -d -p 80:80 -v appsmith-stacks:/appsmith-stacks appsmith/appsmith-ce"],
 ["PocketBase","AI・ローコード","1ファイルのバックエンド(DB+認証+API)。","https://pocketbase.io/","docker run -d -p 8090:8090 -v pb:/pb_data ghcr.io/muchobien/pocketbase:latest"],
 ["Supabase","AI・ローコード","Firebase代替のBaaS。(Compose)","https://supabase.com/docs/guides/self-hosting/docker","git clone --depth 1 https://github.com/supabase/supabase && cd supabase/docker && docker compose up -d"],
+// ===== 追加分 =====
+["Hadolint","セキュリティ・品質","Dockerfileのlinter。ベストプラクティス違反を検出。","https://github.com/hadolint/hadolint","docker run --rm -i hadolint/hadolint < Dockerfile"],
+["Checkov","セキュリティ・品質","Terraform/K8s/DockerfileなどIaCの設定ミスを静的検査。","https://www.checkov.io/","docker run --rm -v \"$PWD\":/tf bridgecrew/checkov -d /tf"],
+["Syft / Grype","セキュリティ・品質","Syftでイメージ等のSBOMを生成し、Grypeで脆弱性照合。","https://github.com/anchore/syft","docker run --rm anchore/syft nginx:latest\ndocker run --rm anchore/grype nginx:latest"],
+["Appium","テスト自動化","iOS/Androidアプリ・モバイルWebのUI自動テスト。","https://appium.io/","docker run -d -p 4723:4723 appium/appium"],
+["Gatling","テスト自動化","Scala/Java/Kotlin/JSで書く高性能な負荷テスト。レポートが見やすい。","https://gatling.io/","# 公式のMaven/Gradle/npmテンプレートで実行(コンテナはmaven等で実行)"],
+["Toxiproxy","テスト自動化","遅延・切断などネットワーク障害を再現する障害注入プロキシ。","https://github.com/Shopify/toxiproxy","docker run -d -p 8474:8474 -p 26379:26379 ghcr.io/shopify/toxiproxy"],
+["Schemathesis","テスト自動化","OpenAPI定義からテストケースを自動生成するAPIファジング。","https://schemathesis.readthedocs.io/","docker run --rm schemathesis/schemathesis run https://example.com/openapi.json"],
+["Dagger","ソース管理・CI/CD","CIパイプラインをコードで書き、ローカルとCIで同じ動作にする基盤。","https://dagger.io/","# 公式手順でCLIをインストール後\ndagger call ..."],
+["act","ソース管理・CI/CD","GitHub Actionsをローカル(Docker)で実行して検証。","https://github.com/nektos/act","act -j <job名>   # Docker Desktopが必要"],
+["Argo Workflows","ソース管理・CI/CD","Kubernetes上でコンテナを並列実行するワークフローエンジン。","https://argoproj.github.io/workflows/","kubectl create ns argo && kubectl apply -n argo -f https://github.com/argoproj/argo-workflows/releases/latest/download/install.yaml"],
+["Hoppscotch","API・DB開発","ブラウザで使える軽量APIクライアント(Postman代替)。","https://docs.hoppscotch.io/","docker run -d -p 3000:3000 hoppscotch/hoppscotch  # AIOイメージ。詳細は公式docs"],
+["Bruno","API・DB開発","ファイルベースでGit管理しやすいAPIクライアント(Postman代替)。","https://www.usebruno.com/","docker run --rm -v \"$PWD\":/w -w /w node:22 npx @usebruno/cli run"],
+["Prism (Stoplight)","API・DB開発","OpenAPI定義から即座にモックAPIを起動。フロントとバックの並行開発に。","https://stoplight.io/open-source/prism","docker run --rm -p 4010:4010 -v \"$PWD\":/t stoplight/prism mock -h 0.0.0.0 /t/openapi.yaml"],
+["OpenAPI Generator","API・DB開発","OpenAPI定義からクライアント/サーバーコードを自動生成。","https://openapi-generator.tech/","docker run --rm -v \"$PWD\":/local openapitools/openapi-generator-cli generate -i /local/openapi.yaml -g typescript-fetch -o /local/out"],
+["Kong Gateway","API・DB開発","プラグインが豊富なAPIゲートウェイ。","https://docs.konghq.com/gateway/latest/install/docker/","docker run -d -p 8000:8000 -p 8001:8001 -e KONG_DATABASE=off -e KONG_ADMIN_LISTEN=0.0.0.0:8001 kong:latest"],
+["Flyway","API・DB開発","SQLファイルでDBスキーマ変更をバージョン管理。","https://documentation.red-gate.com/flyway","docker run --rm -v \"$PWD\"/sql:/flyway/sql flyway/flyway -url=jdbc:postgresql://host/db -user=u -password=p migrate"],
+["Liquibase","API・DB開発","XML/YAML/SQLで書けるDBマイグレーション管理。","https://www.liquibase.org/","docker run --rm -v \"$PWD\":/liquibase/changelog liquibase/liquibase --changelog-file=changelog.xml update"],
+["CloudBeaver","API・DB開発","ブラウザで使える多DB対応SQLクライアント。","https://dbeaver.com/docs/cloudbeaver/","docker run -d -p 8978:8978 -v cb-data:/opt/cloudbeaver/workspace dbeaver/cloudbeaver"],
+["Metabase","API・DB開発","SQLが書けなくてもデータを可視化できるBIツール。","https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker","docker run -d -p 3000:3000 metabase/metabase"],
+["Apache Kafka","データ・メッセージング","高スループットなイベントストリーミング基盤。","https://kafka.apache.org/","docker run -d -p 9092:9092 apache/kafka:latest"],
+["RabbitMQ","データ・メッセージング","定番のメッセージブローカー。管理UI付き。","https://www.rabbitmq.com/","docker run -d -p 5672:5672 -p 15672:15672 rabbitmq:management"],
+["NATS","データ・メッセージング","超軽量・高速なメッセージング。","https://nats.io/","docker run -d -p 4222:4222 -p 8222:8222 nats:latest"],
+["Valkey","データ・メッセージング","Redis互換のOSSインメモリストア(ライセンス面でRedisの代替)。","https://valkey.io/","docker run -d -p 6379:6379 valkey/valkey:latest"],
+["Meilisearch","データ・メッセージング","導入が簡単で高速な全文検索エンジン。","https://www.meilisearch.com/docs","docker run -d -p 7700:7700 -v meili:/meili_data getmeili/meilisearch:latest"],
+["OpenSearch","データ・メッセージング","Elasticsearch互換の検索・ログ分析基盤(ダッシュボード付き)。","https://opensearch.org/docs/latest/install-and-configure/install-opensearch/docker/","docker run -d -p 9200:9200 -e discovery.type=single-node -e OPENSEARCH_INITIAL_ADMIN_PASSWORD='Str0ng!Passw0rd' opensearchproject/opensearch:latest"],
+["Temporal","データ・メッセージング","長時間・失敗に強い処理をコードで書ける耐久ワークフローエンジン。","https://temporal.io/","# 公式のtemporalio/docker-composeを利用"],
+["Vector","監視・可観測性","ログ/メトリクスの高速な収集・変換・転送エージェント。","https://vector.dev/","docker run -d -v \"$PWD\"/vector.yaml:/etc/vector/vector.yaml:ro timberio/vector:latest-alpine"],
+["Sentry (self-hosted)","監視・可観測性","アプリのエラー・パフォーマンス監視の定番。(Compose/要リソース)","https://develop.sentry.dev/self-hosted/","git clone https://github.com/getsentry/self-hosted && cd self-hosted && ./install.sh"],
+["Grafana Alloy","監視・可観測性","テレメトリ(メトリクス/ログ/トレース)収集のGrafana公式エージェント。","https://grafana.com/docs/alloy/latest/","docker run -d -p 12345:12345 grafana/alloy:latest run --server.http.listen-addr=0.0.0.0:12345 /etc/alloy/config.alloy"],
+["Unleash","開発環境・基盤","フィーチャーフラグ管理。段階リリース・A/Bに。(要DB/Compose)","https://docs.getunleash.io/","# 公式のdocker-composeを利用 (unleashorg/unleash-server + Postgres)"],
+["GrowthBook","開発環境・基盤","フィーチャーフラグとA/Bテストを一体で扱う。","https://docs.growthbook.io/self-host","git clone https://github.com/growthbook/growthbook && cd growthbook && docker compose up -d"],
+["Infisical","セキュリティ・品質","開発者向けシークレット管理。.env共有の置き換えに。(Compose)","https://infisical.com/docs/self-hosting/overview","# 公式のdocker-composeを利用"],
+["Helm","IaC・GitOps","Kubernetesアプリのパッケージ管理。","https://helm.sh/","docker run --rm -v \"$PWD\":/apps alpine/helm template /apps/chart"],
+["k9s","IaC・GitOps","ターミナルで操作するKubernetes管理UI。","https://k9scli.io/","docker run --rm -it -v ~/.kube:/root/.kube derailed/k9s"],
+["Packer","IaC・GitOps","マシンイメージ(AMI/VM)をコードで自動構築。","https://developer.hashicorp.com/packer","docker run --rm -v \"$PWD\":/w -w /w hashicorp/packer build ."],
+["Dive","開発環境・基盤","Dockerイメージのレイヤごとの中身・無駄を調査。","https://github.com/wagoodman/dive","docker run --rm -it -v /var/run/docker.sock:/var/run/docker.sock wagoodman/dive <イメージ名>"],
+["Lazydocker","開発環境・基盤","ターミナルでDockerを操作するTUI。","https://github.com/jesseduffield/lazydocker","docker run --rm -it -v /var/run/docker.sock:/var/run/docker.sock lazyteam/lazydocker"],
+["Dev Containers","開発環境・基盤","devcontainer.jsonで開発環境をコード化(VS Code/Codespaces等)。","https://containers.dev/","# .devcontainer/devcontainer.json を置き、VS Codeで『Reopen in Container』"],
+["Penpot","ドキュメント・設計","OSSのUIデザイン/プロトタイプツール(Figma代替)。(Compose)","https://help.penpot.app/technical-guide/getting-started/docker/","# 公式のdocker-composeを利用"],
+["Mermaid CLI","ドキュメント・設計","Mermaid記法を画像/SVGに変換。ドキュメントCIに。","https://github.com/mermaid-js/mermaid-cli","docker run --rm -v \"$PWD\":/data minlag/mermaid-cli -i diagram.mmd -o diagram.svg"],
+["Mattermost","コミュニケーション","Slack代替のセルフホストチャット。ChatOps連携に。","https://docs.mattermost.com/","docker run -d -p 8065:8065 mattermost/mattermost-preview"],
+["Zulip","コミュニケーション","トピック単位でスレッド化されるチャット。非同期開発チーム向け。(Compose)","https://zulip.readthedocs.io/","# 公式のdocker-zulipを利用"],
+["Directus","AI・ローコード","既存DBに管理画面とAPIを自動付与するヘッドレスCMS/データ基盤。","https://directus.io/docs/","docker run -d -p 8055:8055 -e SECRET=xxx -e ADMIN_EMAIL=a@example.com -e ADMIN_PASSWORD=admin directus/directus"],
+["Flowise","AI・ローコード","ノーコードでLLMチェーン/エージェントを構築。","https://docs.flowiseai.com/","docker run -d -p 3000:3000 flowiseai/flowise"],
 ];
 
+const RATE={
+// [★1-5, 一言コメント]  ★5=迷ったらまずこれ / ★4=有力 / ★3=用途が合えば / ★2以下=ニッチ
+"GitLab CE":[4,"全部入りで強力。ただしメモリ4GB以上必要で重い"],
+"Gitea":[5,"軽量・即起動。個人〜小規模チームのGit基盤の第一候補"],
+"Forgejo":[4,"Giteaと同系統。コミュニティ運営を重視するなら"],
+"Jenkins":[3,"実績最大だが保守が大変。新規ならGitLab CI等が楽"],
+"Woodpecker CI":[3,"軽量CI。Gitea/Forgejoと組み合わせやすい"],
+"Renovate":[5,"依存更新の自動化は効果が大きく、導入も簡単"],
+"Nexus Repository":[4,"社内成果物・プロキシ用に定番"],
+"Harbor":[3,"社内レジストリが要るなら。構築はやや重い"],
+"Dagger":[3,"CIをコード化したい人向け。学習コストあり"],
+"act":[4,"Actionsのローカル検証にとても便利"],
+"Argo Workflows":[2,"K8s前提。バッチ/MLが主用途"],
+"Playwright":[5,"今のE2Eテストの本命。高速で安定、日本語情報も豊富"],
+"Cypress":[4,"DXが良い。フロント中心のチームに"],
+"Selenium Grid":[3,"既存資産や大規模クロスブラウザ向け。新規はPlaywright優先"],
+"Robot Framework":[3,"非エンジニアも読める受入テスト向け"],
+"k6":[5,"JSで書ける負荷テスト。CI組込みもGrafana連携も楽"],
+"Locust":[4,"Pythonで柔軟なシナリオを書ける"],
+"Apache JMeter":[3,"歴史は長いがGUI/XML中心で古さあり。既存資産があれば"],
+"Newman (Postman)":[3,"Postman利用中ならCI実行用に"],
+"Testcontainers":[5,"結合テストでDB等を使い捨て起動。品質向上への効果が大きい"],
+"WireMock":[4,"外部API依存のテストに定番モック"],
+"Pact Broker":[3,"マイクロサービスの契約テスト向け"],
+"Allure Report":[4,"テスト結果が見やすくなり報告に便利"],
+"Mockoon":[3,"手軽なモック。GUIで作りたい人向け"],
+"Appium":[4,"モバイルアプリ自動テストの事実上の標準"],
+"Gatling":[3,"高性能な負荷テスト。k6と好みで選択"],
+"Toxiproxy":[3,"障害耐性テストをするなら"],
+"Schemathesis":[3,"OpenAPIがあれば手軽にAPIの穴を発見できる"],
+"SonarQube Community":[4,"品質ゲートの定番。コード品質の可視化に"],
+"Trivy":[5,"イメージ/IaC/依存の脆弱性を1ツールで。導入ほぼ手間なし"],
+"Semgrep":[4,"高速で誤検知が少なめのSAST"],
+"Gitleaks":[5,"シークレット漏洩防止。pre-commit/CI必須級"],
+"OWASP ZAP":[4,"Webアプリ診断(DAST)の定番"],
+"Dependency-Track":[3,"SBOM運用をするなら"],
+"Keycloak":[5,"SSO/ID管理の定番OSS。自前認証を作らずに済む"],
+"HashiCorp Vault":[4,"本格的なシークレット管理。運用は重め"],
+"Authentik":[3,"UIが新しいKeycloak代替"],
+"Hadolint":[4,"Dockerfileのチェックが即できる"],
+"Checkov":[4,"IaCの設定ミス検査。Terraform利用なら有効"],
+"Syft / Grype":[4,"SBOM生成と脆弱性照合。サプライチェーン対策に"],
+"Infisical":[3,".env共有をやめたいチームに"],
+"HedgeDoc":[4,"Markdown共同編集。議事録・手順書に手軽"],
+"Wiki.js":[3,"見た目が綺麗なWiki"],
+"BookStack":[4,"非エンジニアにも分かりやすい構造のWiki"],
+"Outline":[3,"Notion風。認証基盤が必要で構築はやや手間"],
+"MkDocs Material":[5,"Docs-as-Codeの定番。GitHub Pagesとも好相性"],
+"Docusaurus":[4,"React系で拡張性が高いドキュメントサイト"],
+"Swagger UI":[5,"API仕様の共有に事実上の標準"],
+"draw.io (diagrams.net)":[5,"設計図作成の定番。セルフホストも簡単"],
+"Excalidraw":[4,"議論用の手書き風図にちょうどよい"],
+"PlantUML Server":[4,"UMLをテキスト管理できる"],
+"Kroki":[3,"複数の図記法を一括で扱いたいとき"],
+"Penpot":[3,"Figma代替。デザイナーが必要"],
+"Mermaid CLI":[4,"READMEと図を同期させやすい"],
+"Redmine":[4,"日本語情報が豊富で実績大。UIは古め"],
+"OpenProject":[4,"ガント等が必要な従来型プロジェクトに"],
+"Plane":[4,"モダンなUIのJira/Linear代替"],
+"Vikunja":[2,"個人用のシンプルなタスク管理"],
+"Taiga":[2,"スクラム特化。更新は穏やか"],
+"Grafana":[5,"可視化の定番。ほぼ必須"],
+"Prometheus":[5,"メトリクス監視の標準"],
+"Loki":[4,"Grafanaと合わせて軽量にログ集約"],
+"Jaeger":[3,"分散トレーシング。マイクロサービスなら"],
+"OpenTelemetry Collector":[5,"計装の標準。ベンダー非依存で将来性が高い"],
+"Uptime Kuma":[5,"死活監視が数分で作れる。導入のしやすさNo.1"],
+"SigNoz":[3,"全部入りの可観測性。リソースはやや必要"],
+"GlitchTip":[3,"Sentry互換の軽量版"],
+"Dozzle":[4,"コンテナログ確認が楽になる"],
+"Vector":[4,"ログ基盤の軽量・高速な収集役"],
+"Sentry (self-hosted)":[4,"エラー監視の定番。ただしリソース要求が大きい"],
+"Grafana Alloy":[3,"Grafana系で統一する場合の収集エージェント"],
+"code-server":[3,"ブラウザ開発環境。ローカルで足りるなら不要"],
+"Backstage":[3,"大規模組織向け開発者ポータル。運用は重い"],
+"Portainer":[4,"Docker管理GUI。初心者に優しい"],
+"Traefik":[4,"コンテナ連携が得意なリバースプロキシ"],
+"Caddy":[4,"自動HTTPSで設定が最小"],
+"LocalStack":[5,"AWS開発のコスト・速度を大きく改善"],
+"MinIO":[3,"S3互換ストレージ。配布形態・ライセンス変更があるため要確認"],
+"Mailpit":[5,"開発時のメール確認に最適。導入ゼロ手間"],
+"PostgreSQL + Adminer":[5,"迷ったらPostgres。開発DBの定番セット"],
+"Redis":[4,"キャッシュ定番。ライセンス面はValkeyも検討"],
+"Dev Containers":[5,"環境構築を標準化。新メンバーのオンボーディングが一気に楽"],
+"Dive":[3,"イメージ軽量化の調査に"],
+"Lazydocker":[3,"CLI派の運用補助"],
+"Unleash":[3,"段階リリースを行うなら"],
+"GrowthBook":[3,"A/Bテストまで行うなら"],
+"OpenTofu":[4,"TerraformのOSS互換。ライセンス懸念がない"],
+"Argo CD":[4,"K8s運用ならGitOpsの標準"],
+"kind":[5,"K8s検証をPC上で手軽に"],
+"k3s":[4,"軽量K8s。小規模本番やエッジにも"],
+"Atlantis":[2,"Terraformをチームで回す場合のみ"],
+"Ansible":[4,"VM/サーバー構成管理の定番"],
+"Helm":[4,"K8sを使うなら事実上必須"],
+"k9s":[4,"K8s運用の効率が大きく上がる"],
+"Packer":[3,"VMイメージ作成が必要なら"],
+"Ollama":[5,"ローカルLLMの最も手軽な入口"],
+"Open WebUI":[4,"Ollamaと組合せて社内チャットに"],
+"Langfuse":[3,"LLMアプリを運用するなら"],
+"Dify":[4,"LLMアプリを素早く作れる"],
+"n8n":[4,"業務自動化・連携を素早く作れる"],
+"Appsmith":[3,"社内ツールの高速開発に"],
+"PocketBase":[3,"小規模アプリ/試作に最適"],
+"Supabase":[4,"バックエンドを一式すぐ用意できる"],
+"Directus":[3,"既存DBに管理画面を付けたいとき"],
+"Flowise":[3,"LLMフローをノーコードで試作"],
+"Hoppscotch":[3,"軽量なAPIクライアント"],
+"Bruno":[4,"Git管理しやすくPostman代替として人気上昇中"],
+"Prism (Stoplight)":[4,"OpenAPI駆動の並行開発に便利"],
+"OpenAPI Generator":[4,"クライアント/スタブ生成で工数削減"],
+"Kong Gateway":[3,"API管理が必要な場合"],
+"Flyway":[5,"DBマイグレーションの定番。まず導入したい"],
+"Liquibase":[4,"Flywayの代替。表現力が高い"],
+"CloudBeaver":[3,"ブラウザでDB操作したいとき"],
+"Metabase":[4,"データ可視化を最速で始められる"],
+"Apache Kafka":[3,"大規模イベント基盤向け。小規模には過剰"],
+"RabbitMQ":[4,"非同期処理の定番ブローカー"],
+"NATS":[3,"軽量で高速。マイクロサービス間通信に"],
+"Valkey":[4,"Redis互換の安心なOSS選択肢"],
+"Meilisearch":[4,"全文検索を最速で導入"],
+"OpenSearch":[3,"大規模ログ/検索向け。リソースは大きい"],
+"Temporal":[3,"複雑な長時間処理がある場合のみ"],
+"Mattermost":[3,"社内チャット基盤をOSSで持ちたい場合"],
+"Zulip":[3,"非同期中心のチーム向け"],
+};
+const sc=t=>(RATE[t[0]]||[3,""])[0];
+const why=t=>(RATE[t[0]]||[3,""])[1];
+const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
+
 const cats=[...new Set(TOOLS.map(t=>t[1]))];
-let cur="すべて";
+let cur="すべて", sortMode="rank";
+const FIVE="★5 定番のみ";
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const order=[...TOOLS].sort((a,b)=>sc(b)-sc(a));
+const gRank={},cRank={},seen={};
+order.forEach((t,i)=>{gRank[t[0]]=i+1;seen[t[1]]=(seen[t[1]]||0)+1;cRank[t[0]]=seen[t[1]]});
 
 function chips(){
-  $("chips").innerHTML=["すべて",...cats].map(c=>{
-    const n=c==="すべて"?TOOLS.length:TOOLS.filter(t=>t[1]===c).length;
+  $("chips").innerHTML=["すべて",FIVE,...cats].map(c=>{
+    const n=c==="すべて"?TOOLS.length:c===FIVE?TOOLS.filter(t=>sc(t)===5).length:TOOLS.filter(t=>t[1]===c).length;
     return `<button class="chip ${c===cur?"on":""}" data-c="${esc(c)}">${esc(c)} (${n})</button>`}).join("");
 }
 function render(){
   const q=$("q").value.trim().toLowerCase();
-  const list=TOOLS.filter(t=>(cur==="すべて"||t[1]===cur)&&(!q||t.join(" ").toLowerCase().includes(q)));
+  let list=TOOLS.filter(t=>(cur==="すべて"||(cur===FIVE?sc(t)===5:t[1]===cur))&&(!q||(t.join(" ")+why(t)).toLowerCase().includes(q)));
+  if(sortMode==="rank")list=list.sort((a,b)=>sc(b)-sc(a));
   $("count").textContent=`${list.length} 件`;
-  $("grid").innerHTML=list.map((t,i)=>`<div class="card">
+  $("grid").innerHTML=list.map(t=>`<div class="card s${sc(t)}">
     <h3><a href="${esc(t[3])}" target="_blank" rel="noopener">${esc(t[0])}</a><span class="tag">${esc(t[1])}</span></h3>
+    <div class="rate"><span class="stars">${stars(sc(t))}</span><span class="rk">総合 ${gRank[t[0]]}位 / ${esc(t[1])}内 ${cRank[t[0]]}位</span></div>
     <p>${esc(t[2])}</p>
+    <p class="why">💡 ${esc(why(t))}</p>
     <div class="cmd"><button data-i="${TOOLS.indexOf(t)}">コピー</button>${esc(t[4])}</div></div>`).join("");
 }
 $("chips").onclick=e=>{const c=e.target.dataset.c;if(c){cur=c;chips();render()}};
 $("q").oninput=render;
+$("sort").onchange=e=>{sortMode=e.target.value;render()};
 $("grid").onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;
   navigator.clipboard.writeText(TOOLS[i][4]).then(()=>{e.target.textContent="✓";setTimeout(()=>e.target.textContent="コピー",1200)})};
 chips();render();
