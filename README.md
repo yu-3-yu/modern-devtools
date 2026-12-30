@@ -15,3 +15,9 @@ git commit -m "init"
 git remote add origin https://github.com/<ユーザー名>/<リポジトリ名>.git
 git push -u origin main
 ```
+
+## 客観指標（GitHub スター数など）
+- `scripts/fetch_metrics.py` が GitHub API からスター数・最新リリース・ライセンス・最終 push を取得し、`metrics.json` に保存します。
+- `.github/workflows/metrics.yml` が毎週月曜に自動実行します。初回は Actions タブから **Update metrics** を手動実行（Run workflow）してください。
+- 取得後、`pages.yml` が自動で再デプロイします。
+- 対象リポジトリの追加・修正は `scripts/fetch_metrics.py` の `REPOS` を編集します。
