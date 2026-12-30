@@ -51,7 +51,7 @@
 "release_date": "2026-12-21"
 },
 "act": {
-"stars": 73062,
+"stars": 73063,
 "pushed": "2026-12-21",
 "archived": false,
 "release": "v0.2.99",
@@ -65,7 +65,7 @@
 "release_date": "2026-12-24"
 },
 "playwright": {
-"stars": 103900,
+"stars": 103902,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "v1.66.1",
@@ -121,7 +121,7 @@
 "release_date": null
 },
 "testcontainers": {
-"stars": 8811,
+"stars": 8812,
 "pushed": "2026-12-28",
 "archived": false,
 "release": "2.0.5",
@@ -234,7 +234,7 @@
 },
 "owasp-zap": {
 "stars": 16614,
-"pushed": "2026-12-29",
+"pushed": "2026-12-30",
 "archived": false,
 "release": "v2.17.1",
 "release_date": "2026-11-29"
@@ -247,7 +247,7 @@
 "release_date": "2026-12-09"
 },
 "keycloak": {
-"stars": 38815,
+"stars": 38816,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "26.8.4",
@@ -310,7 +310,7 @@
 "release_date": "2026-12-22"
 },
 "wazuh": {
-"stars": 18527,
+"stars": 18528,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "v5.0.0",
@@ -387,7 +387,7 @@
 "release_date": "2026-12-23"
 },
 "excalidraw": {
-"stars": 138347,
+"stars": 138348,
 "pushed": "2026-12-28",
 "archived": false,
 "release": "v0.18.1",
@@ -408,14 +408,14 @@
 "release_date": "2026-12-26"
 },
 "penpot": {
-"stars": 63947,
+"stars": 63948,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "2.19.6",
 "release_date": "2026-12-29"
 },
 "mermaid-cli": {
-"stars": 5241,
+"stars": 5240,
 "pushed": "2026-12-22",
 "archived": false,
 "release": "12.2.0",
@@ -520,7 +520,7 @@
 "release_date": "2026-12-09"
 },
 "uptime-kuma": {
-"stars": 96102,
+"stars": 96103,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "2.5.14",
@@ -660,7 +660,7 @@
 "release_date": "2026-12-17"
 },
 "caddy": {
-"stars": 80628,
+"stars": 80629,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "v2.11.9",
@@ -681,7 +681,7 @@
 "release_date": "2026-12-13"
 },
 "unleash": {
-"stars": 14418,
+"stars": 14417,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "v8.4.0",
@@ -716,7 +716,7 @@
 "release_date": null
 },
 "podman": {
-"stars": 33638,
+"stars": 33639,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "v6.2.1",
@@ -828,7 +828,7 @@
 "release_date": "2026-12-09"
 },
 "meilisearch": {
-"stars": 60375,
+"stars": 60376,
 "pushed": "2026-12-29",
 "archived": false,
 "release": "v1.60.2",
@@ -1199,7 +1199,7 @@
 "release_date": "2026-07-29"
 },
 "langflow": {
-"stars": 157600,
+"stars": 157601,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "v1.14.1",
