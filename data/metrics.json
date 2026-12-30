@@ -1,0 +1,1216 @@
+{
+"generated": "2026-12-30",
+"tools": {
+"gitea": {
+"stars": 59927,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v29.0.0",
+"release_date": "2026-12-28"
+},
+"jenkins": {
+"stars": 26880,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "jenkins-2.596",
+"release_date": "2026-12-22"
+},
+"woodpecker-ci": {
+"stars": 8474,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v3.21.0",
+"release_date": "2026-11-25"
+},
+"renovate": {
+"stars": 23689,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "45.60.2",
+"release_date": "2026-12-30"
+},
+"nexus-repository": {
+"stars": 2732,
+"pushed": "2026-12-04",
+"archived": false,
+"release": null,
+"release_date": null
+},
+"harbor": {
+"stars": 30279,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v2.16.0",
+"release_date": "2026-11-10"
+},
+"dagger": {
+"stars": 16888,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.0.0",
+"release_date": "2026-12-21"
+},
+"act": {
+"stars": 73062,
+"pushed": "2026-12-21",
+"archived": false,
+"release": "v0.2.99",
+"release_date": "2026-11-28"
+},
+"tekton": {
+"stars": 9136,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "v1.20.0",
+"release_date": "2026-12-24"
+},
+"playwright": {
+"stars": 103897,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.66.1",
+"release_date": "2026-12-18"
+},
+"cypress": {
+"stars": 51129,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v16.7.0",
+"release_date": "2026-12-23"
+},
+"selenium-grid": {
+"stars": 34692,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "selenium-4.55.0",
+"release_date": "2026-12-10"
+},
+"robot-framework": {
+"stars": 12032,
+"pushed": "2026-12-18",
+"archived": false,
+"release": "v7.5.1",
+"release_date": "2026-11-02"
+},
+"k6": {
+"stars": 32653,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v2.4.0",
+"release_date": "2026-11-12"
+},
+"locust": {
+"stars": 28382,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "2.49.0",
+"release_date": "2026-12-29"
+},
+"apache-jmeter": {
+"stars": 9645,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "rel/v5.6.3",
+"release_date": "2024-01-09"
+},
+"newman": {
+"stars": 7293,
+"pushed": "2026-10-09",
+"archived": false,
+"release": "v6.2.3",
+"release_date": null
+},
+"testcontainers": {
+"stars": 8811,
+"pushed": "2026-12-28",
+"archived": false,
+"release": "2.0.5",
+"release_date": "2026-04-20"
+},
+"wiremock": {
+"stars": 7486,
+"pushed": "2026-12-28",
+"archived": false,
+"release": "3.13.3",
+"release_date": "2026-12-15"
+},
+"pact-broker": {
+"stars": 745,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v2.125.0",
+"release_date": "2026-11-24"
+},
+"allure-report": {
+"stars": 492,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v3.34.1",
+"release_date": "2026-12-09"
+},
+"mockoon": {
+"stars": 8526,
+"pushed": "2026-12-21",
+"archived": false,
+"release": "v9.12.0",
+"release_date": "2026-12-21"
+},
+"appium": {
+"stars": 22400,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "appium@4.2.0",
+"release_date": "2026-12-29"
+},
+"gatling": {
+"stars": 6980,
+"pushed": "2026-12-15",
+"archived": false,
+"release": "v3.17.0",
+"release_date": "2026-12-15"
+},
+"toxiproxy": {
+"stars": 12636,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "v2.13.0",
+"release_date": "2026-10-14"
+},
+"schemathesis": {
+"stars": 3957,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v4.36.5",
+"release_date": "2026-12-22"
+},
+"hurl": {
+"stars": 19495,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "8.1.0",
+"release_date": "2026-10-28"
+},
+"microcks": {
+"stars": 2112,
+"pushed": "2026-12-28",
+"archived": false,
+"release": "1.16.0",
+"release_date": "2026-11-13"
+},
+"backstopjs": {
+"stars": 7206,
+"pushed": "2026-10-10",
+"archived": false,
+"release": "v3.8.8",
+"release_date": "2019-01-21"
+},
+"sonarqube": {
+"stars": 11302,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "26.12.0.136340",
+"release_date": "2026-12-03"
+},
+"trivy": {
+"stars": 41509,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v0.77.0",
+"release_date": "2026-12-01"
+},
+"semgrep": {
+"stars": 18602,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.190.0",
+"release_date": "2026-12-17"
+},
+"gitleaks": {
+"stars": 32263,
+"pushed": "2026-12-09",
+"archived": false,
+"release": "v8.30.1",
+"release_date": "2026-03-21"
+},
+"owasp-zap": {
+"stars": 16614,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "v2.17.1",
+"release_date": "2026-11-29"
+},
+"dependency-track": {
+"stars": 4681,
+"pushed": "2026-12-28",
+"archived": false,
+"release": "5.2.3",
+"release_date": "2026-12-09"
+},
+"keycloak": {
+"stars": 38814,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "26.8.4",
+"release_date": "2026-12-21"
+},
+"hashicorp-vault": {
+"stars": 36718,
+"pushed": "2026-12-21",
+"archived": false,
+"release": "v2.2.3",
+"release_date": "2026-12-21"
+},
+"authentik": {
+"stars": 26850,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "version/2026.11.1",
+"release_date": "2026-12-17"
+},
+"hadolint": {
+"stars": 12621,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v2.19.0",
+"release_date": "2026-12-29"
+},
+"checkov": {
+"stars": 9260,
+"pushed": "2026-12-28",
+"archived": false,
+"release": "3.4.20",
+"release_date": "2026-12-28"
+},
+"syft-grype": {
+"stars": 10152,
+"pushed": "2026-12-28",
+"archived": false,
+"release": "v1.58.0",
+"release_date": "2026-12-16"
+},
+"infisical": {
+"stars": 34587,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v0.167.32",
+"release_date": "2026-12-28"
+},
+"openbao": {
+"stars": 9905,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v2.7.4",
+"release_date": "2026-12-17"
+},
+"owasp-crs": {
+"stars": 3433,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v4.32.0",
+"release_date": "2026-12-22"
+},
+"wazuh": {
+"stars": 18526,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v5.0.0",
+"release_date": "2026-12-15"
+},
+"betterleaks": {
+"stars": 3768,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v2.0.3",
+"release_date": "2026-12-16"
+},
+"hedgedoc": {
+"stars": 7639,
+"pushed": "2026-12-23",
+"archived": false,
+"release": "1.12.3",
+"release_date": "2026-11-27"
+},
+"wiki-js": {
+"stars": 29564,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "3.14.0",
+"release_date": "2026-12-29"
+},
+"bookstack": {
+"stars": 19195,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v26.12.1",
+"release_date": "2026-12-16"
+},
+"outline": {
+"stars": 41728,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.14.1",
+"release_date": "2026-12-22"
+},
+"mkdocs-material": {
+"stars": 27697,
+"pushed": "2026-12-25",
+"archived": false,
+"release": "9.8.3",
+"release_date": "2026-12-17"
+},
+"zensical": {
+"stars": 6541,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v0.1.8",
+"release_date": "2026-12-24"
+},
+"docusaurus": {
+"stars": 67026,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v3.10.2",
+"release_date": "2026-07-10"
+},
+"swagger-ui": {
+"stars": 29131,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "v5.36.0",
+"release_date": "2026-11-23"
+},
+"drawio": {
+"stars": 10125,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "v33.0.9",
+"release_date": "2026-12-23"
+},
+"excalidraw": {
+"stars": 138347,
+"pushed": "2026-12-28",
+"archived": false,
+"release": "v0.18.1",
+"release_date": "2026-04-21"
+},
+"plantuml-server": {
+"stars": 2239,
+"pushed": "2026-12-18",
+"archived": false,
+"release": "v1.2026.10",
+"release_date": "2026-11-11"
+},
+"kroki": {
+"stars": 4453,
+"pushed": "2026-12-26",
+"archived": false,
+"release": "v0.39.0",
+"release_date": "2026-12-26"
+},
+"penpot": {
+"stars": 63947,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "2.19.6",
+"release_date": "2026-12-29"
+},
+"mermaid-cli": {
+"stars": 5241,
+"pushed": "2026-12-22",
+"archived": false,
+"release": "12.2.0",
+"release_date": "2026-11-02"
+},
+"growi": {
+"stars": 1486,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v8.0.15",
+"release_date": "2026-12-22"
+},
+"redmine": {
+"stars": 6130,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "7.0.4",
+"release_date": null
+},
+"openproject": {
+"stars": 18669,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v18.0.3",
+"release_date": "2026-12-21"
+},
+"plane": {
+"stars": 64846,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.5.3",
+"release_date": "2026-12-21"
+},
+"vikunja": {
+"stars": 6511,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v2.9.1",
+"release_date": "2026-12-18"
+},
+"taiga": {
+"stars": 860,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "6.10.2",
+"release_date": null
+},
+"mattermost": {
+"stars": 39991,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v11.7.18",
+"release_date": "2026-12-24"
+},
+"zulip": {
+"stars": 26580,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "13.5",
+"release_date": "2026-12-11"
+},
+"nextcloud": {
+"stars": 38114,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v35.0.4",
+"release_date": "2026-12-10"
+},
+"grafana": {
+"stars": 78644,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v13.4.1",
+"release_date": "2026-12-22"
+},
+"prometheus": {
+"stars": 68544,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v3.17.0",
+"release_date": "2026-12-11"
+},
+"loki": {
+"stars": 29690,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v3.7.11",
+"release_date": "2026-11-27"
+},
+"jaeger": {
+"stars": 23584,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v2.23.0",
+"release_date": "2026-11-05"
+},
+"opentelemetry-collector": {
+"stars": 7935,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "v0.167.0",
+"release_date": "2026-12-09"
+},
+"uptime-kuma": {
+"stars": 96100,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "2.5.14",
+"release_date": "2026-12-30"
+},
+"signoz": {
+"stars": 32921,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v0.158.0",
+"release_date": "2026-12-29"
+},
+"dozzle": {
+"stars": 15273,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v11.6.7",
+"release_date": "2026-12-25"
+},
+"vector": {
+"stars": 23235,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v0.64.0",
+"release_date": "2026-12-14"
+},
+"sentry": {
+"stars": 9671,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "26.12.2",
+"release_date": "2026-12-23"
+},
+"grafana-alloy": {
+"stars": 3815,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.23.0",
+"release_date": "2026-12-14"
+},
+"fluent-bit": {
+"stars": 8281,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "v5.2.2",
+"release_date": "2026-12-15"
+},
+"fluentd": {
+"stars": 13655,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.20.1",
+"release_date": "2026-10-26"
+},
+"grafana-tempo": {
+"stars": 5643,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v3.1.2",
+"release_date": "2026-12-10"
+},
+"grafana-mimir": {
+"stars": 5322,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "mimir-3.2.8",
+"release_date": "2026-12-29"
+},
+"prometheus-alertmanager": {
+"stars": 8776,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v0.35.1",
+"release_date": "2026-11-24"
+},
+"elasticsearch": {
+"stars": 79679,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v9.6.0",
+"release_date": "2026-12-07"
+},
+"graylog": {
+"stars": 8200,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "7.2.3",
+"release_date": null
+},
+"gatus": {
+"stars": 13265,
+"pushed": "2026-12-28",
+"archived": false,
+"release": "v5.38.0",
+"release_date": "2026-10-28"
+},
+"victoriametrics": {
+"stars": 18451,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.159.0",
+"release_date": "2026-12-21"
+},
+"zabbix": {
+"stars": 6738,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "8.0.1",
+"release_date": null
+},
+"code-server": {
+"stars": 80147,
+"pushed": "2026-12-19",
+"archived": false,
+"release": "v4.151.0",
+"release_date": "2026-12-17"
+},
+"backstage": {
+"stars": 35139,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.58.0",
+"release_date": "2026-12-15"
+},
+"portainer": {
+"stars": 39082,
+"pushed": "2026-12-23",
+"archived": false,
+"release": "2.45.6",
+"release_date": "2026-12-17"
+},
+"traefik": {
+"stars": 66264,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v3.8.3",
+"release_date": "2026-12-17"
+},
+"caddy": {
+"stars": 80628,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v2.11.9",
+"release_date": "2026-11-05"
+},
+"localstack": {
+"stars": 65068,
+"pushed": "2026-03-23",
+"archived": true,
+"release": "v4.14.0",
+"release_date": "2026-02-26"
+},
+"mailpit": {
+"stars": 11320,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.35.1",
+"release_date": "2026-12-13"
+},
+"unleash": {
+"stars": 14418,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v8.4.0",
+"release_date": "2026-12-10"
+},
+"growthbook": {
+"stars": 8777,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v5.2.2",
+"release_date": "2026-12-16"
+},
+"dive": {
+"stars": 54856,
+"pushed": "2026-12-07",
+"archived": false,
+"release": "v0.13.1",
+"release_date": "2025-03-29"
+},
+"lazydocker": {
+"stars": 53686,
+"pushed": "2026-11-15",
+"archived": false,
+"release": "v0.25.2",
+"release_date": "2026-04-19"
+},
+"dev-containers": {
+"stars": 5890,
+"pushed": "2026-03-20",
+"archived": false,
+"release": null,
+"release_date": null
+},
+"podman": {
+"stars": 33637,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v6.2.1",
+"release_date": "2026-11-24"
+},
+"nginx": {
+"stars": 34752,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "release-1.31.11",
+"release_date": "2026-12-09"
+},
+"moto": {
+"stars": 8786,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "5.2.7",
+"release_date": "2026-12-07"
+},
+"apache-apisix": {
+"stars": 17494,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "3.21.0",
+"release_date": "2026-11-19"
+},
+"hoppscotch": {
+"stars": 81267,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "2026.12.0",
+"release_date": "2026-12-30"
+},
+"bruno": {
+"stars": 49094,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v4.4.0",
+"release_date": "2026-11-24"
+},
+"prism": {
+"stars": 5101,
+"pushed": "2026-12-21",
+"archived": false,
+"release": "v5.16.0",
+"release_date": "2026-07-17"
+},
+"openapi-generator": {
+"stars": 26951,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v7.29.0",
+"release_date": "2026-12-24"
+},
+"kong-gateway": {
+"stars": 44586,
+"pushed": "2026-12-25",
+"archived": false,
+"release": "3.9.5",
+"release_date": "2026-11-19"
+},
+"flyway": {
+"stars": 10266,
+"pushed": "2026-12-16",
+"archived": false,
+"release": "flyway-13.15.0",
+"release_date": "2026-12-16"
+},
+"liquibase": {
+"stars": 5669,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v5.0.5",
+"release_date": "2026-12-09"
+},
+"cloudbeaver": {
+"stars": 5283,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "26.3.1",
+"release_date": null
+},
+"minio": {
+"stars": 61294,
+"pushed": "2026-04-24",
+"archived": true,
+"release": null,
+"release_date": null
+},
+"postgres": {
+"stars": 23403,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "REL_19_0",
+"release_date": null
+},
+"redis": {
+"stars": 78195,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "8.12.2",
+"release_date": "2026-12-08"
+},
+"valkey": {
+"stars": 28198,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "9.2.2",
+"release_date": "2026-12-09"
+},
+"meilisearch": {
+"stars": 60375,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "v1.60.2",
+"release_date": "2026-12-17"
+},
+"opensearch": {
+"stars": 14203,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "2.19.9",
+"release_date": "2026-12-16"
+},
+"mysql": {
+"stars": 12565,
+"pushed": "2026-12-21",
+"archived": false,
+"release": null,
+"release_date": null
+},
+"mariadb": {
+"stars": 8862,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "mariadb-13.1.2",
+"release_date": "2026-11-21"
+},
+"mongodb": {
+"stars": 28851,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "r9.0.9",
+"release_date": null
+},
+"ferretdb": {
+"stars": 11119,
+"pushed": "2026-11-20",
+"archived": false,
+"release": "v2.7.0",
+"release_date": "2025-11-10"
+},
+"clickhouse": {
+"stars": 51827,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v26.8.81.5-lts",
+"release_date": "2026-12-30"
+},
+"qdrant": {
+"stars": 36239,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.21.0",
+"release_date": "2026-12-21"
+},
+"seaweedfs": {
+"stars": 36851,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "4.59",
+"release_date": "2026-12-21"
+},
+"rustfs": {
+"stars": 37707,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "1.1.0",
+"release_date": "2026-12-18"
+},
+"metabase": {
+"stars": 51185,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v0.66.3",
+"release_date": "2026-12-22"
+},
+"apache-kafka": {
+"stars": 34569,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "4.4.0",
+"release_date": null
+},
+"rabbitmq": {
+"stars": 14027,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v4.4.2",
+"release_date": "2026-12-14"
+},
+"nats": {
+"stars": 21465,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "v2.15.4",
+"release_date": "2026-12-15"
+},
+"temporal": {
+"stars": 25358,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.33.0",
+"release_date": "2026-12-17"
+},
+"apache-airflow": {
+"stars": 48122,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "3.4.1",
+"release_date": "2026-12-14"
+},
+"dbt-core": {
+"stars": 14385,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "v2.0.15",
+"release_date": "2026-12-03"
+},
+"apache-superset": {
+"stars": 76156,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "6.1.0",
+"release_date": "2026-05-13"
+},
+"opentofu": {
+"stars": 31386,
+"pushed": "2026-12-28",
+"archived": false,
+"release": "v1.13.14",
+"release_date": "2026-12-28"
+},
+"atlantis": {
+"stars": 9416,
+"pushed": "2026-12-25",
+"archived": false,
+"release": "v0.50.0",
+"release_date": "2026-11-21"
+},
+"ansible": {
+"stars": 72225,
+"pushed": "2026-12-23",
+"archived": false,
+"release": "v2.22.1",
+"release_date": "2026-11-30"
+},
+"packer": {
+"stars": 15863,
+"pushed": "2026-12-08",
+"archived": false,
+"release": "v1.16.3",
+"release_date": "2026-11-25"
+},
+"crossplane": {
+"stars": 12338,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v2.5.0",
+"release_date": "2026-11-24"
+},
+"pulumi": {
+"stars": 26048,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v3.284.0",
+"release_date": "2026-12-30"
+},
+"netbox": {
+"stars": 22232,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v4.7.8",
+"release_date": "2026-12-22"
+},
+"restic": {
+"stars": 38392,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v0.20.0",
+"release_date": "2026-11-19"
+},
+"rundeck": {
+"stars": 6405,
+"pushed": "2026-12-24",
+"archived": false,
+"release": "v6.4.1",
+"release_date": "2026-12-21"
+},
+"argo-cd": {
+"stars": 24939,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v3.6.7",
+"release_date": "2026-12-15"
+},
+"kind": {
+"stars": 15720,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "v0.33.0",
+"release_date": "2026-08-26"
+},
+"k3s": {
+"stars": 34864,
+"pushed": "2026-12-24",
+"archived": false,
+"release": "v1.37.4+k3s1",
+"release_date": "2026-12-16"
+},
+"argo-workflows": {
+"stars": 17186,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v4.1.8",
+"release_date": "2026-12-18"
+},
+"helm": {
+"stars": 30830,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v4.3.3",
+"release_date": "2026-12-06"
+},
+"k9s": {
+"stars": 35404,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v0.60.0",
+"release_date": "2026-12-06"
+},
+"flux": {
+"stars": 8878,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v2.10.2",
+"release_date": "2026-12-10"
+},
+"kyverno": {
+"stars": 8484,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.20.0",
+"release_date": "2026-11-12"
+},
+"opa": {
+"stars": 12668,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.23.3",
+"release_date": "2026-12-16"
+},
+"falco": {
+"stars": 9772,
+"pushed": "2026-12-21",
+"archived": false,
+"release": "0.45.2",
+"release_date": "2026-10-29"
+},
+"istio": {
+"stars": 38641,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "1.32.2",
+"release_date": "2026-12-17"
+},
+"linkerd": {
+"stars": 11591,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v18.9.1",
+"release_date": null
+},
+"cilium": {
+"stars": 26096,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.20.6",
+"release_date": "2026-12-17"
+},
+"cert-manager": {
+"stars": 14232,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.22.0",
+"release_date": "2026-12-17"
+},
+"velero": {
+"stars": 10426,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "v1.19.0",
+"release_date": "2026-11-23"
+},
+"minikube": {
+"stars": 32320,
+"pushed": "2026-12-29",
+"archived": false,
+"release": "v1.39.0",
+"release_date": "2026-09-02"
+},
+"chaos-mesh": {
+"stars": 8032,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v2.8.10",
+"release_date": "2026-12-15"
+},
+"ollama": {
+"stars": 191946,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v0.40.26",
+"release_date": "2026-12-24"
+},
+"open-webui": {
+"stars": 162527,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v0.14.3",
+"release_date": "2026-12-18"
+},
+"langfuse": {
+"stars": 39231,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v4.107.0",
+"release_date": "2026-12-29"
+},
+"dify": {
+"stars": 163990,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "1.21.1",
+"release_date": "2026-12-25"
+},
+"n8n": {
+"stars": 216050,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "n8n@3.7.8",
+"release_date": "2026-12-30"
+},
+"appsmith": {
+"stars": 41434,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v2.8.4",
+"release_date": "2026-12-23"
+},
+"pocketbase": {
+"stars": 61660,
+"pushed": "2026-10-26",
+"archived": true,
+"release": "v0.40.6",
+"release_date": "2026-10-23"
+},
+"supabase": {
+"stars": 116636,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.26.08",
+"release_date": "2026-08-07"
+},
+"directus": {
+"stars": 39718,
+"pushed": "2026-12-28",
+"archived": false,
+"release": "v12.8.0",
+"release_date": "2026-12-21"
+},
+"flowise": {
+"stars": 55633,
+"pushed": "2026-08-13",
+"archived": true,
+"release": "flowise@3.1.4",
+"release_date": "2026-07-29"
+},
+"langflow": {
+"stars": 157599,
+"pushed": "2026-12-30",
+"archived": false,
+"release": "v1.14.1",
+"release_date": "2026-12-15"
+}
+}
+}
