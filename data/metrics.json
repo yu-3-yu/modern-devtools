@@ -492,7 +492,7 @@
 "release_date": "2026-12-22"
 },
 "prometheus": {
-"stars": 68544,
+"stars": 68543,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "v3.17.0",
@@ -688,7 +688,7 @@
 "release_date": "2026-12-10"
 },
 "growthbook": {
-"stars": 8777,
+"stars": 8778,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "v5.2.2",
@@ -926,7 +926,7 @@
 "release_date": "2026-12-15"
 },
 "temporal": {
-"stars": 25358,
+"stars": 25359,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "v1.33.0",
@@ -1122,7 +1122,7 @@
 "release_date": "2026-11-23"
 },
 "minikube": {
-"stars": 32320,
+"stars": 32321,
 "pushed": "2026-12-29",
 "archived": false,
 "release": "v1.39.0",
@@ -1136,7 +1136,7 @@
 "release_date": "2026-12-15"
 },
 "ollama": {
-"stars": 191947,
+"stars": 191949,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "v0.40.26",
