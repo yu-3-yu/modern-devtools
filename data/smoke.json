@@ -48,10 +48,10 @@
 "hash": "74fe34437093"
 },
 "checkov": {
-"ok": false,
+"ok": true,
 "date": "2026-12-30",
-"detail": "exit 1 | omplete 86423b4976c1: Pull complete 95e67d9a68c4: Pull complete 7a9bf31d92e4: Pull complete 7185a4d195e3: Pull complete f0fe08d7e12f: Pull complete 1640fa3d159c: Pull complete e685f95f0ca2: Pull complete 4e81403e82f6: Pull complete f4d17ac0c774: Pull complete Digest: sha256:1c5f618d66e66483f015ece1beded362239ab77ac9de6841a3c89c44b2dadfb3 Status: Downloaded newer image for bridgecrew/checkov:latest",
-"hash": "2a7218891159"
+"hash": "622324811746",
+"detail": ""
 },
 "clickhouse": {
 "ok": true,
@@ -114,10 +114,10 @@
 "hash": "780ddeed1db0"
 },
 "fluent-bit": {
-"ok": false,
+"ok": true,
 "date": "2026-12-30",
-"detail": "exit 124 | timeout",
-"hash": "bab077523f66"
+"hash": "6bfd6db1bc21",
+"detail": ""
 },
 "fluentd": {
 "ok": true,
@@ -234,10 +234,10 @@
 "hash": "13ac518a9b70"
 },
 "langflow": {
-"ok": false,
+"ok": true,
 "date": "2026-12-30",
-"detail": "URLError: <urlopen error [Errno 111] Connection refused> | 30T17:06:04.369242Z [error ] Application startup failed. Exiting. [uvicorn.error] service=langflow 2026-12-30T17:06:04.390637Z [error ] Worker (pid:17) exited with code 3. [gunicorn.error] service=langflow 2026-12-30T17:06:04.391865Z [error ] Shutting down: Master [gunicorn.error] service=langflow 2026-12-30T17:06:04.392058Z [error ] Reason: Worker failed to boot. [gunicorn.error] service=langflow",
-"hash": "b37b9d9b9ec3"
+"hash": "21229d299a13",
+"detail": ""
 },
 "locust": {
 "ok": true,
@@ -378,10 +378,10 @@
 "hash": "9878969d497a"
 },
 "openproject": {
-"ok": false,
+"ok": true,
 "date": "2026-12-30",
-"detail": "HTTP 502 | s start, otherwise existing sessions and encrypted database content become unreadable. If you know what you are doing and want to disable this check, set the environment variable OPENPROJECT_DISABLE__SECRET_KEY_BASE__CHECK to \"true\" (not recommended). Documentation: - https://www.openproject.org/docs/installation-and-operations/installation/docker/ =================================================",
-"hash": "5dd9c89160c8"
+"hash": "d2cab584c937",
+"detail": ""
 },
 "opensearch": {
 "ok": true,
@@ -404,8 +404,8 @@
 "owasp-crs": {
 "ok": false,
 "date": "2026-12-30",
-"detail": "URLError: <urlopen error [Errno 111] Connection refused> | igure-rules.v3.conf /docker-entrypoint.sh: Ignoring /docker-entrypoint.d/configure-rules.v4.conf /docker-entrypoint.sh: Configuration complete; ready for start up 2026/12/30 17:02:04 [emerg] 1#1: host not found in upstream \"host.docker.internal\" in /etc/nginx/includes/proxy_backend.conf:18 nginx: [emerg] host not found in upstream \"host.docker.internal\" in /etc/nginx/includes/proxy_backend.conf:18",
-"hash": "0b1a8eb81cfa"
+"hash": "2774f4cb67d7",
+"detail": "HTTP 502 | [error] 602#602: *97 connect() failed (111: Connection refused) while connecting to upstream, client: 172.17.0.1, server: localhost, request: \"GET / HTTP/1.1\", upstream: \"http://172.17.0.1:3000/\", host: \"localhost:8080\" 2026/12/30 17:26:35 [error] 602#602: *99 connect() failed (111: Connection refused) while connecting to upstream, client: 172.17.0.1, server: localhost, request: \"GET / HTTP/1.1\", upstream: \"http://172.17.0.1:3000/\", host: \"localhost:8080\" 2026/12/30 17:26:38 [error] 602#602: *101 connect() failed (111: Connection refused) while connecting to upstream, client: 172.17.0.1, server: localhost, request: \"GET / HTTP/1.1\", upstream: \"http://172.17.0.1:3000/\", host: \"localhost:8080\""
 },
 "pact-broker": {
 "ok": true,
@@ -438,16 +438,16 @@
 "hash": "a6331990066d"
 },
 "prism": {
-"ok": false,
+"ok": true,
 "date": "2026-12-30",
-"detail": "URLError: <urlopen error [Errno 111] Connection refused> | ckages/cli/node_modules/yargs/build/index.cjs:2697:57) at Object.get [as argv] (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:2651:25) at Object.<anonymous> (/usr/src/prism/packages/cli/dist/index.js:15:26) at Module._compile (node:internal/modules/cjs/loader:1830:14) at Object..js (node:internal/modules/cjs/loader:1961:10) at Module.load (node:internal/modules/cjs/loader:1553:32)",
-"hash": "040a8d65a240"
+"hash": "c840cdbe2905",
+"detail": ""
 },
 "prometheus": {
-"ok": false,
+"ok": true,
 "date": "2026-12-30",
-"detail": "exit 125 | BZWxWU1qLN5GYrZs6CXlfQ2b8CrBHhNVkVFDTiouWaQL30V14NFyncBLWuueh1ZvSIlJRcRaU4Vdnn3-IIo0QWycGBcF8i~RkOjnIZoSpfQNJD~5DWRvQX5VLqLaT0DOHEAnSmIhxX8z-VmS7VVkOYKr9IvADtAMfwL7JI2I~F1k-TSbLkxcT0HWOKa1k85lH1DrEN3jWGNelbVyUniHDZjIhmmX-GbINg3hlNKBfFA12fft-ShyJwA__&Key-Pair-Id=K31B9XRZB58O8Z\": read tcp 10.1.0.180:44778->3.169.173.111:443: read: connection reset by peer Run 'docker run --help' for more information",
-"hash": "d4e97556b73e"
+"hash": "d4e97556b73e",
+"detail": ""
 },
 "prometheus-alertmanager": {
 "ok": true,
@@ -534,10 +534,10 @@
 "hash": "c726fc08bb66"
 },
 "stack:api-mock": {
-"ok": false,
+"ok": true,
 "date": "2026-12-30",
-"detail": "モックAPI: URLError: <urlopen error [Errno 111] Connection refused>, Swagger UI: HTTP 200 | mock restarting | ng 'isPrimary') mock-1 | at createMultiProcessPrism (/usr/src/prism/packages/cli/dist/util/createServer.js:29:32) mock-1 | at runPrismAndSetupWatcher (/usr/src/prism/packages/cli/dist/util/runner.js:8:12) mock-1 | at Object.handler (/usr/src/prism/packages/cli/dist/commands/mock.js:60:52) mock-1 | at Object.runCommand (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:446:48) mock-1 | at Object.parseArgs [as _parseArgs] (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:2697:57) mock-1 | at Object.get [as argv] (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:2651:25) mock-1 | at Object.<anonymous> (/usr/src/prism/packages/cli/dist/index.js:15:26) mock-1 | at Module._compile (node:internal/modules/cjs/loader:1830:14) mock-1 | at Object..js (node:internal/modules/cjs/loader:1961:10) mock-1 | at Module.load (node:internal/modules/cjs/loader:1553:32)",
-"hash": "fed0270d6a4f"
+"hash": "525fe800a57d",
+"detail": ""
 },
 "stack:auth": {
 "ok": true,
@@ -632,8 +632,8 @@
 "vikunja": {
 "ok": false,
 "date": "2026-12-30",
-"detail": "URLError: <urlopen error [Errno 111] Connection refused> | time=2026-12-30T17:04:33.364Z level=INFO msg=\"No config file found, using default or config from environment variables.\" time=2026-12-30T17:04:33.364Z level=ERROR msg=\"service.publicurl is required when cors.enable is true\"",
-"hash": "ed5e468bcb3e"
+"hash": "77c33b926115",
+"detail": "URLError: <urlopen error [Errno 111] Connection refused> | time=2026-12-30T17:24:09.728Z level=INFO msg=\"No config file found, using default or config from environment variables.\" time=2026-12-30T17:24:09.728Z level=ERROR msg=\"Could not init file handler: storage validation failed: failed to create test file: mkdir /app/vikunja/files/.tmp: permission denied\\n[process uid=1000 gid=0, dir owner uid=0 gid=0]\""
 },
 "wiki-js": {
 "ok": true,
