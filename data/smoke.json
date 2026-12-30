@@ -1,0 +1,547 @@
+{
+"allure-report": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"ansible": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"apache-airflow": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"apache-kafka": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"appium": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"appsmith": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"betterleaks": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"caddy": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"checkov": {
+"ok": false,
+"date": "2026-12-30",
+"detail": "exit 1 | omplete 86423b4976c1: Pull complete 95e67d9a68c4: Pull complete 7a9bf31d92e4: Pull complete 7185a4d195e3: Pull complete f0fe08d7e12f: Pull complete 1640fa3d159c: Pull complete e685f95f0ca2: Pull complete 4e81403e82f6: Pull complete f4d17ac0c774: Pull complete Digest: sha256:1c5f618d66e66483f015ece1beded362239ab77ac9de6841a3c89c44b2dadfb3 Status: Downloaded newer image for bridgecrew/checkov:latest"
+},
+"clickhouse": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"cloudbeaver": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"code-server": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"dbt-core": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"directus": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"dozzle": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"drawio": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"elasticsearch": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"excalidraw": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"ferretdb": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"fluent-bit": {
+"ok": false,
+"date": "2026-12-30",
+"detail": "exit 124 | timeout"
+},
+"fluentd": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"forgejo": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"gatus": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"gitea": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"gitlab-ce": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"gitleaks": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"grafana": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"grafana-alloy": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"grafana-tempo": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"hadolint": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"hashicorp-vault": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"hedgedoc": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"hurl": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"jaeger": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"jenkins": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"k6": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"keycloak": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"kong-gateway": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"kroki": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"langflow": {
+"ok": false,
+"date": "2026-12-30",
+"detail": "URLError: <urlopen error [Errno 111] Connection refused> | 30T17:06:04.369242Z [error ] Application startup failed. Exiting. [uvicorn.error] service=langflow 2026-12-30T17:06:04.390637Z [error ] Worker (pid:17) exited with code 3. [gunicorn.error] service=langflow 2026-12-30T17:06:04.391865Z [error ] Shutting down: Master [gunicorn.error] service=langflow 2026-12-30T17:06:04.392058Z [error ] Reason: Worker failed to boot. [gunicorn.error] service=langflow"
+},
+"locust": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"loki": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"mailpit": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"mariadb": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"mattermost": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"meilisearch": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"metabase": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"microcks": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"mkdocs-material": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"mockoon": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"mongodb": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"moto": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"mysql": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"n8n": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"nats": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"nextcloud": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"nexus-repository": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"nginx": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"ollama": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"opa": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"open-webui": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"openapi-generator": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"openbao": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"openproject": {
+"ok": false,
+"date": "2026-12-30",
+"detail": "HTTP 502 | s start, otherwise existing sessions and encrypted database content become unreadable. If you know what you are doing and want to disable this check, set the environment variable OPENPROJECT_DISABLE__SECRET_KEY_BASE__CHECK to \"true\" (not recommended). Documentation: - https://www.openproject.org/docs/installation-and-operations/installation/docker/ ================================================="
+},
+"opensearch": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"opentelemetry-collector": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"opentofu": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"owasp-crs": {
+"ok": false,
+"date": "2026-12-30",
+"detail": "URLError: <urlopen error [Errno 111] Connection refused> | igure-rules.v3.conf /docker-entrypoint.sh: Ignoring /docker-entrypoint.d/configure-rules.v4.conf /docker-entrypoint.sh: Configuration complete; ready for start up 2026/12/30 17:02:04 [emerg] 1#1: host not found in upstream \"host.docker.internal\" in /etc/nginx/includes/proxy_backend.conf:18 nginx: [emerg] host not found in upstream \"host.docker.internal\" in /etc/nginx/includes/proxy_backend.conf:18"
+},
+"pact-broker": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"plantuml-server": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"pocketbase": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"portainer": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"postgres": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"prism": {
+"ok": false,
+"date": "2026-12-30",
+"detail": "URLError: <urlopen error [Errno 111] Connection refused> | ckages/cli/node_modules/yargs/build/index.cjs:2697:57) at Object.get [as argv] (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:2651:25) at Object.<anonymous> (/usr/src/prism/packages/cli/dist/index.js:15:26) at Module._compile (node:internal/modules/cjs/loader:1830:14) at Object..js (node:internal/modules/cjs/loader:1961:10) at Module.load (node:internal/modules/cjs/loader:1553:32)"
+},
+"prometheus": {
+"ok": false,
+"date": "2026-12-30",
+"detail": "exit 125 | BZWxWU1qLN5GYrZs6CXlfQ2b8CrBHhNVkVFDTiouWaQL30V14NFyncBLWuueh1ZvSIlJRcRaU4Vdnn3-IIo0QWycGBcF8i~RkOjnIZoSpfQNJD~5DWRvQX5VLqLaT0DOHEAnSmIhxX8z-VmS7VVkOYKr9IvADtAMfwL7JI2I~F1k-TSbLkxcT0HWOKa1k85lH1DrEN3jWGNelbVyUniHDZjIhmmX-GbINg3hlNKBfFA12fft-ShyJwA__&Key-Pair-Id=K31B9XRZB58O8Z\": read tcp 10.1.0.180:44778->3.169.173.111:443: read: connection reset by peer Run 'docker run --help' for more information"
+},
+"prometheus-alertmanager": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"qdrant": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"rabbitmq": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"redis": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"redmine": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"restic": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"robot-framework": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"rundeck": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"rustfs": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"seaweedfs": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"selenium-grid": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"semgrep": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"sonarqube": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"stack:ai-chat": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"stack:api-mock": {
+"ok": false,
+"date": "2026-12-30",
+"detail": "モックAPI: URLError: <urlopen error [Errno 111] Connection refused>, Swagger UI: HTTP 200 | mock restarting | ng 'isPrimary') mock-1 | at createMultiProcessPrism (/usr/src/prism/packages/cli/dist/util/createServer.js:29:32) mock-1 | at runPrismAndSetupWatcher (/usr/src/prism/packages/cli/dist/util/runner.js:8:12) mock-1 | at Object.handler (/usr/src/prism/packages/cli/dist/commands/mock.js:60:52) mock-1 | at Object.runCommand (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:446:48) mock-1 | at Object.parseArgs [as _parseArgs] (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:2697:57) mock-1 | at Object.get [as argv] (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:2651:25) mock-1 | at Object.<anonymous> (/usr/src/prism/packages/cli/dist/index.js:15:26) mock-1 | at Module._compile (node:internal/modules/cjs/loader:1830:14) mock-1 | at Object..js (node:internal/modules/cjs/loader:1961:10) mock-1 | at Module.load (node:internal/modules/cjs/loader:1553:32)"
+},
+"stack:auth": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"stack:docs": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"stack:git-server": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"stack:local-dev": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"stack:monitoring": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"swagger-ui": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"syft-grype": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"temporal": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"toxiproxy": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"traefik": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"trivy": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"uptime-kuma": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"valkey": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"vector": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"victoriametrics": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"vikunja": {
+"ok": false,
+"date": "2026-12-30",
+"detail": "URLError: <urlopen error [Errno 111] Connection refused> | time=2026-12-30T17:04:33.364Z level=INFO msg=\"No config file found, using default or config from environment variables.\" time=2026-12-30T17:04:33.364Z level=ERROR msg=\"service.publicurl is required when cors.enable is true\""
+},
+"wiki-js": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"wiremock": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+},
+"zensical": {
+"ok": true,
+"date": "2026-12-30",
+"detail": ""
+}
+}
