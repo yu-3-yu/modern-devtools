@@ -23,7 +23,7 @@
 "release_date": "2026-11-25"
 },
 "renovate": {
-"stars": 23689,
+"stars": 23690,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "45.60.2",
@@ -436,7 +436,7 @@
 "release_date": null
 },
 "openproject": {
-"stars": 18670,
+"stars": 18671,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "v18.0.3",
@@ -1150,7 +1150,7 @@
 "release_date": "2026-12-18"
 },
 "langfuse": {
-"stars": 39231,
+"stars": 39232,
 "pushed": "2026-12-30",
 "archived": false,
 "release": "v4.107.0",
