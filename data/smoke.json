@@ -402,10 +402,10 @@
 "hash": "abdacd8cb2d3"
 },
 "owasp-crs": {
-"ok": false,
+"ok": true,
 "date": "2026-12-30",
-"hash": "2774f4cb67d7",
-"detail": "HTTP 502 | [error] 602#602: *97 connect() failed (111: Connection refused) while connecting to upstream, client: 172.17.0.1, server: localhost, request: \"GET / HTTP/1.1\", upstream: \"http://172.17.0.1:3000/\", host: \"localhost:8080\" 2026/12/30 17:26:35 [error] 602#602: *99 connect() failed (111: Connection refused) while connecting to upstream, client: 172.17.0.1, server: localhost, request: \"GET / HTTP/1.1\", upstream: \"http://172.17.0.1:3000/\", host: \"localhost:8080\" 2026/12/30 17:26:38 [error] 602#602: *101 connect() failed (111: Connection refused) while connecting to upstream, client: 172.17.0.1, server: localhost, request: \"GET / HTTP/1.1\", upstream: \"http://172.17.0.1:3000/\", host: \"localhost:8080\""
+"hash": "95b5de2885dc",
+"detail": ""
 },
 "pact-broker": {
 "ok": true,
@@ -632,8 +632,8 @@
 "vikunja": {
 "ok": false,
 "date": "2026-12-30",
-"hash": "77c33b926115",
-"detail": "URLError: <urlopen error [Errno 111] Connection refused> | time=2026-12-30T17:24:09.728Z level=INFO msg=\"No config file found, using default or config from environment variables.\" time=2026-12-30T17:24:09.728Z level=ERROR msg=\"Could not init file handler: storage validation failed: failed to create test file: mkdir /app/vikunja/files/.tmp: permission denied\\n[process uid=1000 gid=0, dir owner uid=0 gid=0]\""
+"hash": "7df2f972d2a8",
+"detail": "exit 125 | 7e927e761: Pulling fs layer 0efd0f646ffd: Pulling fs layer 8d321a893fee: Download complete f257e927e761: Download complete c1323105380d: Download complete 44136fa355b3: Already exists f257e927e761: Pull complete c1323105380d: Pull complete 96cb19ca6508: Download complete 0efd0f646ffd: Download complete 44136fa355b3: Already exists 92039b3e98ef: Download complete 0efd0f646ffd: Pull complete 8d321a893fee: Pull complete Digest: sha256:16a1048ae97df4a591b5f58e7481445c96a1fbc66bf63c0d76533259612f200a Status: Downloaded newer image for vikunja/vikunja:latest docker: Error response from daemon: unable to find user root: no matching entries in passwd file Run 'docker run --help' for more information"
 },
 "wiki-js": {
 "ok": true,
