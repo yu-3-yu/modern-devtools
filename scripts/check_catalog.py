@@ -7,7 +7,7 @@ cat = json.loads((ROOT / "data/catalog.json").read_text("utf-8"))
 stacks = json.loads((ROOT / "data/stacks.json").read_text("utf-8"))
 ACCEPT = ",".join(f"application/vnd.{x}+json" for x in (
     "oci.image.index.v1", "docker.distribution.manifest.list.v2", "docker.distribution.manifest.v2", "oci.image.manifest.v1"))
-VALUED = {"-p", "-v", "-e", "-w", "-u", "--shm-size", "--name", "--ulimit", "--entrypoint", "--network"}
+VALUED = {"-p", "-v", "-e", "-w", "-u", "--shm-size", "--name", "--ulimit", "--entrypoint", "--network", "--user", "--add-host"}
 
 def req(url, headers=None, method="GET"):
     r = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (link-check)", **(headers or {})}, method=method)
