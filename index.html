@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>モダン開発ツール カタログ | コンテナで試せる</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#1c2330;--mut:#667085;--card:#fff;--bd:#e3e6eb;--ac:#2563eb;--code:#0f172a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6e9ef;--mut:#9aa4b2;--card:#171b22;--bd:#2a313c;--ac:#6ea0ff;--code:#05070a}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:40px 20px 20px;max-width:1200px;margin:auto}
+h1{margin:0 0 6px;font-size:28px}
+header p{margin:0;color:var(--mut)}
+.bar{position:sticky;top:0;background:var(--bg);padding:12px 20px;border-bottom:1px solid var(--bd);z-index:5}
+.bar>div{max-width:1200px;margin:auto}
+input{width:100%;padding:10px 14px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:4px 12px;border-radius:99px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+main{max-width:1200px;margin:auto;padding:20px}
+.count{color:var(--mut);font-size:13px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3 a{color:var(--fg);text-decoration:none}
+.card h3 a:hover{color:var(--ac)}
+.tag{font-size:11px;color:var(--ac);border:1px solid var(--ac);border-radius:4px;padding:0 6px;white-space:nowrap}
+.card p{margin:0;color:var(--mut);font-size:14px}
+.cmd{position:relative;background:var(--code);color:#d6e2ff;border-radius:6px;padding:8px 54px 8px 10px;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all;margin-top:auto}
+.cmd button{position:absolute;top:6px;right:6px;font-size:11px;padding:2px 8px;border-radius:4px;border:1px solid #475569;background:#1e293b;color:#cbd5e1;cursor:pointer}
+footer{max-width:1200px;margin:auto;padding:20px;color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧰 モダン開発ツール カタログ</h1>
+  <p>システム開発で使えるツールを、コンテナで気軽に試せる形でまとめました。コマンドは検証用の最小構成です。本番利用時は永続化・認証・バージョン固定を行ってください。</p>
+</header>
+<div class="bar"><div>
+  <input id="q" type="search" placeholder="🔍 ツール名・用途で検索（例: テスト, wiki, 監視）">
+  <div class="chips" id="chips"></div>
+</div></div>
+<main>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>※ イメージ名・オプションは変更される場合があります。各公式ドキュメントを確認してください。<br>※ 「Compose」と記載のものは、公式の docker compose 構成の利用を推奨します。</footer>
+
+<script>
+// 追加はここに1行足すだけ: [名前, カテゴリ, 説明, 公式URL, 起動コマンド]
+const TOOLS = [
+// ===== ソース管理・CI/CD =====
+["GitLab CE","ソース管理・CI/CD","Git管理・CI/CD・レジストリ・Issueまで一体のDevOpsプラットフォーム。要メモリ4GB以上。","https://docs.gitlab.com/install/docker/","docker run -d -p 8929:80 -p 2224:22 --shm-size 256m -v gitlab-data:/var/opt/gitlab gitlab/gitlab-ce:latest"],
+["Gitea","ソース管理・CI/CD","軽量なセルフホストGitサービス。Actions互換のCIも搭載。","https://docs.gitea.com/","docker run -d -p 3000:3000 -p 2222:22 -v gitea-data:/data gitea/gitea:latest"],
+["Forgejo","ソース管理・CI/CD","Gitea派生のコミュニティ主導Git forge。軽量で導入が容易。","https://forgejo.org/docs/","docker run -d -p 3000:3000 -p 2222:22 -v forgejo-data:/data codeberg.org/forgejo/forgejo:latest"],
+["Jenkins","ソース管理・CI/CD","定番のCIサーバー。プラグインが豊富。","https://www.jenkins.io/doc/book/installing/docker/","docker run -d -p 8080:8080 -p 50000:50000 -v jenkins-data:/var/jenkins_home jenkins/jenkins:lts-jdk17"],
+["Woodpecker CI","ソース管理・CI/CD","コンテナネイティブな軽量CI。YAMLでパイプライン定義。(Compose)","https://woodpecker-ci.org/docs/administration/deployment/docker-compose","docker pull woodpeckerci/woodpecker-server:latest  # serverとagentをComposeで構成"],
+["Renovate","ソース管理・CI/CD","依存ライブラリの更新PRを自動作成するボット。","https://docs.renovatebot.com/","docker run --rm -e RENOVATE_TOKEN=xxx renovate/renovate <org>/<repo>"],
+["Nexus Repository","ソース管理・CI/CD","Maven/npm/Docker等を扱う成果物リポジトリ。","https://help.sonatype.com/en/sonatype-nexus-repository.html","docker run -d -p 8081:8081 -v nexus-data:/nexus-data sonatype/nexus3"],
+["Harbor","ソース管理・CI/CD","脆弱性スキャン付きのプライベートコンテナレジストリ。(Compose)","https://goharbor.io/docs/","# 公式インストーラ(docker compose)を使用\ncurl -LO https://github.com/goharbor/harbor/releases/latest"],
+
+// ===== テスト自動化 =====
+["Playwright","テスト自動化","Chromium/Firefox/WebKit対応のE2Eテストフレームワーク。","https://playwright.dev/docs/docker","docker run --rm -it -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.50.0-noble npx playwright test"],
+["Cypress","テスト自動化","開発者体験に優れたE2E/コンポーネントテスト。","https://docs.cypress.io/","docker run --rm -v \"$PWD\":/e2e -w /e2e cypress/included:latest"],
+["Selenium Grid","テスト自動化","ブラウザ自動化の標準。ブラウザ入りコンテナをすぐ起動。","https://github.com/SeleniumHQ/docker-selenium","docker run -d -p 4444:4444 -p 7900:7900 --shm-size 2g selenium/standalone-chrome:latest"],
+["Robot Framework","テスト自動化","キーワード駆動の受入テスト。非エンジニアにも読みやすい。","https://robotframework.org/","docker run --rm -v \"$PWD\":/opt/robotframework/tests ppodgorsek/robot-framework:latest"],
+["k6","テスト自動化","JavaScriptで書く負荷テストツール。Grafana連携が容易。","https://grafana.com/docs/k6/latest/","docker run --rm -i grafana/k6 run - <script.js"],
+["Locust","テスト自動化","Pythonで書く分散負荷テスト。WebUI付き。","https://locust.io/","docker run -p 8089:8089 -v \"$PWD\":/mnt/locust locustio/locust -f /mnt/locust/locustfile.py"],
+["Apache JMeter","テスト自動化","GUI/CLI対応の老舗負荷・性能テストツール。","https://jmeter.apache.org/","docker run --rm -v \"$PWD\":/test justb4/jmeter -n -t /test/plan.jmx -l /test/result.jtl"],
+["Newman (Postman)","テスト自動化","PostmanコレクションをCIで実行するAPIテストCLI。","https://learning.postman.com/docs/collections/using-newman-cli/command-line-integration-with-newman/","docker run --rm -v \"$PWD\":/etc/newman postman/newman run collection.json"],
+["Testcontainers","テスト自動化","テストコードからDB等を使い捨てコンテナで起動するライブラリ(Java/Go/Node/Python等)。","https://testcontainers.com/","# ライブラリ。例: npm i testcontainers / pip install testcontainers"],
+["WireMock","テスト自動化","HTTP APIのモック/スタブサーバー。","https://wiremock.org/docs/docker/","docker run -d -p 8080:8080 -v \"$PWD\":/home/wiremock wiremock/wiremock:latest"],
+["Pact Broker","テスト自動化","コンシューマ駆動契約テストの契約管理サーバー。","https://docs.pact.io/pact_broker","docker run -d -p 9292:9292 pactfoundation/pact-broker  # 要DB設定"],
+["Allure Report","テスト自動化","テスト結果を見やすいレポートに可視化。","https://allurereport.org/","docker run -d -p 5050:5050 -v \"$PWD\"/allure-results:/app/allure-results frankescobar/allure-docker-service"],
+["Mockoon","テスト自動化","GUI/CLIで作れるモックAPI。","https://mockoon.com/cli/","docker run -d -p 3000:3000 -v \"$PWD\"/data.json:/data mockoon/cli:latest -d data -p 3000"],
+
+// ===== セキュリティ・品質 =====
+["SonarQube Community","セキュリティ・品質","静的解析によるコード品質・脆弱性の継続的検査。","https://docs.sonarsource.com/sonarqube-server/","docker run -d -p 9000:9000 sonarqube:community"],
+["Trivy","セキュリティ・品質","イメージ/IaC/依存関係/シークレットの脆弱性スキャナ。","https://trivy.dev/","docker run --rm aquasec/trivy image nginx:latest"],
+["Semgrep","セキュリティ・品質","ルールベースの高速静的解析(SAST)。","https://semgrep.dev/docs/","docker run --rm -v \"$PWD\":/src semgrep/semgrep semgrep scan --config auto"],
+["Gitleaks","セキュリティ・品質","Gitリポジトリ内のシークレット漏洩検出。","https://github.com/gitleaks/gitleaks","docker run --rm -v \"$PWD\":/path zricethezav/gitleaks:latest detect --source /path"],
+["OWASP ZAP","セキュリティ・品質","Webアプリの動的脆弱性診断(DAST)。","https://www.zaproxy.org/docs/docker/","docker run --rm -t zaproxy/zap-stable zap-baseline.py -t https://example.com"],
+["Dependency-Track","セキュリティ・品質","SBOMを取り込み依存関係リスクを継続監視。","https://dependencytrack.org/","docker run -d -p 8080:8080 -p 8081:8080 dependencytrack/bundled"],
+["Keycloak","セキュリティ・品質","OIDC/SAML対応のSSO・ID管理基盤。","https://www.keycloak.org/getting-started/getting-started-docker","docker run -p 8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak start-dev"],
+["HashiCorp Vault","セキュリティ・品質","シークレット管理・動的クレデンシャル。","https://developer.hashicorp.com/vault","docker run --cap-add=IPC_LOCK -p 8200:8200 hashicorp/vault server -dev"],
+["Authentik","セキュリティ・品質","モダンなUIのIdP/SSO。(Compose)","https://docs.goauthentik.io/","# 公式のdocker-compose.ymlを利用\ncurl -O https://goauthentik.io/docker-compose.yml"],
+
+// ===== ドキュメント・設計 =====
+["HedgeDoc","ドキュメント・設計","Markdownのリアルタイム共同編集。議事録・手順書に最適。","https://docs.hedgedoc.org/","docker run -d -p 3000:3000 -e CMD_DB_URL=sqlite:///data/db.sqlite -e CMD_DOMAIN=localhost -e CMD_ALLOW_ANONYMOUS=true -v hedgedoc-data:/data quay.io/hedgedoc/hedgedoc:latest"],
+["Wiki.js","ドキュメント・設計","美しいUIの多機能Wiki。Git同期対応。(DB必要)","https://docs.requarks.io/","docker run -d -p 3000:3000 -e DB_TYPE=sqlite -e DB_FILEPATH=/data/db.sqlite -v wikijs-data:/data ghcr.io/requarks/wiki:2"],
+["BookStack","ドキュメント・設計","本/章/ページ構造で整理するWiki。(Compose)","https://www.bookstackapp.com/docs/","docker pull lscr.io/linuxserver/bookstack  # DBとComposeで構成"],
+["Outline","ドキュメント・設計","Notion風のチームナレッジベース。(Compose)","https://docs.getoutline.com/","# 公式docs参照(Postgres/Redis/認証プロバイダが必要)"],
+["MkDocs Material","ドキュメント・設計","MarkdownからドキュメントサイトをビルドするDocs-as-Code定番。","https://squidfunk.github.io/mkdocs-material/","docker run --rm -it -p 8000:8000 -v \"$PWD\":/docs squidfunk/mkdocs-material"],
+["Docusaurus","ドキュメント・設計","React製のドキュメント/ブログサイトジェネレータ。","https://docusaurus.io/","docker run --rm -it -v \"$PWD\":/w -w /w -p 3000:3000 node:22 npx create-docusaurus@latest site classic"],
+["Swagger UI","ドキュメント・設計","OpenAPI仕様をブラウザで閲覧・試行。","https://swagger.io/tools/swagger-ui/","docker run -p 8080:8080 -e SWAGGER_JSON=/spec/openapi.yaml -v \"$PWD\":/spec swaggerapi/swagger-ui"],
+["draw.io (diagrams.net)","ドキュメント・設計","セルフホストできる図表作成ツール。","https://www.drawio.com/","docker run -d -p 8080:8080 jgraph/drawio"],
+["Excalidraw","ドキュメント・設計","手書き風のホワイトボード/図解。","https://excalidraw.com/","docker run -d -p 5000:80 excalidraw/excalidraw"],
+["PlantUML Server","ドキュメント・設計","テキストからUML図を生成するサーバー。","https://plantuml.com/","docker run -d -p 8080:8080 plantuml/plantuml-server:jetty"],
+["Kroki","ドキュメント・設計","Mermaid/PlantUML/Graphviz等を統一APIで描画。","https://kroki.io/","docker run -d -p 8000:8000 yuzutech/kroki"],
+
+// ===== プロジェクト管理 =====
+["Redmine","プロジェクト管理","国内でも定番のチケット管理。","https://www.redmine.org/","docker run -d -p 3000:3000 -v redmine-files:/usr/src/redmine/files redmine"],
+["OpenProject","プロジェクト管理","ガントチャート/アジャイル対応の統合PM。","https://www.openproject.org/docs/installation-and-operations/installation/docker/","docker run -d -p 8080:80 -e OPENPROJECT_SECRET_KEY_BASE=secret -e OPENPROJECT_HOST__NAME=localhost:8080 -e OPENPROJECT_HTTPS=false openproject/openproject:15"],
+["Plane","プロジェクト管理","Jira/Linear代替のOSS課題管理。(Compose)","https://docs.plane.so/","# 公式のセットアップスクリプト(docker compose)を利用"],
+["Vikunja","プロジェクト管理","シンプルなタスク管理。","https://vikunja.io/","docker run -d -p 3456:3456 -v vikunja-files:/app/vikunja/files vikunja/vikunja"],
+["Taiga","プロジェクト管理","スクラム/カンバン向けアジャイルPM。(Compose)","https://docs.taiga.io/","# 公式のdocker-composeを利用"],
+
+// ===== 監視・可観測性 =====
+["Grafana","監視・可観測性","ダッシュボード可視化の定番。","https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/","docker run -d -p 3000:3000 grafana/grafana-oss"],
+["Prometheus","監視・可観測性","メトリクス収集・アラート。","https://prometheus.io/docs/prometheus/latest/installation/","docker run -d -p 9090:9090 prom/prometheus"],
+["Loki","監視・可観測性","ラベルベースの軽量ログ集約。","https://grafana.com/docs/loki/latest/","docker run -d -p 3100:3100 grafana/loki:latest"],
+["Jaeger","監視・可観測性","分散トレーシング。OTLP対応。","https://www.jaegertracing.io/docs/","docker run -d -p 16686:16686 -p 4317:4317 -p 4318:4318 jaegertracing/all-in-one:latest"],
+["OpenTelemetry Collector","監視・可観測性","テレメトリの受信・加工・転送ハブ。","https://opentelemetry.io/docs/collector/","docker run -p 4317:4317 -p 4318:4318 otel/opentelemetry-collector:latest"],
+["Uptime Kuma","監視・可観測性","死活監視とステータスページ。導入が非常に簡単。","https://github.com/louislam/uptime-kuma","docker run -d -p 3001:3001 -v uptime-kuma:/app/data louislam/uptime-kuma:1"],
+["SigNoz","監視・可観測性","ログ/メトリクス/トレース統合のOSS APM。(Compose)","https://signoz.io/docs/install/docker/","git clone -b main https://github.com/SigNoz/signoz.git && cd signoz/deploy/docker && docker compose up -d"],
+["GlitchTip","監視・可観測性","Sentry互換のエラートラッキング。(Compose)","https://glitchtip.com/documentation/install","# 公式のdocker-composeを利用"],
+["Dozzle","監視・可観測性","Dockerコンテナログをブラウザでリアルタイム閲覧。","https://dozzle.dev/","docker run -d -p 8888:8080 -v /var/run/docker.sock:/var/run/docker.sock amir20/dozzle:latest"],
+
+// ===== 開発環境・基盤 =====
+["code-server","開発環境・基盤","ブラウザで動くVS Code。","https://coder.com/docs/code-server","docker run -d -p 8080:8080 -e PASSWORD=changeme -v \"$PWD\":/home/coder/project codercom/code-server"],
+["Backstage","開発環境・基盤","開発者ポータル/サービスカタログ。","https://backstage.io/","npx @backstage/create-app@latest"],
+["Portainer","開発環境・基盤","Docker/Kubernetesの管理GUI。","https://docs.portainer.io/","docker run -d -p 9443:9443 -v /var/run/docker.sock:/var/run/docker.sock -v portainer:/data portainer/portainer-ce"],
+["Traefik","開発環境・基盤","コンテナ連携が得意なリバースプロキシ。","https://doc.traefik.io/traefik/","docker run -d -p 80:80 -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock traefik:v3 --api.insecure=true --providers.docker"],
+["Caddy","開発環境・基盤","自動HTTPS対応のシンプルなWebサーバー。","https://caddyserver.com/docs/","docker run -d -p 80:80 -p 443:443 caddy"],
+["LocalStack","開発環境・基盤","AWSサービスをローカルでエミュレート。","https://docs.localstack.cloud/","docker run -d -p 4566:4566 localstack/localstack"],
+["MinIO","開発環境・基盤","S3互換オブジェクトストレージ。","https://min.io/docs/minio/container/","docker run -d -p 9000:9000 -p 9001:9001 -e MINIO_ROOT_USER=admin -e MINIO_ROOT_PASSWORD=password123 minio/minio server /data --console-address :9001"],
+["Mailpit","開発環境・基盤","開発用SMTPサーバー兼メール確認UI。","https://mailpit.axllent.org/","docker run -d -p 8025:8025 -p 1025:1025 axllent/mailpit"],
+["PostgreSQL + Adminer","開発環境・基盤","定番RDBとブラウザDB管理ツール。","https://www.postgresql.org/","docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=pass postgres:17\ndocker run -d -p 8081:8080 adminer"],
+["Redis","開発環境・基盤","インメモリKVS・キャッシュ。","https://redis.io/","docker run -d -p 6379:6379 redis:7"],
+
+// ===== IaC・GitOps =====
+["OpenTofu","IaC・GitOps","Terraform互換のOSS IaCツール。","https://opentofu.org/","docker run --rm -it -v \"$PWD\":/w -w /w ghcr.io/opentofu/opentofu:latest plan"],
+["Argo CD","IaC・GitOps","Kubernetes向けGitOps継続的デリバリー。","https://argo-cd.readthedocs.io/","kubectl create namespace argocd && kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml"],
+["kind","IaC・GitOps","Dockerコンテナ内にローカルK8sクラスタを構築。","https://kind.sigs.k8s.io/","kind create cluster"],
+["k3s","IaC・GitOps","軽量Kubernetesディストリビューション。","https://k3s.io/","docker run -d --privileged -p 6443:6443 rancher/k3s server"],
+["Atlantis","IaC・GitOps","PRコメントでTerraformを実行するレビュー運用ツール。","https://www.runatlantis.io/","docker run -d -p 4141:4141 ghcr.io/runatlantis/atlantis:latest server"],
+["Ansible","IaC・GitOps","エージェントレスの構成管理・自動化。","https://docs.ansible.com/","docker run --rm -it -v \"$PWD\":/w -w /w cytopia/ansible ansible-playbook site.yml"],
+
+// ===== AI・ローコード =====
+["Ollama","AI・ローコード","ローカルでLLMを実行。","https://ollama.com/","docker run -d -p 11434:11434 -v ollama:/root/.ollama ollama/ollama"],
+["Open WebUI","AI・ローコード","ローカルLLM向けのChat UI。","https://docs.openwebui.com/","docker run -d -p 3000:8080 -v open-webui:/app/backend/data ghcr.io/open-webui/open-webui:main"],
+["Langfuse","AI・ローコード","LLMアプリのトレース・評価・プロンプト管理。(Compose)","https://langfuse.com/self-hosting","git clone https://github.com/langfuse/langfuse.git && cd langfuse && docker compose up"],
+["Dify","AI・ローコード","LLMアプリ/ワークフロー開発基盤。(Compose)","https://docs.dify.ai/","git clone https://github.com/langgenius/dify.git && cd dify/docker && docker compose up -d"],
+["n8n","AI・ローコード","ワークフロー自動化(iPaaS的)。","https://docs.n8n.io/hosting/","docker run -d -p 5678:5678 -v n8n:/home/node/.n8n docker.n8n.io/n8nio/n8n"],
+["Appsmith","AI・ローコード","社内ツール向けローコード開発。","https://docs.appsmith.com/","docker run -d -p 80:80 -v appsmith-stacks:/appsmith-stacks appsmith/appsmith-ce"],
+["PocketBase","AI・ローコード","1ファイルのバックエンド(DB+認証+API)。","https://pocketbase.io/","docker run -d -p 8090:8090 -v pb:/pb_data ghcr.io/muchobien/pocketbase:latest"],
+["Supabase","AI・ローコード","Firebase代替のBaaS。(Compose)","https://supabase.com/docs/guides/self-hosting/docker","git clone --depth 1 https://github.com/supabase/supabase && cd supabase/docker && docker compose up -d"],
+];
+
+const cats=[...new Set(TOOLS.map(t=>t[1]))];
+let cur="すべて";
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function chips(){
+  $("chips").innerHTML=["すべて",...cats].map(c=>{
+    const n=c==="すべて"?TOOLS.length:TOOLS.filter(t=>t[1]===c).length;
+    return `<button class="chip ${c===cur?"on":""}" data-c="${esc(c)}">${esc(c)} (${n})</button>`}).join("");
+}
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const list=TOOLS.filter(t=>(cur==="すべて"||t[1]===cur)&&(!q||t.join(" ").toLowerCase().includes(q)));
+  $("count").textContent=`${list.length} 件`;
+  $("grid").innerHTML=list.map((t,i)=>`<div class="card">
+    <h3><a href="${esc(t[3])}" target="_blank" rel="noopener">${esc(t[0])}</a><span class="tag">${esc(t[1])}</span></h3>
+    <p>${esc(t[2])}</p>
+    <div class="cmd"><button data-i="${TOOLS.indexOf(t)}">コピー</button>${esc(t[4])}</div></div>`).join("");
+}
+$("chips").onclick=e=>{const c=e.target.dataset.c;if(c){cur=c;chips();render()}};
+$("q").oninput=render;
+$("grid").onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;
+  navigator.clipboard.writeText(TOOLS[i][4]).then(()=>{e.target.textContent="✓";setTimeout(()=>e.target.textContent="コピー",1200)})};
+chips();render();
+</script>
+</body>
+</html>
