@@ -1,23 +1,56 @@
-# モダン開発ツール カタログ（コンテナで試せる）
+# モダン開発ツールカタログ
 
-`index.html` 1枚の静的サイトです。ツールの追加は `index.html` 内の `TOOLS` 配列に1行足すだけです。
+コンテナで試せる開発・運用ツールを、評価・ライセンス・起動コマンドつきでまとめた静的サイトです。
 
-## GitHub Pages で公開する手順
-1. GitHub で新規リポジトリを作成
-2. このフォルダの内容を push（`main` ブランチ）
-3. リポジトリの Settings → Pages → Source を **GitHub Actions** に設定
-4. push 後、`https://<ユーザー名>.github.io/<リポジトリ名>/` で閲覧可能
+公開先: https://yu-3-yu.github.io/modern-devtools/
+
+## 構成
+
+| 場所 | 内容 |
+|---|---|
+| `index.html`、`assets/` | 画面（ビルド不要） |
+| `data/catalog.json` | ツール、カテゴリ、用途別比較。**編集するのは主にここ** |
+| `data/stacks.json`、`stacks/` | 構成例の説明と `compose.yaml` |
+| `data/metrics.json` | GitHubのスター数・最新リリース（自動生成。手で編集しない） |
+| `data/smoke.json` | 起動確認の結果（自動生成。手で編集しない） |
+| `scripts/`、`tests/fixtures/` | 自動更新・検証のスクリプトと、検証用のサンプルファイル |
+
+## ツールを追加・修正する
+
+`data/catalog.json` の `tools` に1行追加します。並び順は表示に影響しません。
+
+| 項目 | 内容 |
+|---|---|
+| `id` | 英小文字とハイフン。`docker` の場合は `--name` と揃える |
+| `cat` | `categories` にある名前 |
+| `desc` / `use` / `why` / `note` | 概要 / 使う場面 / 選ぶ目安 / 注意点 |
+| `repo` | GitHubの `所有者/リポジトリ`。GitHubにない場合は空にして `src` にURLを書く |
+| `kind` | `docker`（コマンド1つ）、`compose`（公式の構成）、`k8s`、`cli` |
+| `cmd` / `open` / `login` | 起動コマンド / 開くURL / 初期ログイン |
+| `lic` | `oss`、`mixed`（一部制限）、`source`（ソース公開型） |
+| `status` | `ok`、`caution`（注意あり）、`avoid`（新規採用は非推奨） |
+| `score` | 定番度、導入しやすさ、汎用性、拡張性、将来性（各1〜5） |
+| `check` | 起動確認の方法。`http`（`open` のURLが応答）、`tcp`（30秒動き続ける）、`exit`（正常終了）、`skip`（対象外） |
+
+コマンドは bash と PowerShell の両方で動く形にします。ポートは `127.0.0.1:` を付けて公開し、現在のフォルダは `"${PWD}:/x"` と書きます。
+
+最新版の番号は `note` に書かず、自動取得に任せます。
+
+## 手元で確認する
 
 ```sh
-git init -b main
-git add .
-git commit -m "init"
-git remote add origin https://github.com/<ユーザー名>/<リポジトリ名>.git
-git push -u origin main
+python scripts/check_catalog.py --offline   # データの整合性
+python -m http.server 8000                  # http://localhost:8000/ で表示
 ```
 
-## 客観指標（GitHub スター数など）
-- `scripts/fetch_metrics.py` が GitHub API からスター数・最新リリース・ライセンス・最終 push を取得し、`metrics.json` に保存します。
-- `.github/workflows/metrics.yml` が毎週月曜に自動実行します。初回は Actions タブから **Update metrics** を手動実行（Run workflow）してください。
-- 取得後、`pages.yml` が自動で再デプロイします。
-- 対象リポジトリの追加・修正は `scripts/fetch_metrics.py` の `REPOS` を編集します。
+`index.html` を直接開くとデータを読み込めないため、必ずサーバー経由で開きます。
+
+## 自動処理（GitHub Actions）
+
+| ワークフロー | 実行時期 | 内容 |
+|---|---|---|
+| Deploy to GitHub Pages | `main` へのpush、下の2つの完了後 | サイトを公開 |
+| Update metrics | 毎週月曜、データ変更時 | GitHubの指標を取得し、イメージとリンクの有無を確認 |
+| Verify commands | 毎月1日は全件、データ変更時は変更分と未合格分 | 掲載コマンドと構成例を実際に起動して確認 |
+
+起動確認に失敗したツールは「起動確認済み」の表示が消えます。理由は `data/smoke.json` の `detail` に残ります。

@@ -8,6 +8,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:   # pushのときは、変更したものと未合格のものだけを検証する
+  CHANGED_ONLY: ${{ github.event_name == 'push' && '1' || '0' }}
 concurrency:
   group: smoke-${{ github.ref }}
   cancel-in-progress: true
@@ -50,10 +52,17 @@ jobs:
         run: |
           python - <<'PY'
           import glob, json
-          out = {}
-          for f in sorted(glob.glob("results/*.json")):
-              out.update(json.load(open(f, encoding="utf-8")))
-          assert out, "no results"
+          read = lambda f: json.load(open(f, encoding="utf-8"))
+          files = glob.glob("results/*.json")
+          assert files, "no results"
+          try:
+              out = read("data/smoke.json")
+          except FileNotFoundError:
+              out = {}
+          for f in files:
+              out.update(read(f))
+          ids = {t["id"] for t in read("data/catalog.json")["tools"] if t["check"] != "skip"} | {"stack:" + s["id"] for s in read("data/stacks.json")}
+          out = {k: v for k, v in out.items() if k in ids}
           json.dump(dict(sorted(out.items())), open("data/smoke.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
           print(sum(v["ok"] for v in out.values()), "/", len(out), "passed")
           PY

@@ -1177,13 +1177,6 @@
 "release": "v2.8.4",
 "release_date": "2026-12-23"
 },
-"pocketbase": {
-"stars": 61660,
-"pushed": "2026-10-26",
-"archived": true,
-"release": "v0.40.6",
-"release_date": "2026-10-23"
-},
 "supabase": {
 "stars": 116636,
 "pushed": "2026-12-30",

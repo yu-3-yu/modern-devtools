@@ -3,336 +3,184 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>モダン開発ツール カタログ | コンテナで試せる (2026年12月版)</title>
-<style>
-:root{--bg:#f6f7f9;--fg:#1c2330;--mut:#667085;--card:#fff;--bd:#e3e6eb;--ac:#2563eb;--code:#0f172a}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e6e9ef;--mut:#9aa4b2;--card:#171b22;--bd:#2a313c;--ac:#6ea0ff;--code:#05070a}}
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.6 system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;background:var(--bg);color:var(--fg)}
-header{padding:40px 20px 20px;max-width:1200px;margin:auto}
-h1{margin:0 0 6px;font-size:28px}
-header p{margin:0;color:var(--mut)}
-.bar{position:sticky;top:0;background:var(--bg);padding:12px 20px;border-bottom:1px solid var(--bd);z-index:5}
-.bar>div{max-width:1200px;margin:auto}
-input{width:100%;padding:10px 14px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:4px 12px;border-radius:99px;cursor:pointer;font-size:13px}
-.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
-main{max-width:1200px;margin:auto;padding:20px}
-.count{color:var(--mut);font-size:13px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.card h3{margin:0;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.card h3 a{color:var(--fg);text-decoration:none}
-.card h3 a:hover{color:var(--ac)}
-.tag{font-size:11px;color:var(--ac);border:1px solid var(--ac);border-radius:4px;padding:0 6px;white-space:nowrap}
-.card p{margin:0;color:var(--mut);font-size:14px}
-.cmd{position:relative;background:var(--code);color:#d6e2ff;border-radius:6px;padding:8px 54px 8px 10px;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all;margin-top:auto}
-.cmd button{position:absolute;top:6px;right:6px;font-size:11px;padding:2px 8px;border-radius:4px;border:1px solid #475569;background:#1e293b;color:#cbd5e1;cursor:pointer}
-
-select{margin-top:10px;padding:6px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)}
-.tabs{display:flex;gap:8px;margin-bottom:10px}
-.tab{padding:6px 16px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;cursor:pointer;font-size:14px;font-weight:600}
-.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.rate{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);gap:6px;flex-wrap:wrap}
-.stars{color:#f59e0b;font-size:16px;letter-spacing:1px}
-.tot{font-weight:700;color:var(--fg);font-size:13px}
-.axes{display:flex;gap:4px;flex-wrap:wrap}
-.ax{font-size:11px;border:1px solid var(--bd);border-radius:4px;padding:0 6px;color:var(--mut)}
-.ax b{color:var(--fg)}
-.card.s5{border-color:#f59e0b}
-p.use{color:var(--fg);font-size:13.5px;margin:0}
-p.why{color:var(--fg);font-size:13px;background:rgba(245,158,11,.1);border-radius:6px;padding:4px 8px;margin:0}
-p.note{font-size:12.5px;color:#b45309;background:rgba(245,158,11,.12);border-radius:6px;padding:4px 8px;margin:0}
-@media(prefers-color-scheme:dark){p.note{color:#fbbf24}}
-details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 16px;margin-top:14px;font-size:14px}
-summary{cursor:pointer;font-weight:600}
-table{border-collapse:collapse;width:100%;margin-top:8px;font-size:13px}
-td,th{border-bottom:1px solid var(--bd);padding:5px 8px;text-align:left;vertical-align:top}
-.cmp{margin-top:10px}
-.cmp .pick{margin-top:8px;font-weight:600;color:var(--ac)}
-.cmp td:first-child{white-space:nowrap;font-weight:600}
-.sc{font-size:11px;color:#f59e0b;font-weight:400}
-.hide{display:none}
-.met{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
-.met b{color:var(--fg)}
-.met .warn{color:#dc2626;font-weight:700}
-footer{max-width:1200px;margin:auto;padding:20px;color:var(--mut);font-size:12px}
-</style>
+<title>モダン開発ツールカタログ | コンテナで試せる開発ツールの選定ガイド</title>
+<meta name="description" content="CI/CD、テスト、監視、認証、データベース、AIまで。コンテナで試せる開発ツールを、評価・ライセンス・起動コマンドつきで比較できる選定ガイドです。">
+<meta property="og:title" content="モダン開発ツールカタログ">
+<meta property="og:description" content="コンテナで試せる開発ツールを、評価・ライセンス・起動コマンドつきで比較できる選定ガイド">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta name="theme-color" content="#0b2a4a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header>
-  <h1>🧰 モダン開発ツール カタログ <small style="font-size:14px;color:var(--mut)">2026年12月版</small></h1>
-  <p>システム開発で使えるツールを、コンテナで気軽に試せる形でまとめました。ランキングは5軸(定番度・導入しやすさ・汎用性・拡張性・将来性)の各5点、25点満点の評価です。</p>
-  <details>
-    <summary>📊 評価の見方・調査について・網羅性</summary>
-    <p><b>★の基準(25点満点):</b> ★5=21点以上(迷ったらまずこれ) / ★4=18〜20 / ★3=15〜17 / ★2=12〜14 / ★1=11以下。点数は私の主観評価で、公式の指標ではありません。チームの規模・既存環境で最適解は変わります。</p>
-    <p><b>客観指標:</b> 各カードの⭐(スター数)・📦(最新リリース)・📝(ライセンス)・🔄(最終push)は、GitHub APIから毎週自動取得した値です(GitHub外のツールは「指標なし」)。5軸の点数(主観)と合わせて判断してください。スター数は人気の目安であり品質の保証ではありません。</p>
-    <p><b>情報の鮮度:</b> 2026年12月31日時点にウェブ検索で確認した内容を反映しています。バージョンや日付は二次情報(まとめサイト等)に基づくものがあり、『未確認』と書いた箇所は断定していません。コマンドは実行検証していません。<b>本番利用前に必ず公式ドキュメントで最新を確認してください。</b></p>
-    <table>
-      <tr><th>工程</th><th>カバー</th><th>備考</th></tr>
-      <tr><td>企画・設計・ドキュメント</td><td>◎</td><td>図・Wiki・API仕様・デザイン</td></tr>
-      <tr><td>開発環境・API・DB</td><td>○</td><td>言語別のlinter/formatter/IDEは対象外</td></tr>
-      <tr><td>ソース管理・CI/CD</td><td>◎</td><td>SaaS(GitHub Actions等)は対象外</td></tr>
-      <tr><td>テスト</td><td>◎</td><td>単体テストFW(JUnit/pytest等)は言語依存のため除外</td></tr>
-      <tr><td>セキュリティ</td><td>○</td><td>ペネトレ・WAF・コンプライアンス系は薄い</td></tr>
-      <tr><td>インフラ・IaC・K8s</td><td>○</td><td>クラウド固有サービスは対象外</td></tr>
-      <tr><td>監視・運用</td><td>○</td><td>インシデント管理/オンコールは弱い</td></tr>
-      <tr><td>データ・DB・メッセージング・AI</td><td>○</td><td>RDB/NoSQL/分析/検索/キュー/S3互換を主要どころカバー</td></tr>
-      <tr><td>Kubernetes運用</td><td>○</td><td>GitOps/ポリシー/メッシュ/バックアップ。マネージドK8s固有は対象外</td></tr>
-    </table>
-    <p>⚠ 「全ツールを網羅」ではなく、<b>コンテナで気軽に試せる主要OSS</b>を厳選した一覧です。</p>
-  </details>
-  <details>
-    <summary>🚀 迷ったらこの構成（目的別スターター）</summary>
-    <table>
-      <tr><th>目的</th><th>最初に入れる組み合わせ</th></tr>
-      <tr><td>個人/小チームの開発基盤</td><td>Gitea + Renovate + Trivy(固定版) + Gitleaks + Uptime Kuma</td></tr>
-      <tr><td>品質を上げたい(テスト)</td><td>Playwright + Testcontainers + k6 + WireMock</td></tr>
-      <tr><td>ローカル開発を快適に</td><td>Dev Containers + PostgreSQL + Mailpit (+ LocalStackは認証要)</td></tr>
-      <tr><td>監視をゼロから</td><td>Prometheus + Grafana + Loki + Alloy/OTel Collector</td></tr>
-      <tr><td>ドキュメント整備</td><td>Zensical(またはDocusaurus) + draw.io + Swagger UI + HedgeDoc</td></tr>
-      <tr><td>社内AI活用</td><td>Ollama + Open WebUI (+ Dify / n8n)</td></tr>
-    </table>
-  </details>
-</header>
-<div class="bar"><div>
-  <div class="tabs"><button class="tab on" data-v="catalog">📚 カタログ・ランキング</button><button class="tab" data-v="compare">⚖ 用途別 比較表</button></div>
-  <div id="search">
-    <input id="q" type="search" placeholder="🔍 ツール名・用途で検索（例: テスト, wiki, 監視）">
-    <select id="sort"><option value="rank">おすすめ順(総合点)</option><option value="stars">GitHubスター数順</option><option value="list">掲載順(カテゴリ別)</option></select>
-    <div class="chips" id="chips"></div>
+<a class="skip" href="#catalog">本文へ移動</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="28" height="28"><span>モダン開発ツールカタログ</span></a>
+    <nav aria-label="メイン">
+      <a href="#stacks">構成例</a><a href="#catalog">ツール一覧</a><a href="#compare">用途別比較</a><a href="#guide">導入ガイド</a><a href="#about">評価基準</a>
+    </nav>
   </div>
-</div></div>
+</header>
+
 <main>
-  <section id="catalog"><div class="count" id="count"></div><div class="grid" id="grid"></div></section>
-  <section id="compare" class="hide"></section>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>開発ツールを、<br>選ぶ前に動かして確かめる。</h1>
+      <p>CI/CD、テスト、監視、認証、データベース、AI。コンテナで試せるツールを、評価・ライセンス・起動コマンドつきでまとめました。</p>
+      <form id="hero-search" role="search">
+        <label class="vh" for="hq">ツールを検索</label>
+        <input id="hq" type="search" placeholder="やりたいことやツール名（例: 負荷テスト、社内Wiki）" autocomplete="off">
+        <button class="btn primary">検索</button>
+      </form>
+      <p class="quick" id="quick"></p>
+    </div>
+    <dl class="figures" id="figures"></dl>
+  </div>
+</section>
+
+<section class="band" id="stacks">
+  <div class="wrap">
+    <h2>目的から選ぶ構成例</h2>
+    <p class="lead">複数のツールを組み合わせた、そのまま起動できる <code>compose.yaml</code> です。</p>
+    <div class="stacks" id="stack-list"></div>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="wrap">
+    <h2>ツール一覧</h2>
+    <div class="layout">
+      <aside>
+        <button class="btn filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters">絞り込み</button>
+        <div id="filters">
+          <fieldset><legend>カテゴリ</legend><div id="f-cat" class="opts"></div></fieldset>
+          <fieldset><legend>ライセンス</legend><div id="f-lic" class="opts"></div></fieldset>
+          <fieldset><legend>試し方</legend><div id="f-kind" class="opts"></div></fieldset>
+          <fieldset><legend>状態</legend>
+            <label class="check"><input type="checkbox" id="f-ver"> 起動確認済みのみ</label>
+            <label class="check"><input type="checkbox" id="f-safe"> 注意・非推奨を除く</label>
+          </fieldset>
+        </div>
+      </aside>
+      <div>
+        <div class="toolbar">
+          <label class="vh" for="q">一覧を検索</label>
+          <input id="q" type="search" placeholder="ツール名・用途・説明で絞り込み" autocomplete="off">
+          <label class="vh" for="sort">並び順</label>
+          <select id="sort">
+            <option value="score">評価が高い順</option>
+            <option value="easy">導入しやすい順</option>
+            <option value="future">将来性が高い順</option>
+            <option value="stars">GitHubスターが多い順</option>
+            <option value="recent">最近リリースされた順</option>
+            <option value="name">名前順</option>
+          </select>
+        </div>
+        <p class="count" aria-live="polite"><span id="count"></span> <button class="link" id="reset" hidden>条件をすべて解除</button></p>
+        <div class="cards" id="cards"></div>
+        <button class="btn more" id="more" hidden>さらに表示</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <div class="wrap">
+    <h2>用途別の比較</h2>
+    <p class="lead">同じ目的で使うツールを並べ、選び方の結論を添えました。</p>
+    <div class="cmp-layout">
+      <div>
+        <label class="vh" for="cmp-select">用途</label>
+        <select id="cmp-select"></select>
+        <div id="cmp-list" class="cmp-list"></div>
+      </div>
+      <div id="cmp-body" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <h2>導入ガイド</h2>
+    <p class="lead">試用から業務利用に進むときに、つまずきやすい点をまとめました。</p>
+    <h3>掲載コマンドの使い方</h3>
+    <div class="notes">
+      <p>コマンドは bash と PowerShell の両方で動く書き方にしています。<code>${PWD}</code> は現在のフォルダを指し、設定ファイルやテストコードを置いた場所で実行します。Windowsのコマンドプロンプトには対応していません。</p>
+      <p>公開先を <code>127.0.0.1</code> に限定しているため、接続できるのは起動したPCだけです。他のPCから使う場合は、認証とHTTPSを用意してから範囲を広げてください。</p>
+      <p>同じポートを使うツールは同時に起動できません。<code>127.0.0.1:3000:3000</code> の左側の番号を <code>3010</code> などに変えると共存できます。</p>
+      <p>停止と削除は <code>docker rm -f コンテナ名</code> です。<code>-v</code> で名前を付けたボリュームのデータは残ります。</p>
+    </div>
+    <h3>業務で使う前の確認事項</h3>
+    <div class="scroll"><table class="check-table">
+      <thead><tr><th scope="col">観点</th><th scope="col">確認すること</th><th scope="col">見落とした場合に起きること</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">ライセンス</th><td>OSSか、ソース公開型か。社外への提供や製品への組み込みに当たらないか。Docker Desktop自体にも企業規模による有償条件がある。</td><td>契約違反、あとからの置き換え</td></tr>
+        <tr><th scope="row">版の固定</th><td><code>latest</code> を使わず版を指定する。CIで使うツールはダイジェスト（<code>@sha256:…</code>）で固定する。</td><td>予期しない更新での停止、改ざんされた版の実行</td></tr>
+        <tr><th scope="row">データの保存先</th><td>DBとアップロードファイルがボリュームに保存されているか。試用向けの内蔵DBのままになっていないか。</td><td>コンテナの作り直しで全データを失う</td></tr>
+        <tr><th scope="row">バックアップ</th><td>DBのダンプとボリュームを別の場所へ定期保存し、実際に復元できるか試す。</td><td>障害時に戻せない</td></tr>
+        <tr><th scope="row">認証と通信</th><td>初期パスワードを変更し、HTTPSを有効にする。社内のSSOと連携できるか。</td><td>不正ログイン、情報漏えい</td></tr>
+        <tr><th scope="row">権限</th><td><code>docker.sock</code> の共有や <code>--privileged</code> が本当に必要か。</td><td>コンテナ経由でのホスト乗っ取り</td></tr>
+        <tr><th scope="row">更新の担当</th><td>脆弱性情報を誰が見て、いつ更新するか。更新前に検証する場所があるか。</td><td>既知の脆弱性を放置</td></tr>
+        <tr><th scope="row">社内ネットワーク</th><td>プロキシ、独自の証明書、レジストリへの接続制限。閉域ではイメージを事前に社内へ取り込む。</td><td>現場で起動できない</td></tr>
+        <tr><th scope="row">撤退のしやすさ</th><td>データを標準的な形式で書き出せるか。開発が終了したときの代替はあるか。</td><td>開発終了時に移行できない</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <h2>評価基準と情報の確かさ</h2>
+    <div class="about">
+      <div>
+        <h3>評価点</h3>
+        <p>5つの観点を各5点、合計25点で採点しています。作成者の主観による目安で、製品の優劣を保証するものではありません。用途の異なるツール同士の点数は比べず、同じカテゴリの中で参考にしてください。</p>
+        <dl class="axes-def">
+          <div><dt>定番度</dt><dd>採用実績と情報の多さ</dd></div>
+          <div><dt>導入しやすさ</dt><dd>起動するまでの手間の少なさ</dd></div>
+          <div><dt>汎用性</dt><dd>使える場面の広さ</dd></div>
+          <div><dt>拡張性</dt><dd>プラグイン・APIと規模拡大への対応</dd></div>
+          <div><dt>将来性</dt><dd>開発の活発さと運営・ライセンスの安定</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>自動で更新・検証している情報</h3>
+        <ul>
+          <li>スター数、最新リリース、開発終了の有無はGitHubから毎週取得しています。<span id="m-date"></span></li>
+          <li>「起動確認済み」は、掲載コマンドを検証環境（Linux）で実際に起動し、応答を確認したものです。<span id="s-date"></span></li>
+          <li>外部サービスとの契約、対象アプリ、Kubernetesクラスタなどが必要なツールは、起動確認の対象外です。</li>
+        </ul>
+        <h3>ライセンスの区分</h3>
+        <ul>
+          <li><b>OSS</b>：OSI承認ライセンスなどのオープンソース。</li>
+          <li><b>一部制限</b>：中核はOSSで、一部の機能や配布物に別の条件がある。</li>
+          <li><b>ソース公開型</b>：ソースは読めるが、再販や競合利用などに制限がある独自ライセンス。</li>
+        </ul>
+        <p>条件は改定されます。業務で使う前に、必ず公式のライセンス文書を確認してください。</p>
+      </div>
+    </div>
+    <h3>掲載していないもの</h3>
+    <p>SaaS専用や商用のみの製品、言語ごとのリンター・単体テストフレームワーク、IDEは対象外です。すべてのツールを網羅するものではありません。</p>
+  </div>
+</section>
 </main>
-<footer>※ 調査日: 2026-12-31(ウェブ検索ベース)。イメージ名・タグ・ライセンスは変わる場合があります。各公式ドキュメントを確認してください。<br>※ 「Compose」と記載のものは、公式の docker compose 構成の利用を推奨します。</footer>
-<script>
-const TOOLS = [
-["GitLab CE", "ソース管理・CI/CD", "Git管理・CI/CD・レジストリ・Issueまで一体のDevOpsプラットフォーム。要メモリ4GB以上。", "https://docs.gitlab.com/install/docker/", "docker run -d -p 8929:80 -p 2224:22 --shm-size 256m -v gitlab-data:/var/opt/gitlab gitlab/gitlab-ce:<19.x固定タグ>"],
-["Gitea", "ソース管理・CI/CD", "軽量なセルフホストGitサービス。Actions互換のCIも搭載。", "https://docs.gitea.com/", "docker run -d -p 3000:3000 -p 2222:22 -v gitea-data:/data gitea/gitea:latest"],
-["Forgejo", "ソース管理・CI/CD", "Gitea派生のコミュニティ主導Git forge。四半期ごとにメジャー更新され、LTS版(v15系)が選べる。", "https://forgejo.org/docs/", "docker run -d -p 3000:3000 -p 2222:22 -v forgejo-data:/data codeberg.org/forgejo/forgejo:15"],
-["Jenkins", "ソース管理・CI/CD", "定番のCIサーバー。プラグインが豊富。", "https://www.jenkins.io/doc/book/installing/docker/", "docker run -d -p 8080:8080 -p 50000:50000 -v jenkins-data:/var/jenkins_home jenkins/jenkins:lts-jdk21"],
-["Woodpecker CI", "ソース管理・CI/CD", "コンテナネイティブな軽量CI。YAMLでパイプライン定義。(Compose)", "https://woodpecker-ci.org/docs/administration/deployment/docker-compose", "docker pull woodpeckerci/woodpecker-server:latest  # serverとagentをComposeで構成"],
-["Renovate", "ソース管理・CI/CD", "依存ライブラリの更新PRを自動作成するボット。", "https://docs.renovatebot.com/", "docker run --rm -e RENOVATE_TOKEN=xxx ghcr.io/renovatebot/renovate <org>/<repo>"],
-["Nexus Repository", "ソース管理・CI/CD", "Maven/npm/Docker等を扱う成果物リポジトリ。無料のCommunity Editionは利用量(リクエスト/コンポーネント数)に上限あり。", "https://help.sonatype.com/en/sonatype-nexus-repository.html", "docker run -d -p 8081:8081 -v nexus-data:/nexus-data sonatype/nexus3"],
-["Harbor", "ソース管理・CI/CD", "脆弱性スキャン付きのプライベートコンテナレジストリ。(Compose)", "https://goharbor.io/docs/", "# 公式インストーラ(docker compose)を使用\ncurl -LO https://github.com/goharbor/harbor/releases/latest"],
-["Playwright", "テスト自動化", "Chromium/Firefox/WebKit対応のE2Eテストフレームワーク。", "https://playwright.dev/docs/docker", "docker run --rm -it -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.66.0-noble npx playwright test"],
-["Cypress", "テスト自動化", "開発者体験に優れたE2E/コンポーネントテスト。", "https://docs.cypress.io/", "docker run --rm -v \"$PWD\":/e2e -w /e2e cypress/included:16.4.0"],
-["Selenium Grid", "テスト自動化", "ブラウザ自動化の標準。ブラウザ入りコンテナをすぐ起動。", "https://github.com/SeleniumHQ/docker-selenium", "docker run -d -p 4444:4444 -p 7900:7900 --shm-size 2g selenium/standalone-chrome:latest"],
-["Robot Framework", "テスト自動化", "キーワード駆動の受入テスト。非エンジニアにも読みやすい。", "https://robotframework.org/", "docker run --rm -v \"$PWD\":/opt/robotframework/tests ppodgorsek/robot-framework:latest"],
-["k6", "テスト自動化", "JavaScriptで書く負荷テストツール。Grafana連携が容易。", "https://grafana.com/docs/k6/latest/", "docker run --rm -i grafana/k6 run - <script.js"],
-["Locust", "テスト自動化", "Pythonで書く分散負荷テスト。WebUI付き。", "https://locust.io/", "docker run -p 8089:8089 -v \"$PWD\":/mnt/locust locustio/locust -f /mnt/locust/locustfile.py"],
-["Apache JMeter", "テスト自動化", "GUI/CLI対応の老舗負荷・性能テストツール。", "https://jmeter.apache.org/", "# justb4/jmeterは更新停止。公式zip(5.6.x)をeclipse-temurin:21上で動かすDockerfileを自作"],
-["Newman (Postman)", "テスト自動化", "PostmanコレクションをCIで実行するCLI。Postman公式は保守終了扱いで、後継はPostman CLI(要ログイン/APIキー)。", "https://learning.postman.com/docs/collections/using-newman-cli/command-line-integration-with-newman/", "docker run --rm -v \"$PWD\":/etc/newman postman/newman run collection.json"],
-["Testcontainers", "テスト自動化", "テストコードからDB等を使い捨てコンテナで起動するライブラリ(Java/Go/Node/Python等)。", "https://testcontainers.com/", "# ライブラリ。例: npm i testcontainers / pip install testcontainers"],
-["WireMock", "テスト自動化", "HTTP APIのモック/スタブサーバー。3系は保守モードで、4系がベータ中。", "https://wiremock.org/docs/docker/", "docker run -d -p 8080:8080 -v \"$PWD\":/home/wiremock wiremock/wiremock:latest"],
-["Pact Broker", "テスト自動化", "コンシューマ駆動契約テストの契約管理サーバー。", "https://docs.pact.io/pact_broker", "docker run -d -p 9292:9292 pactfoundation/pact-broker  # 要DB設定"],
-["Allure Report", "テスト自動化", "テスト結果を見やすいレポートに可視化。現行はAllure 3で、公式のself-hosted storage(Docker)手順に移行。", "https://allurereport.org/docs/guides/self-hosted-storage-docker/", "# 旧: frankescobar/allure-docker-service はAllure 2系のコミュニティ製。公式docsのDocker手順を参照"],
-["Mockoon", "テスト自動化", "GUI/CLIで作れるモックAPI。", "https://mockoon.com/cli/", "docker run -d -p 3000:3000 -v \"$PWD\"/data.json:/data mockoon/cli:latest -d data -p 3000"],
-["SonarQube Community", "セキュリティ・品質", "静的解析によるコード品質・脆弱性の継続的検査。現在の名称は『Community Build』(YY.M形式のバージョン)。", "https://docs.sonarsource.com/sonarqube-server/", "docker run -d -p 9000:9000 sonarqube:community"],
-["Trivy", "セキュリティ・品質", "イメージ/IaC/依存関係/シークレットの脆弱性スキャナ。⚠2026/3にサプライチェーン侵害(悪意あるバージョンが配布)があったため必ずバージョン固定。", "https://trivy.dev/", "docker run --rm aquasec/trivy:<公式Advisoryで確認した安全なバージョン> image nginx:latest   # :latest は使わない"],
-["Semgrep", "セキュリティ・品質", "ルールベースの高速静的解析(SAST)。", "https://semgrep.dev/docs/", "docker run --rm -v \"$PWD\":/src semgrep/semgrep semgrep scan --config auto"],
-["Gitleaks", "セキュリティ・品質", "Gitリポジトリ内のシークレット漏洩検出。機能は完成扱いで今後はセキュリティ修正のみ。作者が後継のBetterleaksを公開。", "https://github.com/gitleaks/gitleaks", "docker run --rm -v \"$PWD\":/path zricethezav/gitleaks:latest detect --source /path"],
-["OWASP ZAP", "セキュリティ・品質", "Webアプリの動的脆弱性診断(DAST)。", "https://www.zaproxy.org/docs/docker/", "docker run --rm -t zaproxy/zap-stable zap-baseline.py -t https://example.com"],
-["Dependency-Track", "セキュリティ・品質", "SBOMを取り込み依存関係リスクを継続監視。v5が登場しv4は最終版(4.14.x)。v5はPostgreSQL必須の新構成。", "https://dependencytrack.org/", "# v5はPostgreSQL必須の新構成。公式docsのDocker Compose手順を参照 (旧: dependencytrack/bundled はv4)"],
-["Keycloak", "セキュリティ・品質", "OIDC/SAML対応のSSO・ID管理基盤。", "https://www.keycloak.org/getting-started/getting-started-docker", "docker run -p 8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak start-dev"],
-["HashiCorp Vault", "セキュリティ・品質", "シークレット管理・動的クレデンシャル。2.0系。ライセンスはBSL(非OSS)で、IBM傘下。OSS代替はOpenBao。", "https://developer.hashicorp.com/vault", "docker run --cap-add=IPC_LOCK -p 8200:8200 hashicorp/vault server -dev"],
-["Authentik", "セキュリティ・品質", "モダンなUIのIdP/SSO。(Compose)", "https://docs.goauthentik.io/", "# 公式のdocker-compose.ymlを利用\ncurl -O https://goauthentik.io/docker-compose.yml"],
-["HedgeDoc", "ドキュメント・設計", "Markdownのリアルタイム共同編集。議事録・手順書に最適。", "https://docs.hedgedoc.org/", "docker run -d -p 3000:3000 -e CMD_DB_URL=sqlite:///data/db.sqlite -e CMD_DOMAIN=localhost -e CMD_ALLOW_ANONYMOUS=true -v hedgedoc-data:/data quay.io/hedgedoc/hedgedoc:1.12.0"],
-["Wiki.js", "ドキュメント・設計", "多機能Wiki。v3が登場(PostgreSQL 17+必須・SQLite廃止・v2からは移行作業が必要)。下記コマンドは従来のv2系。", "https://docs.requarks.io/", "docker run -d -p 3000:3000 -e DB_TYPE=sqlite -e DB_FILEPATH=/data/db.sqlite -v wikijs-data:/data ghcr.io/requarks/wiki:2"],
-["BookStack", "ドキュメント・設計", "本/章/ページ構造で整理するWiki。(Compose)", "https://www.bookstackapp.com/docs/", "docker pull lscr.io/linuxserver/bookstack  # DBとComposeで構成"],
-["Outline", "ドキュメント・設計", "Notion風のチームナレッジベース。ライセンスはBSL 1.1(ソース公開型)。社内利用はOK。", "https://docs.getoutline.com/", "# 公式docs参照(Postgres/Redis/認証プロバイダが必要)"],
-["MkDocs Material", "ドキュメント・設計", "MarkdownからドキュメントサイトをビルドするDocs-as-Codeの定番テーマ。⚠保守モード(重大修正・セキュリティ更新は2027/5/5まで)。新規はZensical推奨。", "https://squidfunk.github.io/mkdocs-material/", "docker run --rm -it -p 8000:8000 -v \"$PWD\":/docs squidfunk/mkdocs-material"],
-["Zensical", "ドキュメント・設計", "Material for MkDocsの開発チームによる後継の静的サイトジェネレータ(MIT)。現在はベータ(0.x)で、MkDocsプラグインとは互換なし。", "https://zensical.org/", "pip install zensical && zensical new my-docs && cd my-docs && zensical serve"],
-["Docusaurus", "ドキュメント・設計", "React製のドキュメント/ブログサイトジェネレータ。", "https://docusaurus.io/", "docker run --rm -it -v \"$PWD\":/w -w /w -p 3000:3000 node:22 npx create-docusaurus@latest site classic"],
-["Swagger UI", "ドキュメント・設計", "OpenAPI仕様をブラウザで閲覧・試行。", "https://swagger.io/tools/swagger-ui/", "docker run -p 8080:8080 -e SWAGGER_JSON=/spec/openapi.yaml -v \"$PWD\":/spec swaggerapi/swagger-ui"],
-["draw.io (diagrams.net)", "ドキュメント・設計", "セルフホストできる図表作成ツール。", "https://www.drawio.com/", "docker run -d -p 8080:8080 jgraph/drawio"],
-["Excalidraw", "ドキュメント・設計", "手書き風のホワイトボード/図解。", "https://excalidraw.com/", "docker run -d -p 5000:80 excalidraw/excalidraw"],
-["PlantUML Server", "ドキュメント・設計", "テキストからUML図を生成するサーバー。", "https://plantuml.com/", "docker run -d -p 8080:8080 plantuml/plantuml-server:jetty"],
-["Kroki", "ドキュメント・設計", "Mermaid/PlantUML/Graphviz等を統一APIで描画。", "https://kroki.io/", "docker run -d -p 8000:8000 yuzutech/kroki"],
-["Redmine", "プロジェクト管理", "国内でも定番のチケット管理。", "https://www.redmine.org/", "docker run -d -p 3000:3000 -v redmine-files:/usr/src/redmine/files redmine"],
-["OpenProject", "プロジェクト管理", "ガントチャート/アジャイル対応の統合PM。", "https://www.openproject.org/docs/installation-and-operations/installation/docker/", "docker run -d -p 8080:80 -e OPENPROJECT_SECRET_KEY_BASE=secret -e OPENPROJECT_HOST__NAME=localhost:8080 -e OPENPROJECT_HTTPS=false openproject/openproject:17"],
-["Plane", "プロジェクト管理", "Jira/Linear代替のOSS課題管理。(Compose)", "https://docs.plane.so/", "# 公式のセットアップスクリプト(docker compose)を利用"],
-["Vikunja", "プロジェクト管理", "シンプルなタスク管理(2系)。2026年にセキュリティ修正が多く、更新を欠かさないこと。", "https://vikunja.io/", "docker run -d -p 3456:3456 -v vikunja-files:/app/vikunja/files vikunja/vikunja"],
-["Taiga", "プロジェクト管理", "スクラム/カンバン向けアジャイルPM。(Compose)", "https://docs.taiga.io/", "# 公式のdocker-composeを利用"],
-["Grafana", "監視・可観測性", "ダッシュボード可視化の定番。", "https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/", "docker run -d -p 3000:3000 grafana/grafana-oss"],
-["Prometheus", "監視・可観測性", "メトリクス収集・アラート。", "https://prometheus.io/docs/prometheus/latest/installation/", "docker run -d -p 9090:9090 prom/prometheus"],
-["Loki", "監視・可観測性", "ラベルベースの軽量ログ集約。Promtailは2026/3でEOLのため、収集にはGrafana Alloyを使う。", "https://grafana.com/docs/loki/latest/", "docker run -d -p 3100:3100 grafana/loki:latest"],
-["Jaeger", "監視・可観測性", "分散トレーシング。v1は2025末でEOL、現行はv2(OTel Collectorベース)。", "https://www.jaegertracing.io/docs/", "docker run -d -p 16686:16686 -p 4317:4317 -p 4318:4318 cr.jaegertracing.io/jaegertracing/jaeger:<v2系タグ>   # 起動フラグは公式docs確認"],
-["OpenTelemetry Collector", "監視・可観測性", "テレメトリの受信・加工・転送ハブ。", "https://opentelemetry.io/docs/collector/", "docker run -p 4317:4317 -p 4318:4318 otel/opentelemetry-collector-contrib:<タグ>   # 多くの用途でcontrib版が必要"],
-["Uptime Kuma", "監視・可観測性", "死活監視とステータスページ。導入が非常に簡単。", "https://github.com/louislam/uptime-kuma", "docker run -d -p 3001:3001 -v uptime-kuma:/app/data louislam/uptime-kuma:2"],
-["SigNoz", "監視・可観測性", "ログ/メトリクス/トレース統合のOSS APM。(Compose)", "https://signoz.io/docs/install/docker/", "git clone -b main https://github.com/SigNoz/signoz.git && cd signoz/deploy/docker && docker compose up -d"],
-["GlitchTip", "監視・可観測性", "Sentry互換のエラートラッキング。(Compose)", "https://glitchtip.com/documentation/install", "# 公式のdocker-composeを利用"],
-["Dozzle", "監視・可観測性", "Dockerコンテナログをブラウザでリアルタイム閲覧。", "https://dozzle.dev/", "docker run -d -p 8888:8080 -v /var/run/docker.sock:/var/run/docker.sock amir20/dozzle:latest"],
-["code-server", "開発環境・基盤", "ブラウザで動くVS Code。", "https://coder.com/docs/code-server", "docker run -d -p 8080:8080 -e PASSWORD=changeme -v \"$PWD\":/home/coder/project codercom/code-server"],
-["Backstage", "開発環境・基盤", "開発者ポータル/サービスカタログ。", "https://backstage.io/", "npx @backstage/create-app@latest"],
-["Portainer", "開発環境・基盤", "Docker/Kubernetesの管理GUI。CE版は2.45 LTSで凍結され、以降はセキュリティ修正が中心。", "https://docs.portainer.io/", "docker run -d -p 9443:9443 -v /var/run/docker.sock:/var/run/docker.sock -v portainer:/data portainer/portainer-ce"],
-["Traefik", "開発環境・基盤", "コンテナ連携が得意なリバースプロキシ。", "https://doc.traefik.io/traefik/", "docker run -d -p 80:80 -p 8080:8080 -v /var/run/docker.sock:/var/run/docker.sock traefik:v3 --api.insecure=true --providers.docker"],
-["Caddy", "開発環境・基盤", "自動HTTPS対応のシンプルなWebサーバー。", "https://caddyserver.com/docs/", "docker run -d -p 80:80 -p 443:443 caddy"],
-["LocalStack", "開発環境・基盤", "AWSサービスをローカルでエミュレート。⚠2026/3以降、無償のCommunity版は終了しアカウント認証トークンが必須。", "https://docs.localstack.cloud/", "docker run -d -p 4566:4566 -e LOCALSTACK_AUTH_TOKEN=<トークン> localstack/localstack   # 無償利用の可否は公式で要確認"],
-["MinIO", "開発環境・基盤", "S3互換オブジェクトストレージ。⚠OSS版はアーカイブ/保守終了で、コミュニティ向けイメージの配布も停止。新規採用は非推奨。", "https://min.io/docs/minio/container/", "# 新規は非推奨(コミュニティ版の配布・修正が終了)。S3互換の代替を公式情報で確認して選定"],
-["Mailpit", "開発環境・基盤", "開発用SMTPサーバー兼メール確認UI。", "https://mailpit.axllent.org/", "docker run -d -p 8025:8025 -p 1025:1025 axllent/mailpit"],
-["PostgreSQL + Adminer", "開発環境・基盤", "定番RDBとブラウザDB管理ツール。", "https://www.postgresql.org/", "docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=pass postgres:18\ndocker run -d -p 8081:8080 adminer"],
-["Redis", "開発環境・基盤", "インメモリKVS・キャッシュ。Redis 8でAGPLv3が選択肢に復活(8系)。BSD系の代替はValkey。", "https://redis.io/", "docker run -d -p 6379:6379 redis:8"],
-["OpenTofu", "IaC・GitOps", "Terraform互換のOSS IaCツール。", "https://opentofu.org/", "docker run --rm -it -v \"$PWD\":/w -w /w ghcr.io/opentofu/opentofu:latest plan"],
-["Argo CD", "IaC・GitOps", "Kubernetes向けGitOps継続的デリバリー。", "https://argo-cd.readthedocs.io/", "kubectl create namespace argocd && kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml"],
-["kind", "IaC・GitOps", "Dockerコンテナ内にローカルK8sクラスタを構築。", "https://kind.sigs.k8s.io/", "kind create cluster"],
-["k3s", "IaC・GitOps", "軽量Kubernetesディストリビューション。", "https://k3s.io/", "docker run -d --privileged -p 6443:6443 rancher/k3s:v1.35.12-k3s1 server"],
-["Atlantis", "IaC・GitOps", "PRコメントでTerraformを実行するレビュー運用ツール。", "https://www.runatlantis.io/", "docker run -d -p 4141:4141 ghcr.io/runatlantis/atlantis:latest server"],
-["Ansible", "IaC・GitOps", "エージェントレスの構成管理・自動化。", "https://docs.ansible.com/", "docker run --rm -it -v \"$PWD\":/w -w /w python:3.12 sh -c \"pip install ansible && ansible-playbook site.yml\""],
-["Ollama", "AI・ローコード", "ローカルでLLMを実行。", "https://ollama.com/", "docker run -d -p 11434:11434 -v ollama:/root/.ollama ollama/ollama"],
-["Open WebUI", "AI・ローコード", "ローカルLLM向けのChat UI。ライセンスにブランド変更の制限あり(ユーザー50人超で再ブランドは要許諾)。", "https://docs.openwebui.com/", "docker run -d -p 3000:8080 -v open-webui:/app/backend/data ghcr.io/open-webui/open-webui:main"],
-["Langfuse", "AI・ローコード", "LLMアプリのトレース・評価・プロンプト管理。2026/1にClickHouse傘下(MITは維持)。構成はClickHouseベース。", "https://langfuse.com/self-hosting", "git clone https://github.com/langfuse/langfuse.git && cd langfuse && docker compose up"],
-["Dify", "AI・ローコード", "LLMアプリ/ワークフロー開発基盤。(Compose)", "https://docs.dify.ai/", "git clone https://github.com/langgenius/dify.git && cd dify/docker && docker compose up -d"],
-["n8n", "AI・ローコード", "ワークフロー自動化(iPaaS的)。ライセンスはSustainable Use License(ソース公開型)。", "https://docs.n8n.io/hosting/", "docker run -d -p 5678:5678 -v n8n:/home/node/.n8n docker.n8n.io/n8nio/n8n"],
-["Appsmith", "AI・ローコード", "社内ツール向けローコード開発。", "https://docs.appsmith.com/", "docker run -d -p 80:80 -v appsmith-stacks:/appsmith-stacks appsmith/appsmith-ce"],
-["PocketBase", "AI・ローコード", "1ファイルのバックエンド(DB+認証+API)。1.0前で破壊的変更あり。公式Dockerイメージは無くDockerfile自作が基本。", "https://pocketbase.io/", "# 公式イメージ無し。公式バイナリを使うDockerfileを作成 (muchobien/pocketbaseはコミュニティ製)"],
-["Supabase", "AI・ローコード", "Firebase代替のBaaS。(Compose)", "https://supabase.com/docs/guides/self-hosting/docker", "git clone --depth 1 https://github.com/supabase/supabase && cd supabase/docker && docker compose up -d"],
-["Hadolint", "セキュリティ・品質", "Dockerfileのlinter。ベストプラクティス違反を検出。", "https://github.com/hadolint/hadolint", "docker run --rm -i hadolint/hadolint < Dockerfile"],
-["Checkov", "セキュリティ・品質", "Terraform/K8s/DockerfileなどIaCの設定ミスを静的検査。", "https://www.checkov.io/", "docker run --rm -v \"$PWD\":/tf bridgecrew/checkov -d /tf"],
-["Syft / Grype", "セキュリティ・品質", "Syftでイメージ等のSBOMを生成し、Grypeで脆弱性照合。", "https://github.com/anchore/syft", "docker run --rm anchore/syft nginx:latest\ndocker run --rm anchore/grype nginx:latest"],
-["Appium", "テスト自動化", "iOS/Androidアプリ・モバイルWebのUI自動テスト(3系)。iOSはmacOSが必要でコンテナ不可。", "https://appium.io/", "docker run -d -p 4723:4723 appium/appium"],
-["Gatling", "テスト自動化", "Scala/Java/Kotlin/JSで書く高性能な負荷テスト。レポートが見やすい。", "https://gatling.io/", "# 公式のMaven/Gradle/npmテンプレートで実行(コンテナはmaven等で実行)"],
-["Toxiproxy", "テスト自動化", "遅延・切断などネットワーク障害を再現する障害注入プロキシ。", "https://github.com/Shopify/toxiproxy", "docker run -d -p 8474:8474 -p 26379:26379 ghcr.io/shopify/toxiproxy"],
-["Schemathesis", "テスト自動化", "OpenAPI定義からテストケースを自動生成するAPIファジング。", "https://schemathesis.readthedocs.io/", "docker run --rm ghcr.io/schemathesis/schemathesis:stable run https://example.com/openapi.json"],
-["Dagger", "ソース管理・CI/CD", "CIパイプラインをコードで書き、ローカルとCIで同じ動作にする基盤。", "https://dagger.io/", "# 公式手順でCLIをインストール後\ndagger call ..."],
-["act", "ソース管理・CI/CD", "GitHub Actionsをローカル(Docker)で実行して検証。", "https://github.com/nektos/act", "act -j <job名>   # Docker Desktopが必要"],
-["Argo Workflows", "ソース管理・CI/CD", "Kubernetes上でコンテナを並列実行するワークフローエンジン。", "https://argoproj.github.io/workflows/", "kubectl create ns argo && kubectl apply -n argo -f https://github.com/argoproj/argo-workflows/releases/latest/download/install.yaml"],
-["Hoppscotch", "API・DB開発", "ブラウザで使える軽量APIクライアント(Postman代替)。", "https://docs.hoppscotch.io/", "docker run -d -p 3000:3000 hoppscotch/hoppscotch  # AIOイメージ。詳細は公式docs"],
-["Bruno", "API・DB開発", "ファイルベースでGit管理しやすいAPIクライアント(Postman代替)。", "https://www.usebruno.com/", "docker run --rm -v \"$PWD\":/w -w /w node:22 npx @usebruno/cli run <フォルダ> --env <環境名>"],
-["Prism (Stoplight)", "API・DB開発", "OpenAPI定義から即座にモックAPIを起動。フロントとバックの並行開発に。", "https://stoplight.io/open-source/prism", "docker run --rm -p 4010:4010 -v \"$PWD\":/t stoplight/prism mock -h 0.0.0.0 /t/openapi.yaml"],
-["OpenAPI Generator", "API・DB開発", "OpenAPI定義からクライアント/サーバーコードを自動生成。", "https://openapi-generator.tech/", "docker run --rm -v \"$PWD\":/local openapitools/openapi-generator-cli generate -i /local/openapi.yaml -g typescript-fetch -o /local/out"],
-["Kong Gateway", "API・DB開発", "プラグインが豊富なAPIゲートウェイ。⚠OSS版の提供継続に疑義(3.10以降の公式OSSリリースが確認できない)。要確認。", "https://docs.konghq.com/gateway/latest/install/docker/", "docker run -d -p 8000:8000 -p 8001:8001 -e KONG_DATABASE=off -e KONG_ADMIN_LISTEN=0.0.0.0:8001 kong:latest"],
-["Flyway", "API・DB開発", "SQLファイルでDBスキーマ変更をバージョン管理。", "https://documentation.red-gate.com/flyway", "docker run --rm -v \"$PWD\"/sql:/flyway/sql flyway/flyway -url=jdbc:postgresql://host/db -user=u -password=p migrate"],
-["Liquibase", "API・DB開発", "XML/YAML/SQLで書けるDBマイグレーション管理。Community 5.0以降はFSLライセンス(ソース公開型・競合商用利用に制限)。", "https://www.liquibase.org/", "docker run --rm -v \"$PWD\":/liquibase/changelog liquibase/liquibase --changelog-file=changelog.xml update"],
-["CloudBeaver", "API・DB開発", "ブラウザで使える多DB対応SQLクライアント。", "https://dbeaver.com/docs/cloudbeaver/", "docker run -d -p 8978:8978 -v cb-data:/opt/cloudbeaver/workspace dbeaver/cloudbeaver"],
-["Metabase", "API・DB開発", "SQLが書けなくてもデータを可視化できるBIツール。", "https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker", "docker run -d -p 3000:3000 metabase/metabase:v0.64.1   # 本番は公式で最新の固定タグを確認"],
-["Apache Kafka", "データ・メッセージング", "高スループットなイベントストリーミング基盤。", "https://kafka.apache.org/", "docker run -d -p 9092:9092 apache/kafka:latest"],
-["RabbitMQ", "データ・メッセージング", "定番のメッセージブローカー。管理UI付き。", "https://www.rabbitmq.com/", "docker run -d -p 5672:5672 -p 15672:15672 rabbitmq:management"],
-["NATS", "データ・メッセージング", "超軽量・高速なメッセージング。", "https://nats.io/", "docker run -d -p 4222:4222 -p 8222:8222 nats:latest"],
-["Valkey", "データ・メッセージング", "Redis互換のOSSインメモリストア(ライセンス面でRedisの代替)。", "https://valkey.io/", "docker run -d -p 6379:6379 valkey/valkey:latest"],
-["Meilisearch", "データ・メッセージング", "導入が簡単で高速な全文検索エンジン。", "https://www.meilisearch.com/docs", "docker run -d -p 7700:7700 -v meili:/meili_data getmeili/meilisearch:latest"],
-["OpenSearch", "データ・メッセージング", "Elasticsearch互換の検索・ログ分析基盤(ダッシュボード付き)。", "https://opensearch.org/docs/latest/install-and-configure/install-opensearch/docker/", "docker run -d -p 9200:9200 -e discovery.type=single-node -e OPENSEARCH_INITIAL_ADMIN_PASSWORD='Str0ng!Passw0rd' opensearchproject/opensearch:latest"],
-["Temporal", "データ・メッセージング", "長時間・失敗に強い処理をコードで書ける耐久ワークフローエンジン。", "https://temporal.io/", "# 公式のtemporalio/docker-composeを利用"],
-["Vector", "監視・可観測性", "ログ/メトリクスの高速な収集・変換・転送エージェント。", "https://vector.dev/", "docker run -d -v \"$PWD\"/vector.yaml:/etc/vector/vector.yaml:ro timberio/vector:latest-alpine"],
-["Sentry (self-hosted)", "監視・可観測性", "アプリのエラー・パフォーマンス監視の定番。(Compose/要リソース)", "https://develop.sentry.dev/self-hosted/", "git clone https://github.com/getsentry/self-hosted && cd self-hosted && ./install.sh"],
-["Grafana Alloy", "監視・可観測性", "テレメトリ(メトリクス/ログ/トレース)収集のGrafana公式エージェント。", "https://grafana.com/docs/alloy/latest/", "docker run -d -p 12345:12345 grafana/alloy:latest run --server.http.listen-addr=0.0.0.0:12345 /etc/alloy/config.alloy"],
-["Unleash", "開発環境・基盤", "フィーチャーフラグ管理。段階リリース・A/Bに。(要DB/Compose)", "https://docs.getunleash.io/", "# 公式のdocker-composeを利用 (unleashorg/unleash-server + Postgres)"],
-["GrowthBook", "開発環境・基盤", "フィーチャーフラグとA/Bテストを一体で扱う。", "https://docs.growthbook.io/self-host", "git clone https://github.com/growthbook/growthbook && cd growthbook && docker compose up -d"],
-["Infisical", "セキュリティ・品質", "開発者向けシークレット管理。.env共有の置き換えに。(Compose)", "https://infisical.com/docs/self-hosting/overview", "# 公式のdocker-composeを利用"],
-["Helm", "IaC・GitOps", "Kubernetesアプリのパッケージ管理。現行はHelm 4。", "https://helm.sh/", "docker run --rm -v \"$PWD\":/apps alpine/helm template /apps/chart"],
-["k9s", "IaC・GitOps", "ターミナルで操作するKubernetes管理UI。", "https://k9scli.io/", "docker run --rm -it -v ~/.kube:/root/.kube derailed/k9s"],
-["Packer", "IaC・GitOps", "マシンイメージ(AMI/VM)をコードで自動構築。", "https://developer.hashicorp.com/packer", "docker run --rm -v \"$PWD\":/w -w /w hashicorp/packer build ."],
-["Dive", "開発環境・基盤", "Dockerイメージのレイヤごとの中身・無駄を調査。", "https://github.com/wagoodman/dive", "docker run --rm -it -v /var/run/docker.sock:/var/run/docker.sock wagoodman/dive <イメージ名>"],
-["Lazydocker", "開発環境・基盤", "ターミナルでDockerを操作するTUI。", "https://github.com/jesseduffield/lazydocker", "docker run --rm -it -v /var/run/docker.sock:/var/run/docker.sock lazyteam/lazydocker"],
-["Dev Containers", "開発環境・基盤", "devcontainer.jsonで開発環境をコード化(VS Code/Codespaces等)。", "https://containers.dev/", "# .devcontainer/devcontainer.json を置き、VS Codeで『Reopen in Container』"],
-["Penpot", "ドキュメント・設計", "OSSのUIデザイン/プロトタイプツール(Figma代替)。(Compose)", "https://help.penpot.app/technical-guide/getting-started/docker/", "# 公式のdocker-composeを利用"],
-["Mermaid CLI", "ドキュメント・設計", "Mermaid記法を画像/SVGに変換。ドキュメントCIに。", "https://github.com/mermaid-js/mermaid-cli", "docker run --rm -v \"$PWD\":/data minlag/mermaid-cli -i diagram.mmd -o diagram.svg"],
-["Mattermost", "コミュニケーション", "Slack代替のセルフホストチャット。v11でTeam Edition(MIT)は250人上限・一部SSO削除。下記previewイメージは評価専用。", "https://docs.mattermost.com/", "docker run -d -p 8065:8065 mattermost/mattermost-preview"],
-["Zulip", "コミュニケーション", "トピック単位でスレッド化されるチャット。非同期開発チーム向け。(Compose)", "https://zulip.readthedocs.io/", "# 公式のdocker-zulipを利用"],
-["Directus", "AI・ローコード", "既存DBに管理画面とAPIを自動付与するデータ基盤。v12でライセンスがMSCL(ソース公開型)に変更。", "https://directus.io/docs/", "docker run -d -p 8055:8055 -e SECRET=xxx -e ADMIN_EMAIL=a@example.com -e ADMIN_PASSWORD=admin directus/directus"],
-["Flowise", "AI・ローコード", "ノーコードでLLMチェーン/エージェントを構築。⚠2026年に重大な脆弱性(認証回避・RCE等)が複数報告。外部公開せず常に最新へ。", "https://docs.flowiseai.com/", "docker run -d -p 3000:3000 flowiseai/flowise"],
-["OpenBao", "セキュリティ・品質", "HashiCorp Vault互換のOSSフォーク(MPL-2.0 / Linux Foundation)。ライセンスを気にせずシークレット管理を行いたい場合の選択肢。", "https://openbao.org/", "docker run --cap-add=IPC_LOCK -p 8200:8200 openbao/openbao server -dev"],
-["Fluent Bit", "監視・可観測性", "ログ/メトリクス/トレースを集めて転送する軽量コレクタ(CNCF Fluentプロジェクト)。", "https://docs.fluentbit.io/", "docker run --rm -it fluent/fluent-bit -i cpu -o stdout"],
-["Fluentd", "監視・可観測性", "豊富なプラグインを持つRuby製ログコレクタ。歴史が長く枯れている。", "https://www.fluentd.org/", "docker run -d -p 24224:24224 fluent/fluentd"],
-["Grafana Tempo", "監視・可観測性", "オブジェクトストレージに保存する分散トレーシング基盤。Grafanaと統合。", "https://grafana.com/docs/tempo/latest/", "docker run -d -p 3200:3200 -v \"$PWD\"/tempo.yaml:/etc/tempo.yaml grafana/tempo -config.file=/etc/tempo.yaml   # 実用にはGrafanaと合わせてCompose推奨"],
-["Grafana Mimir", "監視・可観測性", "Prometheusメトリクスを水平スケールで長期保存する基盤。", "https://grafana.com/docs/mimir/latest/", "# 設定ファイルが必要。公式のDocker Compose/Helm手順を参照 (grafana/mimir, -target=all)"],
-["Prometheus Alertmanager", "監視・可観測性", "Prometheusのアラートを集約・抑制し、Slack/メール等へ通知するルーター。", "https://prometheus.io/docs/alerting/latest/alertmanager/", "docker run -d -p 9093:9093 prom/alertmanager"],
-["Elasticsearch + Kibana", "監視・可観測性", "検索・ログ分析エンジンと可視化UIの定番ペア(ELK)。", "https://www.elastic.co/docs/", "# Kibanaに初期トークンが必要なため公式のDocker Compose手順を使用 (docker.elastic.co/elasticsearch/elasticsearch:9.x)"],
-["Graylog", "監視・可観測性", "ログ管理・検索プラットフォーム。MongoDBとOpenSearch(またはData Node)が必要。", "https://go2docs.graylog.org/", "# Compose必須(MongoDB + OpenSearch/Data Node)。公式のDocker手順を参照 (graylog/graylog:7.0)"],
-["Gatus", "監視・可観測性", "YAMLで定義するヘルスチェック兼ステータスページ。", "https://github.com/TwiN/gatus", "docker run -d -p 8080:8080 -v \"$PWD\"/config.yaml:/config/config.yaml twinproduction/gatus"],
-["VictoriaMetrics", "監視・可観測性", "Prometheus互換の高速・省リソースな時系列DB。", "https://docs.victoriametrics.com/", "docker run -d -p 8428:8428 victoriametrics/victoria-metrics"],
-["MySQL", "データ・メッセージング", "世界的に広く使われるRDB(GPL)。", "https://dev.mysql.com/doc/", "docker run -d -p 3306:3306 -e MYSQL_ROOT_PASSWORD=pass mysql:9.7"],
-["MariaDB", "データ・メッセージング", "MySQL派生のコミュニティ主導RDB。", "https://mariadb.org/documentation/", "docker run -d -p 3306:3306 -e MARIADB_ROOT_PASSWORD=pass mariadb:12.3"],
-["MongoDB", "データ・メッセージング", "ドキュメント指向NoSQL。", "https://www.mongodb.com/docs/", "docker run -d -p 27017:27017 mongo:8.3"],
-["FerretDB", "データ・メッセージング", "MongoDB互換API。裏側はPostgreSQL(DocumentDB拡張)で動くApache 2.0実装。", "https://docs.ferretdb.io/", "docker run -d -p 27017:27017 ghcr.io/ferretdb/ferretdb:<タグ>   # Postgres同梱のイメージは公式docsで確認"],
-["ClickHouse", "データ・メッセージング", "高速なカラム指向の分析(OLAP)データベース。", "https://clickhouse.com/docs", "docker run -d -p 8123:8123 -p 9000:9000 clickhouse/clickhouse-server"],
-["Apache Airflow", "データ・メッセージング", "Pythonで定義するワークフロー/データパイプラインのオーケストレータ。", "https://airflow.apache.org/docs/", "# Compose必須。公式のdocker-compose.yamlを利用 (apache/airflow)"],
-["dbt Core", "データ・メッセージング", "SQLでデータ変換をテスト/バージョン管理するフレームワーク。", "https://docs.getdbt.com/", "# 公式の単体イメージなし。pip install dbt-core dbt-<アダプタ> (python コンテナ上で実行)"],
-["Apache Superset", "データ・メッセージング", "OSSのBI・ダッシュボードツール。", "https://superset.apache.org/docs/", "# Compose必須(メタDB・Redis・初期化が必要)。公式のDocker Compose手順を参照 (apache/superset)"],
-["Qdrant", "データ・メッセージング", "Rust製のベクトルデータベース。RAGや類似検索に。", "https://qdrant.tech/documentation/", "docker run -d -p 6333:6333 -v qdrant:/qdrant/storage qdrant/qdrant"],
-["Garage", "データ・メッセージング", "Rust製の軽量・分散S3互換ストレージ(AGPL-3.0)。", "https://garagehq.deuxfleurs.fr/", "# garage.toml の設定とレイアウト初期化が必要。公式クイックスタート参照 (dxflrs/garage)"],
-["SeaweedFS", "データ・メッセージング", "大量ファイルに強い分散ストレージ(S3互換、Apache 2.0)。", "https://github.com/seaweedfs/seaweedfs", "docker run -d -p 8333:8333 chrislusf/seaweedfs server -s3"],
-["RustFS", "データ・メッセージング", "MinIOに近い使い心地のRust製S3互換ストレージ。", "https://rustfs.com/", "docker run -d -p 9000:9000 rustfs/rustfs   # 公式で最新手順を確認"],
-["Tekton", "ソース管理・CI/CD", "Kubernetesネイティブなパイプライン構成要素(CNCF)。", "https://tekton.dev/docs/", "kubectl apply -f https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml   # 要K8sクラスタ"],
-["Flux", "IaC・GitOps", "GitのマニフェストをKubernetesへ自動同期するGitOps(CNCF Graduated)。", "https://fluxcd.io/flux/", "kind create cluster && flux install   # fluxコマンド(CLI)が必要"],
-["Crossplane", "IaC・GitOps", "クラウド資源をKubernetes APIとして宣言管理するコントロールプレーン。", "https://docs.crossplane.io/", "helm repo add crossplane-stable https://charts.crossplane.io/stable && helm install crossplane crossplane-stable/crossplane -n crossplane-system --create-namespace"],
-["Pulumi", "IaC・GitOps", "TypeScript/Python/Goなど普通のプログラミング言語で書くIaC。", "https://www.pulumi.com/docs/", "# CLIをインストール後  pulumi login --local && pulumi new"],
-["Kyverno", "Kubernetes・コンテナ運用", "Kubernetesネイティブなポリシーエンジン(YAML/CELで検証・変更・生成)。", "https://kyverno.io/docs/", "helm repo add kyverno https://kyverno.github.io/kyverno/ && helm install kyverno kyverno/kyverno -n kyverno --create-namespace"],
-["OPA / Gatekeeper", "Kubernetes・コンテナ運用", "汎用ポリシーエンジン(Rego言語)。GatekeeperはそのK8s向けAdmission Controller。", "https://www.openpolicyagent.org/docs/", "docker run -p 8181:8181 openpolicyagent/opa run --server"],
-["Falco", "Kubernetes・コンテナ運用", "eBPFでコンテナ/ホストの不審な挙動を実行時に検知(CNCF Graduated)。", "https://falco.org/docs/", "docker run --rm -it --privileged -v /proc:/host/proc:ro -v /sys:/host/sys:ro falcosecurity/falco:<タグ>   # Linuxホスト必須"],
-["Istio", "Kubernetes・コンテナ運用", "サービスメッシュ。mTLS・トラフィック制御・可観測性を提供(CNCF Graduated)。", "https://istio.io/latest/docs/", "istioctl install --set profile=ambient   # K8sクラスタが必要"],
-["Linkerd", "Kubernetes・コンテナ運用", "Rust製の軽量サービスメッシュ(CNCF Graduated)。", "https://linkerd.io/2/overview/", "linkerd install --crds | kubectl apply -f -   # 要K8s"],
-["Cilium", "Kubernetes・コンテナ運用", "eBPFベースのK8sネットワーク/セキュリティ/可観測性(Hubble)。CNCF Graduated。", "https://docs.cilium.io/", "# CNIを無効にしたkindクラスタ作成後  cilium install"],
-["cert-manager", "Kubernetes・コンテナ運用", "K8s内でTLS証明書の発行・更新を自動化(CNCF Graduated)。", "https://cert-manager.io/docs/", "helm repo add jetstack https://charts.jetstack.io && helm install cert-manager jetstack/cert-manager -n cert-manager --create-namespace --set crds.enabled=true"],
-["Velero", "Kubernetes・コンテナ運用", "K8sのリソースとボリュームのバックアップ/復元/移行。", "https://velero.io/docs/", "velero install --provider aws ...   # 要K8sとバックアップ先ストレージ"],
-["minikube", "Kubernetes・コンテナ運用", "ローカルで単一ノードのKubernetesを起動する公式系ツール。", "https://minikube.sigs.k8s.io/docs/", "minikube start --driver=docker"],
-["Podman", "Kubernetes・コンテナ運用", "デーモン不要・rootlessで動くDocker互換のコンテナエンジン。", "https://podman.io/docs", "podman run --rm -it alpine sh"]
-];
-const SCORE={"GitLab CE": "52444", "Gitea": "45334", "Forgejo": "35334", "Jenkins": "52452", "Woodpecker CI": "24334", "Renovate": "44445", "Nexus Repository": "43333", "Harbor": "42334", "Dagger": "23344", "act": "35223", "Argo Workflows": "32244", "Playwright": "54545", "Cypress": "44443", "Selenium Grid": "53443", "Robot Framework": "33353", "k6": "54445", "Locust": "44344", "Apache JMeter": "42342", "Newman (Postman)": "34221", "Testcontainers": "54445", "WireMock": "44443", "Pact Broker": "32333", "Allure Report": "33434", "Mockoon": "35333", "Appium": "42343", "Gatling": "33333", "Toxiproxy": "34333", "Schemathesis": "24334", "SonarQube Community": "53444", "Trivy": "55443", "Semgrep": "44454", "Gitleaks": "45332", "OWASP ZAP": "53344", "Dependency-Track": "32334", "Keycloak": "53455", "HashiCorp Vault": "52453", "OpenBao": "24444", "Authentik": "33344", "Hadolint": "45223", "Checkov": "34343", "Syft / Grype": "45334", "Infisical": "33334", "HedgeDoc": "35333", "Wiki.js": "44344", "BookStack": "44334", "Outline": "42333", "MkDocs Material": "55341", "Zensical": "24334", "Docusaurus": "44344", "Swagger UI": "55334", "draw.io (diagrams.net)": "55434", "Excalidraw": "45334", "PlantUML Server": "44333", "Kroki": "24333", "Penpot": "32334", "Mermaid CLI": "44334", "Redmine": "53353", "OpenProject": "43344", "Plane": "33335", "Vikunja": "24233", "Taiga": "22232", "Mattermost": "43343", "Zulip": "33234", "Grafana": "54555", "Prometheus": "54555", "Loki": "43344", "Jaeger": "42344", "OpenTelemetry Collector": "53555", "Uptime Kuma": "55334", "SigNoz": "32334", "GlitchTip": "24323", "Dozzle": "45224", "Vector": "33343", "Sentry (self-hosted)": "52443", "Grafana Alloy": "33345", "code-server": "44333", "Backstage": "41354", "Portainer": "45332", "Traefik": "53444", "Caddy": "45444", "LocalStack": "52442", "MinIO": "42331", "Mailpit": "45324", "PostgreSQL + Adminer": "55555", "Redis": "55443", "Dev Containers": "43445", "Dive": "35223", "Lazydocker": "35223", "Unleash": "33343", "GrowthBook": "23334", "OpenTofu": "44445", "Argo CD": "43345", "kind": "45334", "k3s": "44344", "Atlantis": "22233", "Ansible": "53554", "Helm": "54444", "k9s": "45334", "Packer": "43343", "Ollama": "55435", "Open WebUI": "45344", "Langfuse": "33345", "Dify": "43344", "n8n": "45454", "Appsmith": "33343", "PocketBase": "35333", "Supabase": "42445", "Directus": "33343", "Flowise": "34332", "Hoppscotch": "34333", "Bruno": "45335", "Prism (Stoplight)": "34332", "OpenAPI Generator": "44454", "Kong Gateway": "42352", "Flyway": "54434", "Liquibase": "43443", "CloudBeaver": "34333", "Metabase": "55334", "Apache Kafka": "52455", "RabbitMQ": "54444", "NATS": "34344", "Valkey": "35435", "Meilisearch": "45334", "OpenSearch": "42444", "Temporal": "32345", "Fluent Bit": "44445", "Fluentd": "53452", "Grafana Tempo": "32344", "Grafana Mimir": "32244", "Prometheus Alertmanager": "54344", "Elasticsearch + Kibana": "52453", "Graylog": "32333", "Gatus": "35234", "VictoriaMetrics": "44345", "MySQL": "55543", "MariaDB": "45444", "MongoDB": "55443", "FerretDB": "24334", "ClickHouse": "44345", "Apache Airflow": "52354", "dbt Core": "43343", "Apache Superset": "42344", "Qdrant": "35335", "Garage": "23234", "SeaweedFS": "34344", "RustFS": "24234", "Tekton": "32354", "Flux": "43344", "Crossplane": "32354", "Pulumi": "43454", "Kyverno": "43345", "OPA / Gatekeeper": "43453", "Falco": "42244", "Istio": "52354", "Linkerd": "33332", "Cilium": "42355", "cert-manager": "54334", "Velero": "43344", "minikube": "45333", "Podman": "44435"};
-const WHY={"GitLab CE": "全部入りで強力。ただしメモリ4GB以上必要で重い", "Gitea": "軽量・即起動。個人〜小規模チームのGit基盤の第一候補", "Forgejo": "Giteaと同系統。コミュニティ運営を重視するなら", "Jenkins": "実績最大だが保守が大変。新規はGitLab CI等が楽", "Woodpecker CI": "軽量CI。Gitea/Forgejoと組み合わせやすい", "Renovate": "依存更新の自動化は効果が大きく、導入も簡単", "Nexus Repository": "社内成果物・プロキシ用に定番", "Harbor": "社内レジストリが要るなら。構築はやや重い", "Dagger": "CIをコード化したい人向け。学習コストあり", "act": "Actionsのローカル検証にとても便利", "Argo Workflows": "K8s前提。バッチ/MLが主用途", "Playwright": "今のE2Eテストの本命。高速で安定、日本語情報も豊富", "Cypress": "DXが良い。フロント中心のチームに", "Selenium Grid": "既存資産や大規模クロスブラウザ向け。新規はPlaywright優先", "Robot Framework": "非エンジニアも読める受入テスト向け", "k6": "JSで書ける負荷テスト。CI組込みもGrafana連携も楽", "Locust": "Pythonで柔軟なシナリオを書ける", "Apache JMeter": "普及は広いが更新が鈍く、公式Dockerイメージも無い", "Newman (Postman)": "Postman公式が保守終了扱い。新規はPostman CLIかBrunoを検討", "Testcontainers": "結合テストでDB等を使い捨て起動。品質向上への効果が大きい", "WireMock": "外部API依存のテストに定番モック", "Pact Broker": "マイクロサービスの契約テスト向け", "Allure Report": "Allure 3が現行。旧コミュニティイメージは使わない", "Mockoon": "手軽なモック。GUIで作りたい人向け", "Appium": "モバイルアプリ自動テストの事実上の標準", "Gatling": "高性能な負荷テスト。k6と好みで選択", "Toxiproxy": "障害耐性テストをするなら", "Schemathesis": "OpenAPIがあれば手軽にAPIの穴を発見できる", "SonarQube Community": "品質ゲートの定番。コード品質の可視化に", "Trivy": "機能・普及は最強クラスだが2026/3に侵害事案。バージョン固定と署名検証が必須", "Semgrep": "高速で誤検知が少なめのSAST", "Gitleaks": "定番だが機能追加は終了。後継Betterleaksへの移行を検討", "OWASP ZAP": "Webアプリ診断(DAST)の定番", "Dependency-Track": "v5で刷新(v4からは移行)。SBOM運用をするなら有力", "Keycloak": "SSO/ID管理の定番OSS。自前認証を作らずに済む", "HashiCorp Vault": "機能は最強だがBSL。OSSが必須ならOpenBaoを", "OpenBao": "VaultのOSSフォーク。機能互換で将来性は高いが歴史は浅い", "Authentik": "UIが新しいKeycloak代替", "Hadolint": "Dockerfileのチェックが即できる", "Checkov": "IaCの設定ミス検査。Terraform利用なら有効", "Syft / Grype": "SBOM生成と脆弱性照合。サプライチェーン対策に", "Infisical": ".env共有をやめたいチームに", "HedgeDoc": "Markdown共同編集。議事録・手順書に手軽", "Wiki.js": "v3登場で人気復活だがv2からは移行作業が必要", "BookStack": "非エンジニアにも分かりやすい構造のWiki", "Outline": "Notion風。認証基盤が必要で構築はやや手間", "MkDocs Material": "実績は大きいが保守モード(2027/5まで)。既存利用はOK、新規はZensicalへ", "Zensical": "Material後継。新規のDocs-as-Code向け。ただしベータ(0.x)で機能に抜けあり", "Docusaurus": "React系で拡張性が高いドキュメントサイト", "Swagger UI": "API仕様の共有に事実上の標準", "draw.io (diagrams.net)": "設計図作成の定番。セルフホストも簡単", "Excalidraw": "議論用の手書き風図にちょうどよい", "PlantUML Server": "UMLをテキスト管理できる", "Kroki": "複数の図記法を一括で扱いたいとき", "Penpot": "Figma代替。デザイナーが必要", "Mermaid CLI": "READMEと図を同期させやすい", "Redmine": "日本語情報が豊富で実績大。UIは古め", "OpenProject": "ガント等が必要な従来型プロジェクトに", "Plane": "モダンなUIのJira/Linear代替", "Vikunja": "個人用のシンプルなタスク管理", "Taiga": "スクラム特化。更新は穏やか", "Mattermost": "無償版の制限が強まる傾向(250人上限)。小規模なら可", "Zulip": "非同期中心のチーム向け", "Grafana": "可視化の定番。ほぼ必須", "Prometheus": "メトリクス監視の標準", "Loki": "Grafanaと合わせて軽量にログ集約", "Jaeger": "v1はEOL。現行v2はOTelネイティブで将来性は高い", "OpenTelemetry Collector": "計装の標準。ベンダー非依存で将来性が高い", "Uptime Kuma": "死活監視が数分で作れる。2系を使う", "SigNoz": "全部入りの可観測性。リソースはやや必要", "GlitchTip": "Sentry互換の軽量版", "Dozzle": "コンテナログ確認が楽になる", "Vector": "ログ基盤の軽量・高速な収集役", "Sentry (self-hosted)": "エラー監視の定番だがリソース要求が大きく、ライセンスはFSL", "Grafana Alloy": "Grafana系で統一する場合の収集エージェント", "code-server": "ブラウザ開発環境。ローカルで足りるなら不要", "Backstage": "大規模組織向け開発者ポータル。運用は重い", "Portainer": "CE版は凍結気味で将来性に不安", "Traefik": "コンテナ連携が得意なリバースプロキシ", "Caddy": "自動HTTPSで設定が最小", "LocalStack": "無償版が終了(認証トークン必須)。無償で使い続けたい用途には不向きに", "MinIO": "OSS版の保守・配布が終了。新規はSeaweedFS等の代替を選定", "Mailpit": "開発時のメール確認に最適。導入ゼロ手間", "PostgreSQL + Adminer": "迷ったらPostgres。ほぼ全項目で満点級", "Redis": "Redis 8でAGPLが復活。ライセンス懸念が薄れたがValkeyも有力", "Dev Containers": "環境構築を標準化。新メンバーのオンボーディングが一気に楽", "Dive": "イメージ軽量化の調査に", "Lazydocker": "CLI派の運用補助", "Unleash": "段階リリースを行うなら", "GrowthBook": "A/Bテストまで行うなら", "OpenTofu": "TerraformのOSS互換。ライセンス懸念がない", "Argo CD": "K8s運用ならGitOpsの標準", "kind": "K8s検証をPC上で手軽に", "k3s": "軽量K8s。小規模本番やエッジにも", "Atlantis": "Terraformをチームで回す場合のみ", "Ansible": "VM/サーバー構成管理の定番", "Helm": "K8sを使うなら事実上必須", "k9s": "K8s運用の効率が大きく上がる", "Packer": "VMイメージ作成が必要なら", "Ollama": "ローカルLLMの最も手軽な入口", "Open WebUI": "高機能だがブランド変更に制限あり。社内利用なら問題なし", "Langfuse": "LLMアプリを運用するなら", "Dify": "LLMアプリを素早く作れる", "n8n": "業務自動化・連携を素早く作れる", "Appsmith": "社内ツールの高速開発に", "PocketBase": "小規模アプリ/試作に最適", "Supabase": "バックエンドを一式すぐ用意できる", "Directus": "v12でライセンスがソース公開型に。商用利用条件を要確認", "Flowise": "重大な脆弱性が続出。社内限定・常に最新にできる場合のみ", "Hoppscotch": "軽量なAPIクライアント", "Bruno": "Git管理しやすくPostman代替として人気上昇中", "Prism (Stoplight)": "OpenAPI駆動の並行開発に便利", "OpenAPI Generator": "クライアント/スタブ生成で工数削減", "Kong Gateway": "OSS版の継続性が不透明。新規はTraefik/APISIX等も比較", "Flyway": "DBマイグレーションの定番。まず導入したい", "Liquibase": "高機能だがCommunity 5.0以降はFSL。要ライセンス確認", "CloudBeaver": "ブラウザでDB操作したいとき", "Metabase": "データ可視化を最速で始められる", "Apache Kafka": "大規模イベント基盤向け。小規模には過剰", "RabbitMQ": "非同期処理の定番ブローカー", "NATS": "軽量で高速。マイクロサービス間通信に", "Valkey": "Redis互換の安心なOSS選択肢", "Meilisearch": "全文検索を最速で導入", "OpenSearch": "大規模ログ/検索向け。リソースは大きい", "Temporal": "複雑な長時間処理がある場合のみ", "Fluent Bit": "ログ収集の第一候補。軽量でK8sにも定番", "Fluentd": "実績は大きいが新規はFluent Bit優先", "Grafana Tempo": "Grafana系で揃えるなら有力。単体では使いにくい", "Grafana Mimir": "大規模向け。小規模ならVictoriaMetricsが楽", "Prometheus Alertmanager": "Prometheus運用なら事実上必須", "Elasticsearch + Kibana": "高機能で実績は圧倒的だが重く、ライセンスの理解が必要", "Graylog": "ログ専用の統合GUI。構成が重い", "Gatus": "Uptime Kumaよりコード管理向き", "VictoriaMetrics": "Prometheus置き換えの有力候補。単一バイナリで簡単", "MySQL": "実績・情報量は最大級。新規ならPostgresも比較", "MariaDB": "MySQL互換のOSS代替", "MongoDB": "NoSQLの定番。ただしSSPL", "FerretDB": "ライセンス懸念を避けるMongo代替", "ClickHouse": "分析DBの本命の1つ。成長中", "Apache Airflow": "データパイプラインの定番。構築は重い", "dbt Core": "データ変換の定番。今後の配布形態に注意", "Apache Superset": "高機能だが導入は重い", "Qdrant": "RAG用のベクトルDBとして導入が簡単", "Garage": "軽量だがWebコンソール無し・S3機能は限定的", "SeaweedFS": "MinIO代替として無難。ほぼ週次で更新", "RustFS": "MinIOに近いが若く、情報が割れている", "Tekton": "自由度は高いが学習・運用コストも高い", "Flux": "Argo CDと並ぶGitOpsの定番。UIは控えめ", "Crossplane": "K8s中心の組織向け。Terraformとは思想が異なる", "Pulumi": "Terraform/OpenTofuのコード派代替", "Kyverno": "K8sポリシーは学習コストが低いKyvernoが近年人気", "OPA / Gatekeeper": "汎用性は最強。Regoの学習が必要", "Falco": "ランタイム脅威検知の定番だが運用は専門的", "Istio": "機能は最強だが複雑。必要な時だけ導入", "Linkerd": "軽量で簡単だが安定版の配布条件に注意", "Cilium": "K8sネットワークの有力な標準候補", "cert-manager": "K8sでHTTPSを使うなら事実上必須", "Velero": "K8sバックアップの定番", "minikube": "学習用に定番。CI向けはkind", "Podman": "Docker代替の第一候補"};
-const USE={"GitLab CE": "社内にGitHub相当+CI/CD+レジストリを1つで持ちたい。外部SaaSにコードを出せない組織向け", "Gitea": "自宅/チームで『とりあえず自前Git』を5分で立てたい。低スペックVPSやラズパイでも動く", "Forgejo": "Giteaと同じ使い心地で、特定企業に依存しない運営体制を選びたい", "Jenkins": "既に大量のJenkinsジョブがある、またはプラグイン頼みの特殊なビルドを回したい", "Woodpecker CI": "Gitea/Forgejoと組み合わせ、YAMLだけで軽量CIを作りたい", "Renovate": "ライブラリ更新を毎週PRで自動提案。放置による脆弱性の溜まりを防ぐ", "Nexus Repository": "社内専用のnpm/Maven/Dockerキャッシュ兼置き場。ビルド高速化と外部障害対策に", "Harbor": "社内でイメージを管理し、push時に脆弱性スキャンまで自動で行いたい", "Dagger": "『CIでだけ落ちる』をなくす。パイプラインを手元でもCIでも同じに動かす", "act": "push前にGitHub Actionsをローカルで試し、『CI待ちコミット』の連打をやめる", "Argo Workflows": "K8s上でデータ処理/MLのバッチを並列で回す", "Playwright": "ログイン〜購入など画面操作を自動テスト化。Chromium/Firefox/Safariを1つのコードで検証", "Cypress": "フロントの画面テストを、ブラウザで動きを見ながら書きたい", "Selenium Grid": "多数のブラウザ/OSで並列にテストを回す、または既存Selenium資産を動かす", "Robot Framework": "テスト仕様書に近い日本語/キーワードで、QA担当者も自動テストを書けるようにしたい", "k6": "リリース前に『何人まで耐えられるか』をCIで毎回測定。結果はGrafanaで可視化", "Locust": "ユーザーの複雑な振る舞いをPythonで書いて、大量アクセスを再現", "Apache JMeter": "過去のJMeterシナリオがある、またはGUIで負荷テストを作りたい", "Newman (Postman)": "Postmanで作ったAPIテストを、そのままCIで自動実行", "Testcontainers": "テスト実行時にだけ本物のPostgres/Kafkaを起動。モックでは拾えない不具合を事前に発見", "WireMock": "外部API(決済/他社連携)が未完成/不安定でも、疑似応答でテストを進める", "Pact Broker": "マイクロサービス間で『APIの約束』を守っているか、結合前に自動チェック", "Allure Report": "テスト結果を、失敗箇所・履歴・スクショ付きで関係者に見せるレポートにする", "Mockoon": "フロント開発者が、バックエンド完成前に画面確認用のAPIを数分で用意", "Appium": "iOS/Androidアプリのタップ操作などをスクリプトで自動テスト", "Gatling": "負荷テスト結果をきれいなHTMLレポートで出し、報告に使いたい", "Toxiproxy": "『DBが遅い/切れた』状態を再現し、リトライやタイムアウトが効くか確認", "Schemathesis": "OpenAPI定義だけで、想定外の入力による500エラーを自動で見つける", "SonarQube Community": "バグ・脆弱性・重複コードを検出し、基準未達のPRをマージ不可にする", "Trivy": "ビルドしたイメージやライブラリ、Terraformの脆弱性・設定ミスをCIで1コマンド検査", "Semgrep": "『この危険な書き方を禁止』という独自ルールをチームで作ってPRで自動検査", "Gitleaks": "APIキー/パスワードをうっかりコミットする事故を、push前に止める", "OWASP ZAP": "動いているWebアプリに疑似攻撃をして、XSS/設定不備などを検出", "Dependency-Track": "使用ライブラリ一覧(SBOM)を管理し、新たな脆弱性公開時に影響アプリを即特定", "Keycloak": "ログイン/SSO/多要素認証を自作せず、複数アプリ共通のIDで管理", "HashiCorp Vault": "DBパスワード等を一時発行・自動失効にして、漏れても被害を限定", "Authentik": "Keycloakより新しいUIで、SSOを社内に導入したい", "Hadolint": "DockerfileをPRで自動チェックして、肥大化/非推奨な書き方を直す", "Checkov": "Terraform/K8sの『S3が公開になっている』等の設定ミスをデプロイ前に検知", "Syft / Grype": "成果物のSBOMを生成し、顧客や監査から求められる部品表に対応", "Infisical": "チームの.envをSlack共有せず、安全に配布・ローテーション", "HedgeDoc": "会議中に全員でMarkdown議事録を同時編集。URLだけ共有で参加できる", "Wiki.js": "見た目の良い社内Wiki。Gitと同期して文書をバックアップ", "BookStack": "手順書/マニュアルを『本→章→ページ』で整理。非エンジニアにも分かりやすい", "Outline": "Notionのように手早く書けるチームのナレッジベース", "MkDocs Material": "READMEより立派な技術ドキュメントサイトをGit管理で作る(既存運用向け)", "Zensical": "新規にドキュメントサイトを作る。検索・ダークモード・多言語が最初から使える", "Docusaurus": "バージョン管理・多言語・ブログ付きのOSS公式サイト風ドキュメント", "Swagger UI": "OpenAPI定義をブラウザで閲覧し、その場でAPIを試し実行", "draw.io (diagrams.net)": "構成図/ER図/フロー図を社内だけで作成。Git管理できるファイル形式", "Excalidraw": "設計相談でさっと手書き風の図を描き、URLで共有", "PlantUML Server": "シーケンス図/クラス図を文章で記述。変更差分をPRでレビュー", "Kroki": "Mermaid/PlantUML等の図を、1つのAPIで画像化してドキュメントに埋め込み", "Penpot": "画面デザインとプロトタイプを、デザイナーと開発者で共有", "Mermaid CLI": "Markdown内の図を画像に変換し、READMEやPDF出力に使う", "Redmine": "チケット/ガント/工数管理を揃えた、日本の現場で馴染み深い課題管理", "OpenProject": "ウォーターフォール(ガント)とアジャイルを両方扱うプロジェクト管理", "Plane": "Jira/Linear風のモダンなUIでスプリントと課題を管理", "Vikunja": "個人/少人数のToDo管理をシンプルに自前で持つ", "Taiga": "スクラムのバックログとスプリントボードを中心に運用", "Grafana": "メトリクス/ログ/トレースを1つのダッシュボードに集約し、障害時の入口にする", "Prometheus": "CPU/リクエスト数などを収集し、閾値超過でアラート通知", "Loki": "コンテナログを軽量に集約し、Grafanaでメトリクスと並べて調査", "Jaeger": "『どのマイクロサービスで遅いのか』をリクエスト単位で追跡", "OpenTelemetry Collector": "アプリの計装を標準化し、監視基盤を後から差し替え可能にする", "Uptime Kuma": "サイト/APIの死活監視を作り、落ちたらSlack等に通知。ステータスページも公開", "SigNoz": "ログ/メトリクス/トレースを1製品でまとめて見たい(Datadog代替)", "GlitchTip": "本番で発生した例外を集約し通知。Sentryより軽い構成で運用", "Dozzle": "docker logsを何度も打たず、ブラウザでリアルタイムにログ確認", "Vector": "各サーバーのログを加工(マスキング等)して保管先へ転送", "Sentry (self-hosted)": "本番エラーをスタックトレース付きで通知し、リリース別の不具合を追う", "Grafana Alloy": "サーバーのメトリクス/ログ/トレースを集めてGrafana系へ送る", "code-server": "どのPCからもブラウザで同じ開発環境に入る。軽量PC/タブレットでも開発可能", "Backstage": "サービス一覧・オーナー・ドキュメントを1つのポータルに集約(大規模組織向け)", "Portainer": "Dockerコンテナの状態を画面で確認・再起動。CLIが苦手なメンバー向け", "Traefik": "複数コンテナへ、ドメイン別にHTTPSで自動振り分け", "Caddy": "数行の設定で自動HTTPS付きのWebサーバー/リバースプロキシ", "LocalStack": "AWS(S3/SQS/Lambda等)を手元で再現。課金なしでテスト・開発", "MinIO": "S3互換のストレージを手元に。ファイルアップロード機能の開発・テスト", "Mailpit": "開発中の送信メールを実送信せず、画面で内容を確認", "PostgreSQL + Adminer": "開発用DBを即起動し、ブラウザでテーブルを確認・編集", "Redis": "キャッシュ/セッション/キューを手元で動かす", "Dev Containers": "リポジトリを開くだけで同じ開発環境が起動。『私の環境では動く』を解消", "Dive": "Dockerイメージが大きい原因をレイヤ単位で特定し、軽量化する", "Lazydocker": "ターミナル上でコンテナ/ログ/リソースをキーで素早く操作", "Unleash": "機能を一部ユーザーだけに公開し、問題があればデプロイなしで即OFF", "GrowthBook": "新機能のA/Bテストを行い、効果を数値で判断", "OpenTofu": "インフラをコード化(Terraform互換)。ライセンスを気にせず利用", "Argo CD": "Gitの内容とK8sの状態を自動で一致させ、デプロイ履歴もGitに残す", "kind": "PC上で使い捨てのK8sクラスタを作り、マニフェストやHelmを検証", "k3s": "小規模サーバー/エッジで、軽量にKubernetesを運用", "Atlantis": "PRコメントでterraform plan/applyを実行し、変更をレビューしながら適用", "Ansible": "複数サーバーの設定・ソフト導入を、手順書ではなくコードで自動化", "Helm": "K8sのアプリ設定をテンプレート化し、環境別にまとめてデプロイ", "k9s": "kubectlを連打せず、Pod/ログ/シェルをキーボードで素早く操作", "Packer": "VM/AMIのゴールデンイメージをコードから自動生成", "Ollama": "社外に出せない情報を、手元PCのLLMで要約・コード補助", "Open WebUI": "ローカルLLM用のChatGPT風UIを社内メンバーに提供", "Langfuse": "LLMアプリの入出力・コスト・品質をトレースして改善", "Dify": "プロンプト+RAG+ワークフローで、社内向けAIアプリをノーコード寄りに作る", "n8n": "『Slack通知→スプレッドシート更新→メール』などの定型業務を画面で自動化", "Appsmith": "DB/APIにつなぐ管理画面・社内ツールを数時間で作成", "PocketBase": "認証付きの小さなバックエンドを、1ファイルで即用意", "Supabase": "DB・認証・ストレージ・APIを一式、Firebase風に手早く用意", "Directus": "既存DBに、非エンジニア向けの管理画面とREST/GraphQL APIを後付け", "Flowise": "LLMの処理フローをドラッグ&ドロップで試作", "Hoppscotch": "インストール不要寄りで、APIをブラウザから手早く叩く", "Bruno": "APIリクエスト集をGitリポジトリに入れ、コードと一緒にレビュー", "Prism (Stoplight)": "OpenAPI定義だけでモックAPIを起動し、フロント/バックを並行開発", "OpenAPI Generator": "API定義からクライアントSDK/サーバー雛形を生成し、手書きを削減", "Kong Gateway": "認証・レート制限・ログをAPIゲートウェイで一括適用", "Flyway": "DBスキーマ変更をSQLでバージョン管理し、環境間のズレを防ぐ", "Liquibase": "DB変更をロールバック付きで管理。複数DB製品に対応", "CloudBeaver": "社内メンバーがブラウザから安全にDBへ接続しSQLを実行", "Metabase": "エンジニア以外が、SQLなしでDBのデータをグラフ化・分析", "Apache Kafka": "大量イベントの履歴保存と再処理(ログ集約、ストリーム処理)", "RabbitMQ": "メール送信/画像変換など重い処理を、非同期ジョブとして切り出し", "NATS": "サービス間の軽量なリクエスト/通知のやり取り", "Valkey": "Redis互換のキャッシュ/キューを、ライセンス不安なく使う", "Meilisearch": "サイト/アプリに、誤字に強い高速な全文検索を数分で追加", "OpenSearch": "大量のログ/ドキュメントを検索・集計(Elasticsearch互換)", "Temporal": "入金待ち/承認待ちなど、数日かかる処理を失敗しても再開できるよう実装", "Mattermost": "社内で閉じたチャットを持ち、CI通知やボット連携(ChatOps)を行う", "Zulip": "トピック単位で会話を整理し、時差のあるチームでも議論を追えるようにする", "OpenBao": "Vault互換のシークレット管理を、ライセンス面の不安なく自前運用", "Fluent Bit": "各サーバー/コンテナのログを軽量に集めて、Loki/Elasticsearch等へ転送", "Fluentd": "既存のFluentd資産やプラグインを使ってログを集約・変換", "Grafana Tempo": "トレースを低コストで長期保存し、ログ/メトリクスと並べて原因調査", "Grafana Mimir": "Prometheusの保存期間・規模の限界を超えて長期保存したい", "Prometheus Alertmanager": "アラートの重複排除・グルーピング・通知先の振り分け", "Elasticsearch + Kibana": "大量ログの全文検索・集計・ダッシュボード化", "Graylog": "運用/セキュリティ担当がGUIでログを検索・アラート化", "Gatus": "エンドポイント監視をコードで管理し、ステータスページも公開", "VictoriaMetrics": "Prometheusの保存コスト/性能問題を、少ないリソースで解決", "MySQL": "既存のMySQL前提アプリ/PHP・Webアプリ開発", "MariaDB": "MySQL互換で、運営の独立性を重視したい場合", "MongoDB": "スキーマが流動的なデータをJSONでそのまま保存", "FerretDB": "MongoアプリをSSPLを避けてPostgres上で動かしたい", "ClickHouse": "大量ログ/イベントを秒で集計。分析ダッシュボードの基盤", "Apache Airflow": "夜間バッチ/ETLを依存関係付きでスケジュール実行", "dbt Core": "データウェアハウス内の変換SQLをGit管理・テスト", "Apache Superset": "高機能なBIをOSSで。Metabaseより細かい分析", "Qdrant": "社内文書検索(RAG)や類似画像検索のための埋め込み保存", "Garage": "小規模/自宅/拠点分散環境でS3互換ストレージを自前運用", "SeaweedFS": "MinIO OSS終了後のS3互換ストレージとして", "RustFS": "MinIOに近い操作感で乗り換えたい", "Tekton": "K8s上で独自のCI/CDプラットフォームを構築", "Flux": "Git push だけでK8sへデプロイ・差分を自動修復", "Crossplane": "プラットフォームチームが開発者向けのセルフサービス基盤を提供", "Pulumi": "ループや条件分岐を含む複雑なインフラを言語の力で書く", "Kyverno": "『特権コンテナ禁止』『ラベル必須』などをクラスタ全体で強制", "OPA / Gatekeeper": "K8sに限らずAPI/IaC/CIの許可ルールを一元的にコード管理", "Falco": "本番コンテナ内のシェル起動・不審な通信をリアルタイム検知", "Istio": "サービス間通信の暗号化・カナリアリリース・リトライを共通化", "Linkerd": "軽量にmTLSと基本的なメッシュ機能だけ入れたい", "Cilium": "高性能なCNI+ネットワークポリシー+通信の可視化", "cert-manager": "Let's EncryptでHTTPS証明書を自動取得・自動更新", "Velero": "クラスタ障害時の復旧や、別クラスタへの移行", "minikube": "手元PCでK8sを学習・検証(kindより機能が豊富)", "Podman": "Docker Desktopのライセンスやroot権限を避けてコンテナを使う"};
-const NOTE={"GitLab CE": "19系。メジャー更新は破壊的変更を含むため本番はタグ固定。要メモリ4GB以上。", "Gitea": "latestで可だが本番はタグ固定を。最新リリースは下の客観指標を参照。", "Forgejo": "LTSはv15(〜2027/7)。非LTSは短期サポート。", "Jenkins": "LTS 2.580系。Java 17は非対応でJava 21以上が必要。", "Woodpecker CI": "v3系(月次更新)。", "Nexus Repository": "CEの上限(1日20万リクエスト/10万コンポーネント目安)超過で制限される可能性。", "Dagger": "v0.2x系からv1.0へ移行中。仕様変更に注意。", "Playwright": "v1.66系。コンテナタグは公式で最新を確認。", "Cypress": "v16でCypress.env()削除など破壊的変更あり。", "Selenium Grid": "4.5x系(ほぼ月次更新)。", "k6": "v2系(2026/5)。v1からはメジャー更新。", "Locust": "2.4x系。", "Newman (Postman)": "事実上Postman CLIへ置き換え。", "Testcontainers": "言語ごとにバージョンが異なる。", "Allure Report": "Allure 3が現行。", "Appium": "3系。4系ベータあり(未確認)。", "Toxiproxy": "v2.13。Docker Hub版は更新停止でghcr.ioを使う。", "SonarQube Community": "26.12系(YY.M形式)。ZIPインストールは非推奨化。", "Trivy": "2026/3の侵害事案(CVE-2026-33634)。:latestは使わず、バージョンをダイジェストまで固定して検証すること。", "Gitleaks": "v8.30.1(2026/3)が最終リリースで以降は修正のみ。", "Dependency-Track": "v5.0 GA(2026/6)。v4はv4.14.8が最終。", "Keycloak": "26.8系。管理者初期設定はKC_BOOTSTRAP_ADMIN_*。", "HashiCorp Vault": "2.0 GA(2026/4)。BSLライセンス、IBM傘下。", "Checkov": "GitHub Actions版は侵害の報告あり(未確認)。SHA固定を推奨。", "MkDocs Material": "保守モード。重大修正は2027/5/5まで(以前は2026/11/5と案内)。", "Zensical": "ベータ0.x。公式Dockerイメージは未確認。1.0未満。", "HedgeDoc": "1.x系が安定。2.0はまだ未安定のためタグ固定。", "Wiki.js": "v3(2026/11)はPostgreSQL 17+必須。SQLiteは廃止。", "BookStack": "v26.12系。セキュリティ更新が頻繁。", "Outline": "BSL 1.1(約2030年にApache 2.0へ移行)。", "OpenProject": "18.0(2026/12)。17系も更新中。旧:15は非サポート。", "Mattermost": "previewイメージは評価専用(250人制限)。11.7はESR(〜2027/5)。", "Vikunja": "2.x。2026年に複数のCVE修正あり。", "Grafana": "13系(2026/4)。タグ固定を推奨。", "Prometheus": "LTSは3.13系。通常版は3.16系。", "Loki": "3.7系。Promtailは2026/3 EOL(Alloyへ)。", "Jaeger": "v1(all-in-one)は2025/12/31でEOL。v2のイメージ名が変更。", "OpenTelemetry Collector": "通常用途はcontrib版が必要。", "Uptime Kuma": "2.x系。:1は旧系統。", "GlitchTip": "6.x(2026)。", "Sentry (self-hosted)": "CalVer(26.x)。メモリ要件が大きい。リリースタグでインストール。ライセンスはFSL。", "Grafana Alloy": "v1.2x。Promtail後継。", "Portainer": "CE 2.45 LTS。有償版と無償版の分離が進行中。", "Traefik": "v3.7〜3.8系。", "LocalStack": "2026/3〜は認証トークン必須の単一イメージ。", "MinIO": "2025/12に保守モード、2026/2頃アーカイブ。コミュニティ版の修正なし。代替: SeaweedFS(Apache 2.0)が無難、RustFS(新しい)、Garage(軽量)。", "PostgreSQL + Adminer": "PostgreSQL 19が2026/11にGA。18は安定版。", "Redis": "8.x。7系は旧。", "OpenTofu": "1.12系。", "Argo CD": "3.3〜3.5系。stableでなくバージョンタグ指定を。", "k3s": "v1.35系。タグ必須。", "Ansible": "ansible-core 2.20+はPython 3.12必須。", "Helm": "Helm 4(2025/11〜)。Helm 3は終了予定。", "k9s": "最新版は未確認。", "Packer": "v1.16(2026/8)。IBM傘下。", "Ollama": "0.40系(頻繁に更新)。", "Open WebUI": "v0.11系。ブランド制限ライセンス、CLAはOpen WebUI Inc.に永続ライセンス付与。", "Langfuse": "ClickHouse傘下(2026/1)。", "n8n": "Sustainable Use License。バージョン情報に不一致があり未確認。", "PocketBase": "v0.40系。1.0前。", "Directus": "v12(2026/4)でMSCL-1.0-GPLへ。", "Flowise": "3.1.x。RCE含む脆弱性が実際に悪用された報告あり。3.1.2/3.1.3以降へ。", "Bruno": "4系(2026)。MIT。", "OpenAPI Generator": "7.2x系。", "Kong Gateway": "kong:latestはHub上に存在するがOSSリリース状況は不透明。", "Flyway": "Community版はDBの古いバージョンサポートが制限される。", "Liquibase": "Community 5.0+ はFSL-1.1(本番利用は無償)。", "Metabase": "0.65系(2026/10)。64はLTS(〜2027/12)。latestは遅れることがある。", "Apache Kafka": "4.x(KRaftのみ、ZooKeeper廃止)。", "RabbitMQ": "4.3(Khepriのみ)。4.2.xからのみアップグレード可。", "NATS": "2.15系。", "Valkey": "9.1系。BSD。", "Meilisearch": "1.57系。", "OpenSearch": "3.7系。", "Penpot": "2.x(2.12でバックエンドAPIパスが変更)。", "Redmine": "6.1系。次は7.0。", "Plane": "CEはAGPL。有償プランの条件が変更。", "Taiga": "6.10系。更新は穏やか。", "Zulip": "サーバー13系。Apache-2.0。", "Lazydocker": "0.25系。2025末に開発再開。", "Vector": "0.56系(1.0前)。", "Dozzle": "v11系。", "Mailpit": "v1.34系。", "Caddy": "2.11系。", "WireMock": "3.13系(保守)、4.0はベータ。", "Robot Framework": "7.5系。", "Mockoon": "v9系。CLIとアプリのバージョンが統一。", "Schemathesis": "4.11系。公式イメージはghcr.io。", "Gatling": "OSS 3.15系。公式OSSイメージは無し。", "Docusaurus": "3.10系。v4に向け準備中。", "Fluent Bit": "v5系(2026)。v4からはメジャー更新のため設定互換を確認。", "Fluentd": "保守は継続(fluent-package v6 LTSは2027末まで)。新規採用はFluent Bitが主流。", "Grafana Tempo": "Tempo 3.0(2026/6)で新アーキテクチャ。2.xからは tempo-cli migrate config を実行。AGPL-3.0。", "Grafana Mimir": "3.xではKafka依存の新アーキテクチャ(従来構成も継続)。AGPL-3.0。", "Prometheus Alertmanager": "まだ0.x系。オンコール管理が必要なら別途。Grafana OnCall OSSは2026/3にアーカイブ済みで新規非推奨。", "Elasticsearch + Kibana": "AGPL-3.0を選択可(2024〜)。ただし既定の配布はElastic独自ライセンスで一部機能は有償。9.x系。", "Graylog": "Graylog OpenはSSPL(ソース公開型・非OSI)。7.0はJava 21/MongoDB 7.0+が必要。", "Gatus": "v5.38系(2026/10)。", "VictoriaMetrics": "v1.158系(2026/12)。LTS系統あり。VictoriaLogs/Tracesも展開中。", "MySQL": "9.7 LTS(2026/4)。8.4 LTSの利用者がパッケージ不具合で9.7へ切替わる事象があり、タグ固定が必須。", "MariaDB": "12.3 LTS(〜2029/6)。", "MongoDB": "ライセンスはSSPL(ソース公開型・非OSI)。8.3.0〜8.3.12に重大アドバイザリ(SERVER-131805)があり8.3.13以降へ。", "FerretDB": "DocumentDBがLinux Foundation入り(2025/8)、1.0 GA(2026/11)。互換範囲は要検証。", "ClickHouse": "26.10系(2026/10)。26.10で旧クエリ解析を削除(破壊的変更)。", "Apache Airflow": "3.3系(2026/7)。3.xでアーキテクチャ刷新。", "dbt Core": "2026/6にFivetranと合併。v2はRust製Fusionエンジンで、一部は独自ライセンス。v1系はApache 2.0。", "Apache Superset": "6.x系(UI刷新)。", "Qdrant": "1.20/1.21系(2026/12)。", "Garage": "MinIOの完全代替ではない(Web管理画面なし)。", "SeaweedFS": "4.x系。管理UI追加。", "RustFS": "1.0 GA(2026/9)。版数やライセンスは公式で要確認。", "Tekton": "2026/3にCNCF Incubating入り。", "Flux": "2.x系。Weaveworks閉鎖後もプロジェクトは継続。", "Crossplane": "v2系。CNCF Graduated(2025/11)。", "Pulumi": "CLI/SDKはApache-2.0。Pulumi Cloudは商用。", "Kyverno": "CNCF Graduated(2026/3)。CELポリシーが安定版に。", "OPA / Gatekeeper": "創設者らがApple合流(2025/8)。CNCF管理は継続。", "Falco": "Linuxカーネル権限が必要(Docker Desktopでは不可)。", "Istio": "Ambient(サイドカーレス)モードがGA。1.30/1.31系。", "Linkerd": "2024/2以降、Buoyantは安定版のOSSリリースを配布せず(edgeのみ)。安定版はBuoyant Enterprise(50名未満は無償)。", "Cilium": "1.20系(2026/9)。", "cert-manager": "1.21系(2026/7)。各リリースの保守期間は約4か月で更新が必要。", "Velero": "Broadcomから寄贈され、CNCF Sandbox入り(2026/3)。", "minikube": "v1.39(2026/9頃)。", "Podman": "v6系(2026)。v5.8はLTS(〜2027/6)。Win/Macでは podman machine init が必要。"};
-const COMPARE=[{"title": "Git forge(自前Gitサービス)", "rows": [["GitLab CE", "Git+CI/CD+レジストリ+Issueを統合", "大規模/全部入りで統一したい", "重い(4GB以上)。メジャー更新が重い"], ["Gitea", "軽量・即起動。Actions互換CIあり", "個人〜小規模。低スペック環境", "大規模統合は弱い"], ["Forgejo", "Gitea派生。コミュニティ運営でLTSあり", "運営体制の独立性を重視", "Giteaとの互換性は徐々に乖離"]], "pick": "迷ったら小規模=Gitea/Forgejo、組織全体を1本化=GitLab。"}, {"title": "CI実行基盤", "rows": [["Jenkins", "プラグイン豊富。実績最大", "既存資産・特殊なビルド", "保守負荷大。Java 21必須"], ["Woodpecker CI", "YAML・コンテナネイティブ。軽量", "Gitea/Forgejoと組み合わせ", "エコシステムは小さめ"], ["Dagger", "CIをコード化し環境差をなくす", "ローカルとCIを同一にしたい", "v1.0前で仕様変更あり"], ["act", "GitHub Actionsをローカル実行", "push前の検証", "完全互換ではない"]], "pick": "新規はForge内蔵CI(Gitea Actions/GitLab CI)+Daggerやactで検証が楽。"}, {"title": "E2E(画面)テスト", "rows": [["Playwright", "高速・安定。複数ブラウザ。言語も多い", "新規のE2Eなら第一候補", "特になし"], ["Cypress", "ブラウザ内で動きを見ながら開発", "フロント中心のチーム", "v16で破壊的変更"], ["Selenium Grid", "標準仕様。大規模並列に強い", "既存資産/特殊ブラウザ", "記述量が多く遅め"]], "pick": "新規はPlaywright。既存Seleniumは無理に移行しなくてよい。"}, {"title": "負荷テスト", "rows": [["k6", "JSで記述・CI/Grafana連携が容易", "CIで毎回計測", "v2でメジャー更新"], ["Locust", "Pythonでシナリオ・WebUI", "複雑な振る舞いの再現", "高負荷は分散構成が必要"], ["Apache JMeter", "GUI/XML。歴史が長い", "既存資産", "更新鈍化・公式Dockerなし"], ["Gatling", "高性能・レポートが綺麗", "JVM系チーム/報告重視", "OSS公式Dockerなし"]], "pick": "新規はk6が無難。Python中心ならLocust。"}, {"title": "APIクライアント/モック", "rows": [["Bruno", "ファイルベースでGit管理しやすい", "Postman代替", "モックは別ツール"], ["Hoppscotch", "ブラウザ/軽量", "手早く叩きたい", "チーム機能は有償寄り"], ["Newman (Postman)", "Postmanコレクションを実行", "既存Postman資産", "保守終了扱い(Postman CLIへ)"], ["WireMock", "高機能なHTTPモック", "結合テスト・外部API模倣", "3系は保守モード"], ["Mockoon", "GUIで簡単にモック", "フロント開発", "高度な条件は弱い"], ["Prism (Stoplight)", "OpenAPIから即モック", "API定義駆動の並行開発", "更新状況に注意"]], "pick": "クライアント=Bruno、モック=WireMock(テスト)/Prism(OpenAPI駆動)。"}, {"title": "セキュリティ検査(目的別)", "rows": [["Trivy", "イメージ/依存/IaC/秘密を横断スキャン", "まず1本入れるなら", "2026/3の侵害。バージョン固定必須"], ["Semgrep", "ルールベースSAST", "独自ルールでコード検査", "高度機能は有償"], ["Gitleaks", "秘密情報の検出", "pre-commit/CI", "更新終了。Betterleaks検討"], ["SonarQube Community", "品質+脆弱性ゲート", "継続的な品質管理", "分岐解析等は有償版"], ["OWASP ZAP", "動的診断(DAST)", "稼働中のWeb検査", "チューニングが必要"], ["Checkov", "IaCの設定ミス", "Terraform/K8s", "誤検知の調整"], ["Hadolint", "Dockerfile lint", "コンテナ品質", "対象が狭い"]], "pick": "最小構成=Trivy(固定版)+Gitleaks系+Semgrep。品質ゲートが要るならSonarQube。"}, {"title": "ID管理(SSO)", "rows": [["Keycloak", "OIDC/SAML・実績大", "本格的な認証基盤", "設定が複雑"], ["Authentik", "UIが新しく導入が楽", "小規模〜中規模", "実績はKeycloakに劣る"]], "pick": "標準解はKeycloak。手軽さ重視ならAuthentik。"}, {"title": "シークレット管理", "rows": [["HashiCorp Vault", "機能最強・動的シークレット", "大規模/厳格運用", "BSL(非OSS)・運用が重い"], ["OpenBao", "Vault互換のOSSフォーク", "OSS必須", "歴史が浅い"], ["Infisical", "開発者向けUIで.env管理", "チームの秘密共有", "(Compose)運用が必要"]], "pick": "OSS必須=OpenBao、開発チームの.env置換=Infisical。"}, {"title": "Wiki / ナレッジ", "rows": [["HedgeDoc", "Markdownのリアルタイム共同編集", "議事録・下書き", "体系化には不向き"], ["BookStack", "本/章/ページ構造", "手順書・マニュアル", "編集は個人単位"], ["Wiki.js", "高機能・Git同期", "見た目重視の社内Wiki", "v3移行の手間"], ["Outline", "Notion風", "スピード重視", "BSL・認証基盤が必要"]], "pick": "手順書=BookStack、議事録=HedgeDoc、Notion風=Outline。"}, {"title": "ドキュメントサイト生成", "rows": [["Zensical", "Material後継(Rust製・高速)", "新規のDocs-as-Code", "ベータ0.x・プラグイン互換なし"], ["MkDocs Material", "実績・機能豊富", "既存運用の継続", "保守モード(〜2027/5)"], ["Docusaurus", "React・バージョン管理・多言語", "OSS公式サイト風", "React知識が必要"]], "pick": "新規で安定重視=Docusaurus。軽く始めるならZensical(ベータ許容時)。"}, {"title": "図の作成", "rows": [["draw.io (diagrams.net)", "汎用・高機能", "構成図/ER図", "差分レビューは苦手"], ["Excalidraw", "手書き風・即共有", "議論用のラフ", "清書には不向き"], ["PlantUML Server", "UMLをテキスト管理", "差分レビュー", "記法の学習が必要"], ["Mermaid CLI", "Markdown内の図", "READMEと同期", "複雑な図は弱い"], ["Kroki", "複数記法を統一API化", "ドキュメントCI", "単体では描画のみ"]], "pick": "清書=draw.io、ラフ=Excalidraw、コード管理=Mermaid/PlantUML。"}, {"title": "プロジェクト管理", "rows": [["Redmine", "チケット・工数。日本語情報が豊富", "従来型の現場", "UIが古め"], ["OpenProject", "ガント・アジャイル両対応", "ウォーターフォール/混在", "重め"], ["Plane", "Jira/Linear風のモダンUI", "スプリント運用", "有償プランの条件変更"], ["Vikunja", "シンプルなToDo", "個人/少人数", "機能は限定的"], ["Taiga", "スクラム特化", "アジャイル専用", "更新は穏やか"]], "pick": "日本の現場=Redmine、モダンUI=Plane、ガントも=OpenProject。"}, {"title": "社内チャット", "rows": [["Mattermost", "Slack風・ChatOps連携", "Slack代替", "無償版は250人上限"], ["Zulip", "トピック単位で整理", "非同期・時差チーム", "UIが独特"]], "pick": "Slack風=Mattermost、議論整理=Zulip。"}, {"title": "監視スタック", "rows": [["Grafana+Prometheus+Loki", "部品を組む定番(LGTM系)", "柔軟な構成・拡張", "構築/運用の手間"], ["SigNoz", "メトリクス/ログ/トレースを一体化", "手早く統合", "リソース消費が大きい"], ["Uptime Kuma", "死活監視+ステータスページ", "まず外形監視", "詳細な内部監視は不可"], ["OpenTelemetry Collector", "収集の標準化", "ベンダー非依存", "単体では可視化しない"]], "pick": "最初=Uptime Kuma、本格=Prometheus+Grafana+Loki(収集はAlloy/OTel)。"}, {"title": "エラー監視", "rows": [["Sentry (self-hosted)", "定番・機能豊富", "高機能が必要", "リソース大・FSL"], ["GlitchTip", "Sentry互換・軽量", "小規模・低リソース", "機能は少なめ"]], "pick": "小規模=GlitchTip、本格=Sentry(またはSaaS)。"}, {"title": "リバースプロキシ/ゲートウェイ", "rows": [["Traefik", "Docker/K8s連携で自動設定", "コンテナ環境", "設定の癖"], ["Caddy", "自動HTTPS・設定が最小", "小規模/単純構成", "大規模連携は弱め"], ["Kong Gateway", "APIゲートウェイ機能", "認証/レート制限", "OSS提供に不透明さ"]], "pick": "コンテナ多数=Traefik、簡素=Caddy。"}, {"title": "IaC / 構成管理", "rows": [["OpenTofu", "宣言的インフラ(Terraform互換)", "クラウド/インフラ構築", "状態管理が必要"], ["Ansible", "手順を自動化(エージェントレス)", "サーバー設定", "宣言型ではない"], ["Helm", "K8sのパッケージ管理", "K8sアプリ配布", "テンプレートが複雑化"], ["Packer", "VM/AMIのイメージ作成", "ゴールデンイメージ", "用途が限定的"], ["Pulumi", "通常のプログラミング言語でIaC", "コードで複雑な構成を書きたい", "Pulumi Cloudは商用"], ["Crossplane", "K8s APIでクラウド資源を管理", "プラットフォームチーム", "K8s前提で学習コスト高"]], "pick": "目的が違うため併用が基本(例: OpenTofu+Ansible)。"}, {"title": "ローカルK8s", "rows": [["kind", "Docker上に使い捨てK8s", "CI/検証", "本番向けではない"], ["k3s", "軽量K8sディストリ", "小規模本番/エッジ", "多ノード運用は別設計"], ["minikube", "公式系でアドオンが豊富", "学習・機能検証", "起動がkindより重い"]], "pick": "CI/軽量検証=kind、学習=minikube、軽量な実運用=k3s。"}, {"title": "メッセージング", "rows": [["Apache Kafka", "大規模イベントログ", "ストリーム処理", "運用が重い"], ["RabbitMQ", "タスクキュー・ルーティング", "非同期ジョブ", "大規模ログには不向き"], ["NATS", "軽量・高速", "サービス間通信", "エコシステムは小さめ"]], "pick": "ジョブ=RabbitMQ、イベント基盤=Kafka、軽量=NATS。"}, {"title": "KVS / キャッシュ", "rows": [["Redis", "定番(8でAGPLを選択可)", "既存互換", "ライセンス要確認"], ["Valkey", "BSDのRedis互換", "ライセンス懸念を避けたい", "新機能の差が出る可能性"]], "pick": "互換性重視でライセンスも安心=Valkey。"}, {"title": "検索エンジン", "rows": [["Meilisearch", "導入が簡単・誤字に強い", "サイト内検索", "大規模分析には不向き"], ["OpenSearch", "大規模ログ/全文検索", "ログ分析", "リソースが大きい"]], "pick": "サイト検索=Meilisearch、ログ分析=OpenSearch。"}, {"title": "DBマイグレーション", "rows": [["Flyway", "SQLファイル中心でシンプル", "まず入れるなら", "Community版は機能制限"], ["Liquibase", "多形式・ロールバック", "複雑な環境", "FSLライセンス"]], "pick": "迷ったらFlyway。"}, {"title": "ローカルでAWS/S3を再現", "rows": [["LocalStack", "AWS多数サービスをエミュレート", "AWS開発", "無償版終了(トークン必須)"], ["MinIO", "S3互換ストレージ", "S3機能の開発", "OSS版は保守終了"]], "pick": "どちらも2026年に無償利用の前提が崩れた。S3互換はSeaweedFS等の代替(下の『S3互換ストレージ』を参照)。"}, {"title": "LLMアプリ/自動化", "rows": [["Dify", "LLMアプリ基盤(RAG/ワークフロー)", "社内AIアプリ", "独自ライセンス条件を確認"], ["Flowise", "ノーコードでLLMフロー", "試作", "脆弱性が多く注意"], ["n8n", "業務自動化", "SaaS連携", "ソース公開型ライセンス"], ["Langfuse", "LLMの監視・評価", "運用/改善", "ClickHouse構成"], ["Ollama", "ローカルLLM実行", "機密データ", "GPU/メモリ要件"], ["Open WebUI", "LLM用チャットUI", "社内公開", "ブランド制限"]], "pick": "社内AI=Ollama+Open WebUI、アプリ化=Dify、業務自動化=n8n。"}, {"title": "バックエンド/社内ツール", "rows": [["Supabase", "DB+認証+ストレージ+API", "BaaS", "(Compose)構成が大きい"], ["PocketBase", "1ファイル・軽量", "試作/小規模", "1.0前"], ["Directus", "既存DBに管理画面", "CMS/管理画面", "v12でライセンス変更"], ["Appsmith", "社内ツールのローコード", "管理画面", "自由度に限界"]], "pick": "試作=PocketBase、本格BaaS=Supabase。"}, {"title": "フィーチャーフラグ", "rows": [["Unleash", "フラグ管理に特化", "段階リリース", "A/B分析は別"], ["GrowthBook", "フラグ+A/Bテスト分析", "実験", "分析基盤が必要"]], "pick": "リリース制御=Unleash、実験=GrowthBook。"}, {"title": "ログ収集・集約", "rows": [["Fluent Bit", "超軽量コレクタ。K8s標準的", "収集・転送役", "集約・検索は別ツール"], ["Fluentd", "豊富なプラグイン", "既存資産・特殊な変換", "新規は非推奨気味"], ["Loki", "ラベルで軽量にログ保存", "Grafana中心の構成", "全文検索は弱い"], ["Elasticsearch + Kibana", "全文検索・分析が強力", "大量ログの検索/分析", "重い・ライセンス理解が必要"], ["Graylog", "ログ専用GUI・アラート", "運用/SecOps担当", "MongoDB+OpenSearchが必要・SSPL"]], "pick": "収集=Fluent Bit(またはAlloy)、保存/検索=Loki(軽量)かElasticsearch(高機能)。"}, {"title": "メトリクス/トレース保存", "rows": [["Prometheus", "標準。単体で完結", "まず1台で監視", "長期保存・大規模は不向き"], ["VictoriaMetrics", "省リソースで高速", "Prometheus置換・長期保存", "独自エコシステム"], ["Grafana Mimir", "大規模・水平スケール", "大規模マルチテナント", "構成が重い(Kafka)"], ["Jaeger", "トレース可視化(v2)", "OTelトレースの閲覧", "保存は別途"], ["Grafana Tempo", "トレースを安価に長期保存", "Grafana系で統一", "単体UIなし"]], "pick": "小規模=Prometheus、長期/省リソース=VictoriaMetrics、トレース=Jaeger or Tempo。"}, {"title": "ヘルスチェック/ステータスページ", "rows": [["Uptime Kuma", "GUIで簡単に作成", "まず死活監視", "設定のコード管理は弱い"], ["Gatus", "YAMLで定義", "設定をGit管理したい", "GUI編集は不可"]], "pick": "手軽さ=Uptime Kuma、コード管理=Gatus。"}, {"title": "RDB(リレーショナルDB)", "rows": [["PostgreSQL + Adminer", "高機能・拡張性・標準的", "新規開発の第一候補", "特になし"], ["MySQL", "情報量・実績が最大級", "既存MySQL資産/Web", "Oracle依存・更新時の不具合に注意"], ["MariaDB", "MySQL互換・コミュニティ運営", "MySQL代替", "新機能の乖離"]], "pick": "迷ったらPostgreSQL。MySQL資産があるならそのまま。"}, {"title": "ドキュメントDB(NoSQL)", "rows": [["MongoDB", "NoSQLの定番", "柔軟なスキーマ", "SSPL(非OSI)・脆弱性アドバイザリ"], ["FerretDB", "Mongo互換・Postgres上で動作", "ライセンスを避けたい", "互換範囲を検証する必要"]], "pick": "ライセンス不安がなければMongoDB、避けたいならFerretDB。"}, {"title": "分析DB / BI", "rows": [["ClickHouse", "超高速な列指向分析DB", "ログ/イベント分析", "更新・結合は不得意"], ["Metabase", "SQLなしで可視化", "非エンジニアのBI", "高度な分析は弱い"], ["Apache Superset", "高機能BI", "分析担当向け", "導入が重い"]], "pick": "まず手軽=Metabase、大規模分析=ClickHouse+Superset。"}, {"title": "データパイプライン", "rows": [["Apache Airflow", "DAGでバッチ管理", "ETL/バッチの定番", "構築が重い"], ["dbt Core", "SQL変換のテスト/管理", "DWH内の変換", "v2はライセンス構成が変化"], ["Temporal", "耐久ワークフロー", "業務プロセス/長時間処理", "データ処理向けではない"]], "pick": "バッチ全体=Airflow、DWH内変換=dbt、業務ロジック=Temporal。"}, {"title": "S3互換ストレージ(MinIO代替)", "rows": [["MinIO", "従来の定番", "(既存環境のみ)", "OSS版は保守終了"], ["SeaweedFS", "大量ファイルに強い/Apache 2.0", "MinIO代替として無難", "構成の学習が必要"], ["RustFS", "MinIOに近い操作感", "乗り換えやすさ", "若く情報が割れている"], ["Garage", "超軽量・分散", "小規模/自宅/拠点", "コンソールなし・機能限定"]], "pick": "本番寄り=SeaweedFS、操作感重視=RustFS(検証してから)、小規模=Garage。"}, {"title": "K8sへのデリバリ / パイプライン", "rows": [["Argo CD", "UIが強いGitOps", "運用の可視化重視", "Argo独自の概念"], ["Flux", "軽量でK8sネイティブ", "GitOpsをシンプルに", "UIは控えめ"], ["Tekton", "K8s上のCI部品", "独自CI基盤を作る", "学習・運用コストが高い"], ["Argo Workflows", "K8s上のバッチ並列実行", "データ/MLパイプライン", "CI用途は別"]], "pick": "GitOps=Argo CD(UI重視)かFlux(軽量)。CIはForge内蔵CIが楽。"}, {"title": "K8sのポリシー / ランタイムセキュリティ", "rows": [["Kyverno", "YAML/CELで書けるK8s専用", "K8sだけのポリシー", "K8s外では使えない"], ["OPA / Gatekeeper", "Regoで汎用ポリシー", "K8s+API+CIで統一", "Regoの学習が必要"], ["Falco", "実行時の不審挙動検知", "本番の脅威検知", "Linux権限・運用が専門的"]], "pick": "K8sポリシー=Kyverno、横断的に統一=OPA、実行時検知=Falco。"}, {"title": "サービスメッシュ / K8sネットワーク", "rows": [["Istio", "機能最強・Ambient対応", "高度なトラフィック制御", "複雑"], ["Linkerd", "軽量・シンプル", "基本的なmTLSだけ", "安定版の配布条件に注意"], ["Cilium", "eBPFのCNI+可視化", "高性能ネットワーク", "カーネル依存"], ["cert-manager", "TLS証明書の自動化", "HTTPS運用", "メッシュとは別物"]], "pick": "基本はCilium(CNI)+cert-manager。メッシュは必要になってからIstio/Linkerd。"}, {"title": "コンテナエンジン", "rows": [["Docker", "事実上の標準", "最も情報が多い", "Desktopは企業で有償条件あり"], ["Podman", "デーモンレス/rootless", "Docker互換で代替", "一部ツールとの互換差"]], "pick": "迷ったらDocker、ライセンス/権限が課題ならPodman。"}];
 
-let METRICS={},META={};
-const fmtN=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":String(n);
-const ago=d=>{if(!d)return"";const days=Math.floor((Date.now()-new Date(d))/864e5);return days<1?"今日":days<31?days+"日前":days<365?Math.floor(days/30)+"か月前":Math.floor(days/365)+"年前"};
-const metHtml=n=>{const m=METRICS[n];if(!m)return Object.keys(METRICS).length?`<div class="met">📊 GitHub指標なし(GitHub外/対象外)</div>`:"";
-  return `<div class="met"><span>⭐ <b>${fmtN(m.stars)}</b></span><span>📦 ${m.release?`<b>${esc(m.release)}</b> (${esc(ago(m.release_date))})`:"リリース情報なし"}</span><span>📝 ${esc(m.license)}</span><span>🔄 push ${esc(ago(m.pushed))}</span>${m.archived?'<span class="warn">🗄 アーカイブ済み</span>':""}</div>`};
-const AX=["定番","導入","汎用","拡張","将来"];
-const tot=n=>[...SCORE[n]].reduce((a,c)=>a+ +c,0);
-const star=n=>{const t=tot(n);return t>=21?5:t>=18?4:t>=15?3:t>=12?2:1};
-const stars=k=>"★".repeat(k)+"☆".repeat(5-k);
-const cats=[...new Set(TOOLS.map(t=>t[1]))];
-let cur="すべて", sortMode="rank";
-const FIVE="★5 のみ";
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const order=[...TOOLS].sort((a,b)=>tot(b[0])-tot(a[0])||(+SCORE[b[0]][4])-(+SCORE[a[0]][4]));
-const gRank={},cRank={},seen={};
-order.forEach((t,i)=>{gRank[t[0]]=i+1;seen[t[1]]=(seen[t[1]]||0)+1;cRank[t[0]]=seen[t[1]]});
+<footer class="site-foot">
+  <div class="wrap">
+    <p><b>モダン開発ツールカタログ</b></p>
+    <p>掲載している名称は各社・各団体の商標または登録商標です。本サイトは各製品の提供元とは関係ありません。</p>
+    <p><a href="https://github.com/yu-3-yu/modern-devtools">ソースコードと更新履歴</a>　<a href="https://github.com/yu-3-yu/modern-devtools/issues">誤りの報告・掲載の要望</a></p>
+  </div>
+</footer>
 
-function chips(){
-  $("chips").innerHTML=["すべて",FIVE,...cats].map(c=>{
-    const n=c==="すべて"?TOOLS.length:c===FIVE?TOOLS.filter(t=>star(t[0])===5).length:TOOLS.filter(t=>t[1]===c).length;
-    return `<button class="chip ${c===cur?"on":""}" data-c="${esc(c)}">${esc(c)} (${n})</button>`}).join("");
-}
-function render(){
-  const q=$("q").value.trim().toLowerCase();
-  let list=TOOLS.filter(t=>(cur==="すべて"||(cur===FIVE?star(t[0])===5:t[1]===cur))&&(!q||(t.join(" ")+WHY[t[0]]+USE[t[0]]+(NOTE[t[0]]||"")).toLowerCase().includes(q)));
-  if(sortMode==="rank")list=list.sort((a,b)=>gRank[a[0]]-gRank[b[0]]);
-  if(sortMode==="stars")list=list.sort((a,b)=>((METRICS[b[0]]||{}).stars||0)-((METRICS[a[0]]||{}).stars||0));
-  $("count").textContent=`${list.length} 件`;
-  $("grid").innerHTML=list.map(t=>{const n=t[0],sc=SCORE[n];return `<div class="card s${star(n)}">
-    <h3><a href="${esc(t[3])}" target="_blank" rel="noopener">${esc(n)}</a><span class="tag">${esc(t[1])}</span></h3>
-    <div class="rate"><span><span class="stars">${stars(star(n))}</span> <span class="tot">${tot(n)}/25</span></span><span>総合 ${gRank[n]}位 / ${esc(t[1])}内 ${cRank[n]}位</span></div>
-    <div class="axes">${AX.map((a,i)=>`<span class="ax">${a} <b>${sc[i]}</b></span>`).join("")}</div>
-    ${metHtml(n)}
-    <p>${esc(t[2])}</p>
-    <p class="use">🎯 <b>こんな時に：</b>${esc(USE[n]||"")}</p>
-    <p class="why">💡 ${esc(WHY[n]||"")}</p>
-    ${NOTE[n]?`<p class="note">⚠ 2026/12時点: ${esc(NOTE[n])}</p>`:""}
-    <div class="cmd"><button data-i="${TOOLS.indexOf(t)}">コピー</button>${esc(t[4])}</div></div>`}).join("");
-}
-function renderCompare(){
-  $("compare").innerHTML=`<p class="count">同じ用途のツールを並べた比較です。()内は総合点(25点満点)。</p>`+COMPARE.map((g,i)=>`<details class="cmp" ${i<3?"open":""}><summary>${esc(g.title)}</summary>
-   <table><tr><th>ツール</th><th>特徴</th><th>向く場面</th><th>注意点</th></tr>${g.rows.map(r=>{const k=r[0],n=SCORE[k]?k:null;return `<tr><td>${esc(k)}${n?` <span class="sc">${stars(star(n))} ${tot(n)}</span>`:""}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`}).join("")}</table>
-   <div class="pick">👉 選び方: ${esc(g.pick)}</div></details>`).join("");
-}
-document.querySelector(".tabs").onclick=e=>{const v=e.target.dataset.v;if(!v)return;
-  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
-  $("catalog").classList.toggle("hide",v!=="catalog");$("compare").classList.toggle("hide",v!=="compare");$("search").classList.toggle("hide",v!=="catalog")};
-$("chips").onclick=e=>{const c=e.target.dataset.c;if(c){cur=c;chips();render()}};
-$("q").oninput=render;
-$("sort").onchange=e=>{sortMode=e.target.value;render()};
-$("grid").onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;
-  navigator.clipboard.writeText(TOOLS[i][4]).then(()=>{e.target.textContent="✓";setTimeout(()=>e.target.textContent="コピー",1200)})};
-chips();render();renderCompare();
-fetch("metrics.json").then(r=>r.ok?r.json():null).then(j=>{if(!j)return;METRICS=j.tools||{};META=j;render();const f=document.querySelector("footer");f.insertAdjacentHTML("beforeend","<br>※ GitHub指標(スター・リリース・ライセンス等)は毎週自動取得 / 取得日: "+esc(j.generated))}).catch(()=>{});
-</script>
+<div class="tray" id="tray" hidden>
+  <div class="wrap"><span id="tray-names"></span><span class="tray-act"><button class="btn primary" id="tray-open">比較する</button><button class="btn" id="tray-clear">解除</button></span></div>
+</div>
+<dialog id="dlg" aria-labelledby="dlg-title"><div id="dlg-body"></div></dialog>
+<noscript><p class="wrap">ツール一覧の表示にはJavaScriptが必要です。</p></noscript>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

@@ -5,7 +5,7 @@ name: api-mock
 services:
   mock:
     image: stoplight/prism:5
-    command: ["mock", "-h", "0.0.0.0", "/spec/openapi.yaml"]
+    command: ["mock", "-m", "false", "-h", "0.0.0.0", "/spec/openapi.yaml"]
     configs: [{source: openapi, target: /spec/openapi.yaml}]
     ports: ["127.0.0.1:4010:4010"]
     restart: unless-stopped

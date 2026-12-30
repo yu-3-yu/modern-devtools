@@ -2,546 +2,655 @@
 "allure-report": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "b13cc9ea9487"
 },
 "ansible": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "50173264400e"
 },
 "apache-airflow": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "bbb2b6860c7b"
 },
 "apache-kafka": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "8e9eb1e4ab3d"
 },
 "appium": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "91862246e6d9"
 },
 "appsmith": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "62c40f960fac"
 },
 "betterleaks": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "eae39832d302"
 },
 "caddy": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "74fe34437093"
 },
 "checkov": {
 "ok": false,
 "date": "2026-12-30",
-"detail": "exit 1 | omplete 86423b4976c1: Pull complete 95e67d9a68c4: Pull complete 7a9bf31d92e4: Pull complete 7185a4d195e3: Pull complete f0fe08d7e12f: Pull complete 1640fa3d159c: Pull complete e685f95f0ca2: Pull complete 4e81403e82f6: Pull complete f4d17ac0c774: Pull complete Digest: sha256:1c5f618d66e66483f015ece1beded362239ab77ac9de6841a3c89c44b2dadfb3 Status: Downloaded newer image for bridgecrew/checkov:latest"
+"detail": "exit 1 | omplete 86423b4976c1: Pull complete 95e67d9a68c4: Pull complete 7a9bf31d92e4: Pull complete 7185a4d195e3: Pull complete f0fe08d7e12f: Pull complete 1640fa3d159c: Pull complete e685f95f0ca2: Pull complete 4e81403e82f6: Pull complete f4d17ac0c774: Pull complete Digest: sha256:1c5f618d66e66483f015ece1beded362239ab77ac9de6841a3c89c44b2dadfb3 Status: Downloaded newer image for bridgecrew/checkov:latest",
+"hash": "2a7218891159"
 },
 "clickhouse": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "fd4db4c1d086"
 },
 "cloudbeaver": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "91e33dd804b4"
 },
 "code-server": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "18bab5d69dfa"
 },
 "dbt-core": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "7c6058fec139"
 },
 "directus": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "4351fc5f00b2"
 },
 "dozzle": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "ecb3e68b9754"
 },
 "drawio": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "159feae3053f"
 },
 "elasticsearch": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "399b23dc6006"
 },
 "excalidraw": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "ae8d8783bd6e"
 },
 "ferretdb": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "780ddeed1db0"
 },
 "fluent-bit": {
 "ok": false,
 "date": "2026-12-30",
-"detail": "exit 124 | timeout"
+"detail": "exit 124 | timeout",
+"hash": "bab077523f66"
 },
 "fluentd": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "01ec3836e6da"
 },
 "forgejo": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "04da04ec8e7b"
 },
 "gatus": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "9b8358030478"
 },
 "gitea": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "8f98622536cb"
 },
 "gitlab-ce": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "45d541858e80"
 },
 "gitleaks": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "f7ccef73ffd1"
 },
 "grafana": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "4a9f93ee3b87"
 },
 "grafana-alloy": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "04f36bde3c45"
 },
 "grafana-tempo": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "2b39505d349a"
 },
 "hadolint": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "25e7cbff77a0"
 },
 "hashicorp-vault": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "5deae3ad32a5"
 },
 "hedgedoc": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "19fe67a0ebc4"
 },
 "hurl": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "b23eeeaad445"
 },
 "jaeger": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "c1725740e402"
 },
 "jenkins": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "12b0adb8f585"
 },
 "k6": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "d6bf86f9b9e1"
 },
 "keycloak": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "6f9a38452750"
 },
 "kong-gateway": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "d5e5974f4e85"
 },
 "kroki": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "13ac518a9b70"
 },
 "langflow": {
 "ok": false,
 "date": "2026-12-30",
-"detail": "URLError: <urlopen error [Errno 111] Connection refused> | 30T17:06:04.369242Z [error ] Application startup failed. Exiting. [uvicorn.error] service=langflow 2026-12-30T17:06:04.390637Z [error ] Worker (pid:17) exited with code 3. [gunicorn.error] service=langflow 2026-12-30T17:06:04.391865Z [error ] Shutting down: Master [gunicorn.error] service=langflow 2026-12-30T17:06:04.392058Z [error ] Reason: Worker failed to boot. [gunicorn.error] service=langflow"
+"detail": "URLError: <urlopen error [Errno 111] Connection refused> | 30T17:06:04.369242Z [error ] Application startup failed. Exiting. [uvicorn.error] service=langflow 2026-12-30T17:06:04.390637Z [error ] Worker (pid:17) exited with code 3. [gunicorn.error] service=langflow 2026-12-30T17:06:04.391865Z [error ] Shutting down: Master [gunicorn.error] service=langflow 2026-12-30T17:06:04.392058Z [error ] Reason: Worker failed to boot. [gunicorn.error] service=langflow",
+"hash": "b37b9d9b9ec3"
 },
 "locust": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "0255fa3562e5"
 },
 "loki": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "9c9fe01c2bfb"
 },
 "mailpit": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "19b0391c04ee"
 },
 "mariadb": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "d521d8a8af26"
 },
 "mattermost": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "82c97a7b5e0d"
 },
 "meilisearch": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "10590cc07372"
 },
 "metabase": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "8db43a6bf6a5"
 },
 "microcks": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "68637d481098"
 },
 "mkdocs-material": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "ab7769a0b41e"
 },
 "mockoon": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "b06ad29a94c3"
 },
 "mongodb": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "795cc1a7527c"
 },
 "moto": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "79ba7dcaca3a"
 },
 "mysql": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "900a476405a2"
 },
 "n8n": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "ef7c894c4fe1"
 },
 "nats": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "bf547450d849"
 },
 "nextcloud": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "cc0cb3c38011"
 },
 "nexus-repository": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "ec7084e8a5f3"
 },
 "nginx": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "de3d03fa710c"
 },
 "ollama": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "7783f4645fd4"
 },
 "opa": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "e2882881df8f"
 },
 "open-webui": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "b1c1d57db031"
 },
 "openapi-generator": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "3166da5c6c4a"
 },
 "openbao": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "9878969d497a"
 },
 "openproject": {
 "ok": false,
 "date": "2026-12-30",
-"detail": "HTTP 502 | s start, otherwise existing sessions and encrypted database content become unreadable. If you know what you are doing and want to disable this check, set the environment variable OPENPROJECT_DISABLE__SECRET_KEY_BASE__CHECK to \"true\" (not recommended). Documentation: - https://www.openproject.org/docs/installation-and-operations/installation/docker/ ================================================="
+"detail": "HTTP 502 | s start, otherwise existing sessions and encrypted database content become unreadable. If you know what you are doing and want to disable this check, set the environment variable OPENPROJECT_DISABLE__SECRET_KEY_BASE__CHECK to \"true\" (not recommended). Documentation: - https://www.openproject.org/docs/installation-and-operations/installation/docker/ =================================================",
+"hash": "5dd9c89160c8"
 },
 "opensearch": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "a65ac9414946"
 },
 "opentelemetry-collector": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "423637497058"
 },
 "opentofu": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "abdacd8cb2d3"
 },
 "owasp-crs": {
 "ok": false,
 "date": "2026-12-30",
-"detail": "URLError: <urlopen error [Errno 111] Connection refused> | igure-rules.v3.conf /docker-entrypoint.sh: Ignoring /docker-entrypoint.d/configure-rules.v4.conf /docker-entrypoint.sh: Configuration complete; ready for start up 2026/12/30 17:02:04 [emerg] 1#1: host not found in upstream \"host.docker.internal\" in /etc/nginx/includes/proxy_backend.conf:18 nginx: [emerg] host not found in upstream \"host.docker.internal\" in /etc/nginx/includes/proxy_backend.conf:18"
+"detail": "URLError: <urlopen error [Errno 111] Connection refused> | igure-rules.v3.conf /docker-entrypoint.sh: Ignoring /docker-entrypoint.d/configure-rules.v4.conf /docker-entrypoint.sh: Configuration complete; ready for start up 2026/12/30 17:02:04 [emerg] 1#1: host not found in upstream \"host.docker.internal\" in /etc/nginx/includes/proxy_backend.conf:18 nginx: [emerg] host not found in upstream \"host.docker.internal\" in /etc/nginx/includes/proxy_backend.conf:18",
+"hash": "0b1a8eb81cfa"
 },
 "pact-broker": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "e34d14f25ce0"
 },
 "plantuml-server": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "d6af430d9b02"
 },
 "pocketbase": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "52b840d7de90"
 },
 "portainer": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "0522fa2bec02"
 },
 "postgres": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "a6331990066d"
 },
 "prism": {
 "ok": false,
 "date": "2026-12-30",
-"detail": "URLError: <urlopen error [Errno 111] Connection refused> | ckages/cli/node_modules/yargs/build/index.cjs:2697:57) at Object.get [as argv] (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:2651:25) at Object.<anonymous> (/usr/src/prism/packages/cli/dist/index.js:15:26) at Module._compile (node:internal/modules/cjs/loader:1830:14) at Object..js (node:internal/modules/cjs/loader:1961:10) at Module.load (node:internal/modules/cjs/loader:1553:32)"
+"detail": "URLError: <urlopen error [Errno 111] Connection refused> | ckages/cli/node_modules/yargs/build/index.cjs:2697:57) at Object.get [as argv] (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:2651:25) at Object.<anonymous> (/usr/src/prism/packages/cli/dist/index.js:15:26) at Module._compile (node:internal/modules/cjs/loader:1830:14) at Object..js (node:internal/modules/cjs/loader:1961:10) at Module.load (node:internal/modules/cjs/loader:1553:32)",
+"hash": "040a8d65a240"
 },
 "prometheus": {
 "ok": false,
 "date": "2026-12-30",
-"detail": "exit 125 | BZWxWU1qLN5GYrZs6CXlfQ2b8CrBHhNVkVFDTiouWaQL30V14NFyncBLWuueh1ZvSIlJRcRaU4Vdnn3-IIo0QWycGBcF8i~RkOjnIZoSpfQNJD~5DWRvQX5VLqLaT0DOHEAnSmIhxX8z-VmS7VVkOYKr9IvADtAMfwL7JI2I~F1k-TSbLkxcT0HWOKa1k85lH1DrEN3jWGNelbVyUniHDZjIhmmX-GbINg3hlNKBfFA12fft-ShyJwA__&Key-Pair-Id=K31B9XRZB58O8Z\": read tcp 10.1.0.180:44778->3.169.173.111:443: read: connection reset by peer Run 'docker run --help' for more information"
+"detail": "exit 125 | BZWxWU1qLN5GYrZs6CXlfQ2b8CrBHhNVkVFDTiouWaQL30V14NFyncBLWuueh1ZvSIlJRcRaU4Vdnn3-IIo0QWycGBcF8i~RkOjnIZoSpfQNJD~5DWRvQX5VLqLaT0DOHEAnSmIhxX8z-VmS7VVkOYKr9IvADtAMfwL7JI2I~F1k-TSbLkxcT0HWOKa1k85lH1DrEN3jWGNelbVyUniHDZjIhmmX-GbINg3hlNKBfFA12fft-ShyJwA__&Key-Pair-Id=K31B9XRZB58O8Z\": read tcp 10.1.0.180:44778->3.169.173.111:443: read: connection reset by peer Run 'docker run --help' for more information",
+"hash": "d4e97556b73e"
 },
 "prometheus-alertmanager": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "6c577b754b33"
 },
 "qdrant": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "bb9b4bbdf701"
 },
 "rabbitmq": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "658abf4062de"
 },
 "redis": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "6d5b5e8c53c6"
 },
 "redmine": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "4d95d9a4b155"
 },
 "restic": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "13556e84bb3b"
 },
 "robot-framework": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "94ff30668e83"
 },
 "rundeck": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "87b6cb6de50a"
 },
 "rustfs": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "80056b45af52"
 },
 "seaweedfs": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "127846215b56"
 },
 "selenium-grid": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "ab9fe74aa133"
 },
 "semgrep": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "5be18a7284a9"
 },
 "sonarqube": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "9eeabc2d5191"
 },
 "stack:ai-chat": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "c726fc08bb66"
 },
 "stack:api-mock": {
 "ok": false,
 "date": "2026-12-30",
-"detail": "モックAPI: URLError: <urlopen error [Errno 111] Connection refused>, Swagger UI: HTTP 200 | mock restarting | ng 'isPrimary') mock-1 | at createMultiProcessPrism (/usr/src/prism/packages/cli/dist/util/createServer.js:29:32) mock-1 | at runPrismAndSetupWatcher (/usr/src/prism/packages/cli/dist/util/runner.js:8:12) mock-1 | at Object.handler (/usr/src/prism/packages/cli/dist/commands/mock.js:60:52) mock-1 | at Object.runCommand (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:446:48) mock-1 | at Object.parseArgs [as _parseArgs] (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:2697:57) mock-1 | at Object.get [as argv] (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:2651:25) mock-1 | at Object.<anonymous> (/usr/src/prism/packages/cli/dist/index.js:15:26) mock-1 | at Module._compile (node:internal/modules/cjs/loader:1830:14) mock-1 | at Object..js (node:internal/modules/cjs/loader:1961:10) mock-1 | at Module.load (node:internal/modules/cjs/loader:1553:32)"
+"detail": "モックAPI: URLError: <urlopen error [Errno 111] Connection refused>, Swagger UI: HTTP 200 | mock restarting | ng 'isPrimary') mock-1 | at createMultiProcessPrism (/usr/src/prism/packages/cli/dist/util/createServer.js:29:32) mock-1 | at runPrismAndSetupWatcher (/usr/src/prism/packages/cli/dist/util/runner.js:8:12) mock-1 | at Object.handler (/usr/src/prism/packages/cli/dist/commands/mock.js:60:52) mock-1 | at Object.runCommand (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:446:48) mock-1 | at Object.parseArgs [as _parseArgs] (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:2697:57) mock-1 | at Object.get [as argv] (/usr/src/prism/packages/cli/node_modules/yargs/build/index.cjs:2651:25) mock-1 | at Object.<anonymous> (/usr/src/prism/packages/cli/dist/index.js:15:26) mock-1 | at Module._compile (node:internal/modules/cjs/loader:1830:14) mock-1 | at Object..js (node:internal/modules/cjs/loader:1961:10) mock-1 | at Module.load (node:internal/modules/cjs/loader:1553:32)",
+"hash": "fed0270d6a4f"
 },
 "stack:auth": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "53e3fb38df29"
 },
 "stack:docs": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "94264787e492"
 },
 "stack:git-server": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "98d7d25e3305"
 },
 "stack:local-dev": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "b271ce132173"
 },
 "stack:monitoring": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "d3325cc815e9"
 },
 "swagger-ui": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "0e397c421204"
 },
 "syft-grype": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "862cf20d85ac"
 },
 "temporal": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "be19a9975b01"
 },
 "toxiproxy": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "c9563c04d744"
 },
 "traefik": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "fb4532903706"
 },
 "trivy": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "b8e82d9f43ef"
 },
 "uptime-kuma": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "a27fb6804d91"
 },
 "valkey": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "35d4835251b7"
 },
 "vector": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "2a64c298165b"
 },
 "victoriametrics": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "1d254b6318b1"
 },
 "vikunja": {
 "ok": false,
 "date": "2026-12-30",
-"detail": "URLError: <urlopen error [Errno 111] Connection refused> | time=2026-12-30T17:04:33.364Z level=INFO msg=\"No config file found, using default or config from environment variables.\" time=2026-12-30T17:04:33.364Z level=ERROR msg=\"service.publicurl is required when cors.enable is true\""
+"detail": "URLError: <urlopen error [Errno 111] Connection refused> | time=2026-12-30T17:04:33.364Z level=INFO msg=\"No config file found, using default or config from environment variables.\" time=2026-12-30T17:04:33.364Z level=ERROR msg=\"service.publicurl is required when cors.enable is true\"",
+"hash": "ed5e468bcb3e"
 },
 "wiki-js": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "0dfcb36b5504"
 },
 "wiremock": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "9d63b04fef27"
 },
 "zensical": {
 "ok": true,
 "date": "2026-12-30",
-"detail": ""
+"detail": "",
+"hash": "316034695e50"
 }
 }

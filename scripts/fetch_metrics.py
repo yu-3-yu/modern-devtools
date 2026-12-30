@@ -54,6 +54,9 @@ def main():
         out = json.loads(OUT.read_text("utf-8"))["tools"]
     except (OSError, ValueError, KeyError):
         out = {}
+    ids = {t["id"] for t in tools}
+    if "LIMIT" not in os.environ:   # 掲載をやめたツールの値を残さない
+        out = {k: v for k, v in out.items() if k in ids}
     errors = []
     with cf.ThreadPoolExecutor(6) as ex:
         for id_, data, err in ex.map(fetch, tools):
