@@ -630,10 +630,10 @@
 "hash": "1d254b6318b1"
 },
 "vikunja": {
-"ok": false,
+"ok": true,
 "date": "2026-12-30",
-"hash": "7df2f972d2a8",
-"detail": "exit 125 | 7e927e761: Pulling fs layer 0efd0f646ffd: Pulling fs layer 8d321a893fee: Download complete f257e927e761: Download complete c1323105380d: Download complete 44136fa355b3: Already exists f257e927e761: Pull complete c1323105380d: Pull complete 96cb19ca6508: Download complete 0efd0f646ffd: Download complete 44136fa355b3: Already exists 92039b3e98ef: Download complete 0efd0f646ffd: Pull complete 8d321a893fee: Pull complete Digest: sha256:16a1048ae97df4a591b5f58e7481445c96a1fbc66bf63c0d76533259612f200a Status: Downloaded newer image for vikunja/vikunja:latest docker: Error response from daemon: unable to find user root: no matching entries in passwd file Run 'docker run --help' for more information"
+"hash": "466322c7c102",
+"detail": ""
 },
 "wiki-js": {
 "ok": true,
