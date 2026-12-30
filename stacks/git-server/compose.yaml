@@ -1,0 +1,42 @@
+# 小規模チームのGitサーバー: Gitea + PostgreSQL、死活監視のUptime Kuma
+# 起動: docker compose up -d    初回はブラウザの画面で管理者を作成
+name: git-server
+services:
+  gitea:
+    image: gitea/gitea:latest   # 運用時は版を固定する
+    environment:
+      GITEA__database__DB_TYPE: postgres
+      GITEA__database__HOST: db:5432
+      GITEA__database__NAME: gitea
+      GITEA__database__USER: gitea
+      GITEA__database__PASSWD: ${DB_PASSWORD:-change-me}
+      GITEA__server__ROOT_URL: http://localhost:3000/
+      GITEA__server__SSH_PORT: "2222"
+    ports:
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:2222:22"
+    volumes: ["gitea-data:/data"]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: unless-stopped
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: gitea
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me}
+      POSTGRES_DB: gitea
+    volumes: ["db-data:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gitea"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    ports: ["127.0.0.1:3001:3001"]
+    volumes: ["kuma-data:/app/data"]
+    restart: unless-stopped
+volumes:
+  gitea-data:
+  db-data:
+  kuma-data:

@@ -1,0 +1,66 @@
+name: Verify commands
+# 掲載コマンドと構成例を実際に起動し、結果を data/smoke.json に記録する
+on:
+  push:
+    paths: ["data/catalog.json", "data/stacks.json", "stacks/**", "tests/**", "scripts/smoke.py", ".github/workflows/smoke.yml"]
+  schedule:
+    - cron: "0 18 1 * *"   # 毎月1日
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: smoke-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/smoke.py tools ${{ matrix.shard }}/10
+      - uses: actions/upload-artifact@v4
+        with: {name: "tools-${{ matrix.shard }}", path: smoke-*.json}
+  stacks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        stack: [local-dev, git-server, monitoring, api-mock, docs, auth, ai-chat]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/smoke.py stack ${{ matrix.stack }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "stack-${{ matrix.stack }}", path: smoke-*.json}
+  save:
+    needs: [tools, stacks]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: results, merge-multiple: true}
+      - name: Merge and commit
+        run: |
+          python - <<'PY'
+          import glob, json
+          out = {}
+          for f in sorted(glob.glob("results/*.json")):
+              out.update(json.load(open(f, encoding="utf-8")))
+          assert out, "no results"
+          json.dump(dict(sorted(out.items())), open("data/smoke.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+          print(sum(v["ok"] for v in out.values()), "/", len(out), "passed")
+          PY
+          rm -rf results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/smoke.json
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: update verification results"
+          git pull --rebase && git push

@@ -1,0 +1,21 @@
+# 手元で完結するAIチャット: Ollama(モデル実行) + Open WebUI(画面)
+# 起動: docker compose up -d
+# モデル取得: docker compose exec ollama ollama pull <モデル名>   (一覧: https://ollama.com/library)
+# 最初に登録したユーザーが管理者になる。イメージとモデルで10GB以上の空き容量が目安。
+name: ai-chat
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes: ["ollama-data:/root/.ollama"]
+    restart: unless-stopped
+  webui:
+    image: ghcr.io/open-webui/open-webui:main
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+    ports: ["127.0.0.1:3000:8080"]
+    volumes: ["webui-data:/app/backend/data"]
+    depends_on: [ollama]
+    restart: unless-stopped
+volumes:
+  ollama-data:
+  webui-data:

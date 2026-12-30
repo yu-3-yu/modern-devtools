@@ -1,0 +1,4 @@
+sources:
+  s: {type: internal_metrics}
+sinks:
+  o: {type: console, inputs: [s], encoding: {codec: json}}

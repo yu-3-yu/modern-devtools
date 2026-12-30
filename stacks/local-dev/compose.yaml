@@ -1,0 +1,39 @@
+# ローカル開発用バックエンド一式: PostgreSQL / Adminer / Valkey / Mailpit
+# 起動: docker compose up -d    停止: docker compose down    データも削除: docker compose down -v
+name: local-dev
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devpass}
+      POSTGRES_DB: app
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["db-data:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+  adminer:
+    image: adminer:5
+    ports: ["127.0.0.1:8081:8080"]
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    depends_on:
+      db: {condition: service_healthy}
+    restart: unless-stopped
+  cache:
+    image: valkey/valkey:9
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: ["cache-data:/data"]
+    restart: unless-stopped
+  mail:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:1025:1025"   # アプリの送信先SMTP
+      - "127.0.0.1:8025:8025"   # 受信メールの確認画面
+    restart: unless-stopped
+volumes:
+  db-data:
+  cache-data:

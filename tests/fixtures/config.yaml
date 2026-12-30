@@ -1,0 +1,5 @@
+endpoints:
+  - name: self
+    url: "http://localhost:8080/health"
+    interval: 60s
+    conditions: ["[STATUS] == 200"]

@@ -1,10 +1,15 @@
 name: Update metrics
+# GitHub指標の取得と、イメージ・リンクの死活確認
 on:
+  push:
+    paths: ["data/catalog.json", "scripts/fetch_metrics.py", "scripts/check_catalog.py", ".github/workflows/metrics.yml"]
   schedule:
-    - cron: "0 3 * * 1"   # 毎週月曜 03:00 UTC
+    - cron: "0 18 * * 0"   # 毎週月曜 03:00 JST
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: metrics-${{ github.ref }}
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -18,5 +23,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add metrics.json
-          git diff --staged --quiet || git commit -m "chore: update metrics" && git push
+          git add data/metrics.json
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: update metrics"
+          git pull --rebase && git push
+      - name: Check images and links
+        run: python scripts/check_catalog.py

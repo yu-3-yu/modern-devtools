@@ -1,0 +1,40 @@
+# 設計ドキュメント環境: HedgeDoc(共同編集) + PostgreSQL / draw.io(作図) / PlantUML(テキスト作図)
+# 起動: docker compose up -d
+name: docs
+services:
+  hedgedoc:
+    image: quay.io/hedgedoc/hedgedoc:1.12.3
+    environment:
+      CMD_DB_URL: postgres://hedgedoc:${DB_PASSWORD:-change-me}@db:5432/hedgedoc
+      CMD_DOMAIN: localhost
+      CMD_PORT: "3000"
+      CMD_URL_ADDPORT: "true"
+      CMD_SESSION_SECRET: ${SESSION_SECRET:-change-me-to-a-long-random-value}
+    ports: ["127.0.0.1:3000:3000"]
+    volumes: ["uploads:/hedgedoc/public/uploads"]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: unless-stopped
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: hedgedoc
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me}
+      POSTGRES_DB: hedgedoc
+    volumes: ["db-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hedgedoc"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+  drawio:
+    image: jgraph/drawio:latest
+    ports: ["127.0.0.1:8082:8080"]
+    restart: unless-stopped
+  plantuml:
+    image: plantuml/plantuml-server:jetty
+    ports: ["127.0.0.1:8083:8080"]
+    restart: unless-stopped
+volumes:
+  uploads:
+  db-data:

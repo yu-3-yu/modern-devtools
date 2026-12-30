@@ -1,0 +1,41 @@
+# API定義からモックと仕様書を同時に用意: Prism(モック) / Swagger UI(仕様書)
+# 起動: docker compose up -d    自分の定義を使うときは下のconfigsを書き換える
+# Docker Compose 2.23.1以降が必要。
+name: api-mock
+services:
+  mock:
+    image: stoplight/prism:5
+    command: ["mock", "-h", "0.0.0.0", "/spec/openapi.yaml"]
+    configs: [{source: openapi, target: /spec/openapi.yaml}]
+    ports: ["127.0.0.1:4010:4010"]
+    restart: unless-stopped
+  docs:
+    image: swaggerapi/swagger-ui:latest
+    environment:
+      SWAGGER_JSON: /spec/openapi.yaml
+    configs: [{source: openapi, target: /spec/openapi.yaml}]
+    ports: ["127.0.0.1:8080:8080"]
+    restart: unless-stopped
+configs:
+  openapi:
+    content: |
+      openapi: 3.0.3
+      info: {title: Sample API, version: 1.0.0}
+      servers: [{url: "http://localhost:4010"}]
+      paths:
+        /users:
+          get:
+            summary: ユーザー一覧
+            responses:
+              "200":
+                description: OK
+                content:
+                  application/json:
+                    schema:
+                      type: array
+                      items:
+                        type: object
+                        required: [id, name]
+                        properties:
+                          id: {type: integer, example: 1}
+                          name: {type: string, example: 山田太郎}

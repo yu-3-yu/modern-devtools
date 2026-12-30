@@ -1,0 +1,1 @@
+{"uuid":"a","lastMigration":33,"name":"d","port":3000,"hostname":"","folders":[],"routes":[{"uuid":"b","type":"http","documentation":"","method":"get","endpoint":"","responses":[{"uuid":"c","body":"ok","latency":0,"statusCode":200,"label":"","headers":[],"default":true}],"responseMode":null}],"rootChildren":[{"type":"route","uuid":"b"}],"headers":[],"data":[],"callbacks":[]}

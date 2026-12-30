@@ -1,0 +1,9 @@
+[
+{"id":"local-dev","title":"ローカル開発環境","goal":"アプリ開発に必要なDB・キャッシュ・メール確認を一度に用意","tools":["postgres","valkey","mailpit"],"urls":[["Adminer(DB管理)","http://localhost:8081"],["Mailpit(メール確認)","http://localhost:8025"]],"mem":"約1GB"},
+{"id":"git-server","title":"チームのGitサーバー","goal":"社内にソース管理を持ち、サービスの停止にも気づけるようにする","tools":["gitea","postgres","uptime-kuma"],"urls":[["Gitea","http://localhost:3000"],["Uptime Kuma","http://localhost:3001"]],"mem":"約1GB"},
+{"id":"monitoring","title":"監視・ログ基盤","goal":"メトリクスと全コンテナのログを1つの画面で調べる","tools":["prometheus","loki","grafana-alloy","grafana"],"urls":[["Grafana","http://localhost:3000"],["Prometheus","http://localhost:9090"]],"mem":"約2GB"},
+{"id":"api-mock","title":"APIの並行開発","goal":"API定義からモックと仕様書を作り、画面側の開発を先に進める","tools":["prism","swagger-ui"],"urls":[["モックAPI","http://localhost:4010/users"],["Swagger UI","http://localhost:8080"]],"mem":"約0.5GB"},
+{"id":"docs","title":"設計ドキュメント環境","goal":"議事録の共同編集と作図を、社外サービスを使わずに行う","tools":["hedgedoc","postgres","drawio","plantuml-server"],"urls":[["HedgeDoc","http://localhost:3000"],["draw.io","http://localhost:8082"],["PlantUML","http://localhost:8083"]],"mem":"約2GB"},
+{"id":"auth","title":"認証基盤の検証","goal":"SSOやOIDC連携を手元で試し、アプリ側の実装を確認する","tools":["keycloak","postgres"],"urls":[["Keycloak","http://localhost:8080"]],"mem":"約1.5GB"},
+{"id":"ai-chat","title":"ローカルAIチャット","goal":"入力内容を外部に送らずに、手元のLLMで要約や下書きを行う","tools":["ollama","open-webui"],"urls":[["Open WebUI","http://localhost:3000"]],"mem":"8GB以上"}
+]

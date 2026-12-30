@@ -3,9 +3,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Update metrics"]
+  workflow_run:   # botのコミットではpushが発火しないため、データ更新後に配信し直す
+    workflows: ["Update metrics", "Verify commands"]
     types: [completed]
+    branches: [main]
 permissions:
   contents: read
   pages: write
@@ -21,9 +22,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: python scripts/check_catalog.py --offline
+      - run: mkdir _site && cp -r index.html assets data stacks _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
+        with: {path: _site}
       - id: deployment
         uses: actions/deploy-pages@v4
