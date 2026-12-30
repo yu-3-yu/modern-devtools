@@ -33,6 +33,7 @@ select{margin-top:10px;padding:6px 10px;border:1px solid var(--bd);border-radius
 .rate{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut)}
 .stars{color:#f59e0b;font-size:16px;letter-spacing:1px}
 .card.s5{border-color:#f59e0b}
+p.use{color:var(--fg);font-size:13.5px;margin:0}
 p.why{color:var(--fg);font-size:13px;background:rgba(245,158,11,.1);border-radius:6px;padding:4px 8px}
 details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 16px;margin-top:14px;font-size:14px}
 summary{cursor:pointer;font-weight:600}
@@ -46,6 +47,18 @@ footer{max-width:1200px;margin:auto;padding:20px;color:var(--mut);font-size:12px
   <h1>🧰 モダン開発ツール カタログ</h1>
   <p>システム開発で使えるツールを、コンテナで気軽に試せる形でまとめました。コマンドは検証用の最小構成です。本番利用時は永続化・認証・バージョン固定を行ってください。</p>
 <details>
+    <summary>🚀 迷ったらこの構成（目的別スターター）</summary>
+    <table>
+      <tr><th>目的</th><th>最初に入れる組み合わせ</th></tr>
+      <tr><td>個人/小チームの開発基盤</td><td>Gitea + Renovate + Trivy + Gitleaks + Uptime Kuma</td></tr>
+      <tr><td>品質を上げたい(テスト)</td><td>Playwright + Testcontainers + k6 + WireMock</td></tr>
+      <tr><td>ローカル開発を快適に</td><td>Dev Containers + PostgreSQL + Mailpit + LocalStack</td></tr>
+      <tr><td>監視をゼロから</td><td>Prometheus + Grafana + Loki + OpenTelemetry Collector</td></tr>
+      <tr><td>ドキュメント整備</td><td>Zensical + draw.io + Swagger UI + HedgeDoc</td></tr>
+      <tr><td>社内AI活用</td><td>Ollama + Open WebUI (+ Dify / n8n)</td></tr>
+    </table>
+  </details>
+  <details>
     <summary>📊 評価の見方 と 網羅性（開発工程ごとのカバー状況）</summary>
     <p><b>★の基準：</b>「定番度 × 導入のしやすさ × 汎用性」を私が総合評価した主観的な目安です。★5=迷ったらまずこれ / ★4=有力 / ★3=用途が合えば / ★2=ニッチ。同じ★の中は掲載順で、順位は参考値です。チームの規模・既存環境で最適解は変わります。</p>
     <table>
@@ -88,7 +101,7 @@ const TOOLS = [
 ["Harbor","ソース管理・CI/CD","脆弱性スキャン付きのプライベートコンテナレジストリ。(Compose)","https://goharbor.io/docs/","# 公式インストーラ(docker compose)を使用\ncurl -LO https://github.com/goharbor/harbor/releases/latest"],
 
 // ===== テスト自動化 =====
-["Playwright","テスト自動化","Chromium/Firefox/WebKit対応のE2Eテストフレームワーク。","https://playwright.dev/docs/docker","docker run --rm -it -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.50.0-noble npx playwright test"],
+["Playwright","テスト自動化","Chromium/Firefox/WebKit対応のE2Eテストフレームワーク。","https://playwright.dev/docs/docker","docker run --rm -it -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:<公式の最新タグ> npx playwright test"],
 ["Cypress","テスト自動化","開発者体験に優れたE2E/コンポーネントテスト。","https://docs.cypress.io/","docker run --rm -v \"$PWD\":/e2e -w /e2e cypress/included:latest"],
 ["Selenium Grid","テスト自動化","ブラウザ自動化の標準。ブラウザ入りコンテナをすぐ起動。","https://github.com/SeleniumHQ/docker-selenium","docker run -d -p 4444:4444 -p 7900:7900 --shm-size 2g selenium/standalone-chrome:latest"],
 ["Robot Framework","テスト自動化","キーワード駆動の受入テスト。非エンジニアにも読みやすい。","https://robotframework.org/","docker run --rm -v \"$PWD\":/opt/robotframework/tests ppodgorsek/robot-framework:latest"],
@@ -118,7 +131,8 @@ const TOOLS = [
 ["Wiki.js","ドキュメント・設計","美しいUIの多機能Wiki。Git同期対応。(DB必要)","https://docs.requarks.io/","docker run -d -p 3000:3000 -e DB_TYPE=sqlite -e DB_FILEPATH=/data/db.sqlite -v wikijs-data:/data ghcr.io/requarks/wiki:2"],
 ["BookStack","ドキュメント・設計","本/章/ページ構造で整理するWiki。(Compose)","https://www.bookstackapp.com/docs/","docker pull lscr.io/linuxserver/bookstack  # DBとComposeで構成"],
 ["Outline","ドキュメント・設計","Notion風のチームナレッジベース。(Compose)","https://docs.getoutline.com/","# 公式docs参照(Postgres/Redis/認証プロバイダが必要)"],
-["MkDocs Material","ドキュメント・設計","MarkdownからドキュメントサイトをビルドするDocs-as-Code定番。","https://squidfunk.github.io/mkdocs-material/","docker run --rm -it -p 8000:8000 -v \"$PWD\":/docs squidfunk/mkdocs-material"],
+["MkDocs Material","ドキュメント・設計","MarkdownからドキュメントサイトをビルドするDocs-as-Codeの定番テーマ。⚠保守モード(重大修正・セキュリティ更新は2027/5/5まで)。新規はZensical推奨。","https://squidfunk.github.io/mkdocs-material/","docker run --rm -it -p 8000:8000 -v \"$PWD\":/docs squidfunk/mkdocs-material"],
+["Zensical","ドキュメント・設計","Material for MkDocsの開発チームによる後継の静的サイトジェネレータ(MIT)。既存のMkDocs/Materialプロジェクトをほぼそのままビルド可能。","https://zensical.org/","pip install zensical && zensical new . && zensical serve   # ※コマンドは公式docsで要確認"],
 ["Docusaurus","ドキュメント・設計","React製のドキュメント/ブログサイトジェネレータ。","https://docusaurus.io/","docker run --rm -it -v \"$PWD\":/w -w /w -p 3000:3000 node:22 npx create-docusaurus@latest site classic"],
 ["Swagger UI","ドキュメント・設計","OpenAPI仕様をブラウザで閲覧・試行。","https://swagger.io/tools/swagger-ui/","docker run -p 8080:8080 -e SWAGGER_JSON=/spec/openapi.yaml -v \"$PWD\":/spec swaggerapi/swagger-ui"],
 ["draw.io (diagrams.net)","ドキュメント・設計","セルフホストできる図表作成ツール。","https://www.drawio.com/","docker run -d -p 8080:8080 jgraph/drawio"],
@@ -267,7 +281,8 @@ const RATE={
 "Wiki.js":[3,"見た目が綺麗なWiki"],
 "BookStack":[4,"非エンジニアにも分かりやすい構造のWiki"],
 "Outline":[3,"Notion風。認証基盤が必要で構築はやや手間"],
-"MkDocs Material":[5,"Docs-as-Codeの定番。GitHub Pagesとも好相性"],
+"MkDocs Material":[3,"実績は大きいが保守モード(2027/5まで)。既存利用はOK、新規はZensicalへ"],
+"Zensical":[4,"Material後継。新規のDocs-as-Codeはこちら。ただし発展途上で機能に抜けあり"],
 "Docusaurus":[4,"React系で拡張性が高いドキュメントサイト"],
 "Swagger UI":[5,"API仕様の共有に事実上の標準"],
 "draw.io (diagrams.net)":[5,"設計図作成の定番。セルフホストも簡単"],
@@ -346,6 +361,133 @@ const RATE={
 "Mattermost":[3,"社内チャット基盤をOSSで持ちたい場合"],
 "Zulip":[3,"非同期中心のチーム向け"],
 };
+const USE={
+"GitLab CE":"社内にGitHub相当+CI/CD+レジストリを1つで持ちたい。外部SaaSにコードを出せない組織向け",
+"Gitea":"自宅/チームで『とりあえず自前Git』を5分で立てたい。低スペックVPSやラズパイでも動く",
+"Forgejo":"Giteaと同じ使い心地で、特定企業に依存しない運営体制を選びたい",
+"Jenkins":"既に大量のJenkinsジョブがある、またはプラグイン頼みの特殊なビルドを回したい",
+"Woodpecker CI":"Gitea/Forgejoと組み合わせ、YAMLだけで軽量CIを作りたい",
+"Renovate":"ライブラリ更新を毎週PRで自動提案。放置による脆弱性の溜まりを防ぐ",
+"Nexus Repository":"社内専用のnpm/Maven/Dockerキャッシュ兼置き場。ビルド高速化と外部障害対策に",
+"Harbor":"社内でイメージを管理し、push時に脆弱性スキャンまで自動で行いたい",
+"Dagger":"『CIでだけ落ちる』をなくす。パイプラインを手元でもCIでも同じに動かす",
+"act":"push前にGitHub Actionsをローカルで試し、『CI待ちコミット』の連打をやめる",
+"Argo Workflows":"K8s上でデータ処理/MLのバッチを並列で回す",
+"Playwright":"ログイン〜購入など画面操作を自動テスト化。Chromium/Firefox/Safariを1つのコードで検証",
+"Cypress":"フロントの画面テストを、ブラウザで動きを見ながら書きたい",
+"Selenium Grid":"多数のブラウザ/OSで並列にテストを回す、または既存Selenium資産を動かす",
+"Robot Framework":"テスト仕様書に近い日本語/キーワードで、QA担当者も自動テストを書けるようにしたい",
+"k6":"リリース前に『何人まで耐えられるか』をCIで毎回測定。結果はGrafanaで可視化",
+"Locust":"ユーザーの複雑な振る舞いをPythonで書いて、大量アクセスを再現",
+"Apache JMeter":"過去のJMeterシナリオがある、またはGUIで負荷テストを作りたい",
+"Newman (Postman)":"Postmanで作ったAPIテストを、そのままCIで自動実行",
+"Testcontainers":"テスト実行時にだけ本物のPostgres/Kafkaを起動。モックでは拾えない不具合を事前に発見",
+"WireMock":"外部API(決済/他社連携)が未完成/不安定でも、疑似応答でテストを進める",
+"Pact Broker":"マイクロサービス間で『APIの約束』を守っているか、結合前に自動チェック",
+"Allure Report":"テスト結果を、失敗箇所・履歴・スクショ付きで関係者に見せるレポートにする",
+"Mockoon":"フロント開発者が、バックエンド完成前に画面確認用のAPIを数分で用意",
+"Appium":"iOS/Androidアプリのタップ操作などをスクリプトで自動テスト",
+"Gatling":"負荷テスト結果をきれいなHTMLレポートで出し、報告に使いたい",
+"Toxiproxy":"『DBが遅い/切れた』状態を再現し、リトライやタイムアウトが効くか確認",
+"Schemathesis":"OpenAPI定義だけで、想定外の入力による500エラーを自動で見つける",
+"SonarQube Community":"バグ・脆弱性・重複コードを検出し、基準未達のPRをマージ不可にする",
+"Trivy":"ビルドしたイメージやライブラリ、Terraformの脆弱性・設定ミスをCIで1コマンド検査",
+"Semgrep":"『この危険な書き方を禁止』という独自ルールをチームで作ってPRで自動検査",
+"Gitleaks":"APIキー/パスワードをうっかりコミットする事故を、push前に止める",
+"OWASP ZAP":"動いているWebアプリに疑似攻撃をして、XSS/設定不備などを検出",
+"Dependency-Track":"使用ライブラリ一覧(SBOM)を管理し、新たな脆弱性公開時に影響アプリを即特定",
+"Keycloak":"ログイン/SSO/多要素認証を自作せず、複数アプリ共通のIDで管理",
+"HashiCorp Vault":"DBパスワード等を一時発行・自動失効にして、漏れても被害を限定",
+"Authentik":"Keycloakより新しいUIで、SSOを社内に導入したい",
+"Hadolint":"DockerfileをPRで自動チェックして、肥大化/非推奨な書き方を直す",
+"Checkov":"Terraform/K8sの『S3が公開になっている』等の設定ミスをデプロイ前に検知",
+"Syft / Grype":"成果物のSBOMを生成し、顧客や監査から求められる部品表に対応",
+"Infisical":"チームの.envをSlack共有せず、安全に配布・ローテーション",
+"HedgeDoc":"会議中に全員でMarkdown議事録を同時編集。URLだけ共有で参加できる",
+"Wiki.js":"見た目の良い社内Wiki。Gitと同期して文書をバックアップ",
+"BookStack":"手順書/マニュアルを『本→章→ページ』で整理。非エンジニアにも分かりやすい",
+"Outline":"Notionのように手早く書けるチームのナレッジベース",
+"MkDocs Material":"READMEより立派な技術ドキュメントサイトをGit管理で作る(既存運用向け)",
+"Zensical":"新規にドキュメントサイトを作る。検索・ダークモード・多言語が最初から使える",
+"Docusaurus":"バージョン管理・多言語・ブログ付きのOSS公式サイト風ドキュメント",
+"Swagger UI":"OpenAPI定義をブラウザで閲覧し、その場でAPIを試し実行",
+"draw.io (diagrams.net)":"構成図/ER図/フロー図を社内だけで作成。Git管理できるファイル形式",
+"Excalidraw":"設計相談でさっと手書き風の図を描き、URLで共有",
+"PlantUML Server":"シーケンス図/クラス図を文章で記述。変更差分をPRでレビュー",
+"Kroki":"Mermaid/PlantUML等の図を、1つのAPIで画像化してドキュメントに埋め込み",
+"Penpot":"画面デザインとプロトタイプを、デザイナーと開発者で共有",
+"Mermaid CLI":"Markdown内の図を画像に変換し、READMEやPDF出力に使う",
+"Redmine":"チケット/ガント/工数管理を揃えた、日本の現場で馴染み深い課題管理",
+"OpenProject":"ウォーターフォール(ガント)とアジャイルを両方扱うプロジェクト管理",
+"Plane":"Jira/Linear風のモダンなUIでスプリントと課題を管理",
+"Vikunja":"個人/少人数のToDo管理をシンプルに自前で持つ",
+"Taiga":"スクラムのバックログとスプリントボードを中心に運用",
+"Grafana":"メトリクス/ログ/トレースを1つのダッシュボードに集約し、障害時の入口にする",
+"Prometheus":"CPU/リクエスト数などを収集し、閾値超過でアラート通知",
+"Loki":"コンテナログを軽量に集約し、Grafanaでメトリクスと並べて調査",
+"Jaeger":"『どのマイクロサービスで遅いのか』をリクエスト単位で追跡",
+"OpenTelemetry Collector":"アプリの計装を標準化し、監視基盤を後から差し替え可能にする",
+"Uptime Kuma":"サイト/APIの死活監視を作り、落ちたらSlack等に通知。ステータスページも公開",
+"SigNoz":"ログ/メトリクス/トレースを1製品でまとめて見たい(Datadog代替)",
+"GlitchTip":"本番で発生した例外を集約し通知。Sentryより軽い構成で運用",
+"Dozzle":"docker logsを何度も打たず、ブラウザでリアルタイムにログ確認",
+"Vector":"各サーバーのログを加工(マスキング等)して保管先へ転送",
+"Sentry (self-hosted)":"本番エラーをスタックトレース付きで通知し、リリース別の不具合を追う",
+"Grafana Alloy":"サーバーのメトリクス/ログ/トレースを集めてGrafana系へ送る",
+"code-server":"どのPCからもブラウザで同じ開発環境に入る。軽量PC/タブレットでも開発可能",
+"Backstage":"サービス一覧・オーナー・ドキュメントを1つのポータルに集約(大規模組織向け)",
+"Portainer":"Dockerコンテナの状態を画面で確認・再起動。CLIが苦手なメンバー向け",
+"Traefik":"複数コンテナへ、ドメイン別にHTTPSで自動振り分け",
+"Caddy":"数行の設定で自動HTTPS付きのWebサーバー/リバースプロキシ",
+"LocalStack":"AWS(S3/SQS/Lambda等)を手元で再現。課金なしでテスト・開発",
+"MinIO":"S3互換のストレージを手元に。ファイルアップロード機能の開発・テスト",
+"Mailpit":"開発中の送信メールを実送信せず、画面で内容を確認",
+"PostgreSQL + Adminer":"開発用DBを即起動し、ブラウザでテーブルを確認・編集",
+"Redis":"キャッシュ/セッション/キューを手元で動かす",
+"Dev Containers":"リポジトリを開くだけで同じ開発環境が起動。『私の環境では動く』を解消",
+"Dive":"Dockerイメージが大きい原因をレイヤ単位で特定し、軽量化する",
+"Lazydocker":"ターミナル上でコンテナ/ログ/リソースをキーで素早く操作",
+"Unleash":"機能を一部ユーザーだけに公開し、問題があればデプロイなしで即OFF",
+"GrowthBook":"新機能のA/Bテストを行い、効果を数値で判断",
+"OpenTofu":"インフラをコード化(Terraform互換)。ライセンスを気にせず利用",
+"Argo CD":"Gitの内容とK8sの状態を自動で一致させ、デプロイ履歴もGitに残す",
+"kind":"PC上で使い捨てのK8sクラスタを作り、マニフェストやHelmを検証",
+"k3s":"小規模サーバー/エッジで、軽量にKubernetesを運用",
+"Atlantis":"PRコメントでterraform plan/applyを実行し、変更をレビューしながら適用",
+"Ansible":"複数サーバーの設定・ソフト導入を、手順書ではなくコードで自動化",
+"Helm":"K8sのアプリ設定をテンプレート化し、環境別にまとめてデプロイ",
+"k9s":"kubectlを連打せず、Pod/ログ/シェルをキーボードで素早く操作",
+"Packer":"VM/AMIのゴールデンイメージをコードから自動生成",
+"Ollama":"社外に出せない情報を、手元PCのLLMで要約・コード補助",
+"Open WebUI":"ローカルLLM用のChatGPT風UIを社内メンバーに提供",
+"Langfuse":"LLMアプリの入出力・コスト・品質をトレースして改善",
+"Dify":"プロンプト+RAG+ワークフローで、社内向けAIアプリをノーコード寄りに作る",
+"n8n":"『Slack通知→スプレッドシート更新→メール』などの定型業務を画面で自動化",
+"Appsmith":"DB/APIにつなぐ管理画面・社内ツールを数時間で作成",
+"PocketBase":"認証付きの小さなバックエンドを、1ファイルで即用意",
+"Supabase":"DB・認証・ストレージ・APIを一式、Firebase風に手早く用意",
+"Directus":"既存DBに、非エンジニア向けの管理画面とREST/GraphQL APIを後付け",
+"Flowise":"LLMの処理フローをドラッグ&ドロップで試作",
+"Hoppscotch":"インストール不要寄りで、APIをブラウザから手早く叩く",
+"Bruno":"APIリクエスト集をGitリポジトリに入れ、コードと一緒にレビュー",
+"Prism (Stoplight)":"OpenAPI定義だけでモックAPIを起動し、フロント/バックを並行開発",
+"OpenAPI Generator":"API定義からクライアントSDK/サーバー雛形を生成し、手書きを削減",
+"Kong Gateway":"認証・レート制限・ログをAPIゲートウェイで一括適用",
+"Flyway":"DBスキーマ変更をSQLでバージョン管理し、環境間のズレを防ぐ",
+"Liquibase":"DB変更をロールバック付きで管理。複数DB製品に対応",
+"CloudBeaver":"社内メンバーがブラウザから安全にDBへ接続しSQLを実行",
+"Metabase":"エンジニア以外が、SQLなしでDBのデータをグラフ化・分析",
+"Apache Kafka":"大量イベントの履歴保存と再処理(ログ集約、ストリーム処理)",
+"RabbitMQ":"メール送信/画像変換など重い処理を、非同期ジョブとして切り出し",
+"NATS":"サービス間の軽量なリクエスト/通知のやり取り",
+"Valkey":"Redis互換のキャッシュ/キューを、ライセンス不安なく使う",
+"Meilisearch":"サイト/アプリに、誤字に強い高速な全文検索を数分で追加",
+"OpenSearch":"大量のログ/ドキュメントを検索・集計(Elasticsearch互換)",
+"Temporal":"入金待ち/承認待ちなど、数日かかる処理を失敗しても再開できるよう実装",
+"Mattermost":"社内で閉じたチャットを持ち、CI通知やボット連携(ChatOps)を行う",
+"Zulip":"トピック単位で会話を整理し、時差のあるチームでも議論を追えるようにする",
+};
+const use=t=>USE[t[0]]||"";
 const sc=t=>(RATE[t[0]]||[3,""])[0];
 const why=t=>(RATE[t[0]]||[3,""])[1];
 const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
@@ -366,13 +508,14 @@ function chips(){
 }
 function render(){
   const q=$("q").value.trim().toLowerCase();
-  let list=TOOLS.filter(t=>(cur==="すべて"||(cur===FIVE?sc(t)===5:t[1]===cur))&&(!q||(t.join(" ")+why(t)).toLowerCase().includes(q)));
+  let list=TOOLS.filter(t=>(cur==="すべて"||(cur===FIVE?sc(t)===5:t[1]===cur))&&(!q||(t.join(" ")+why(t)+use(t)).toLowerCase().includes(q)));
   if(sortMode==="rank")list=list.sort((a,b)=>sc(b)-sc(a));
   $("count").textContent=`${list.length} 件`;
   $("grid").innerHTML=list.map(t=>`<div class="card s${sc(t)}">
     <h3><a href="${esc(t[3])}" target="_blank" rel="noopener">${esc(t[0])}</a><span class="tag">${esc(t[1])}</span></h3>
     <div class="rate"><span class="stars">${stars(sc(t))}</span><span class="rk">総合 ${gRank[t[0]]}位 / ${esc(t[1])}内 ${cRank[t[0]]}位</span></div>
     <p>${esc(t[2])}</p>
+    <p class="use">🎯 <b>こんな時に：</b>${esc(use(t))}</p>
     <p class="why">💡 ${esc(why(t))}</p>
     <div class="cmd"><button data-i="${TOOLS.indexOf(t)}">コピー</button>${esc(t[4])}</div></div>`).join("");
 }
