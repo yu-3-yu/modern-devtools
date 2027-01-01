@@ -1,656 +1,656 @@
 {
 "allure-report": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "b13cc9ea9487"
+"date": "2027-01-01",
+"hash": "b13cc9ea9487",
+"detail": ""
 },
 "ansible": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "50173264400e"
+"date": "2027-01-01",
+"hash": "50173264400e",
+"detail": ""
 },
 "apache-airflow": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "bbb2b6860c7b"
+"date": "2027-01-01",
+"hash": "bbb2b6860c7b",
+"detail": ""
 },
 "apache-kafka": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "8e9eb1e4ab3d"
+"date": "2027-01-01",
+"hash": "8e9eb1e4ab3d",
+"detail": ""
 },
 "appium": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "91862246e6d9"
+"date": "2027-01-01",
+"hash": "91862246e6d9",
+"detail": ""
 },
 "appsmith": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "62c40f960fac"
+"date": "2027-01-01",
+"hash": "62c40f960fac",
+"detail": ""
 },
 "betterleaks": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "eae39832d302"
+"date": "2027-01-01",
+"hash": "eae39832d302",
+"detail": ""
 },
 "caddy": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "74fe34437093"
+"date": "2027-01-01",
+"hash": "74fe34437093",
+"detail": ""
 },
 "checkov": {
 "ok": true,
-"date": "2026-12-30",
+"date": "2027-01-01",
 "hash": "622324811746",
 "detail": ""
 },
 "clickhouse": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "fd4db4c1d086"
+"date": "2027-01-01",
+"hash": "fd4db4c1d086",
+"detail": ""
 },
 "cloudbeaver": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "91e33dd804b4"
+"date": "2027-01-01",
+"hash": "91e33dd804b4",
+"detail": ""
 },
 "code-server": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "18bab5d69dfa"
+"date": "2027-01-01",
+"hash": "18bab5d69dfa",
+"detail": ""
 },
 "dbt-core": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "7c6058fec139"
+"date": "2027-01-01",
+"hash": "7c6058fec139",
+"detail": ""
 },
 "directus": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "4351fc5f00b2"
+"date": "2027-01-01",
+"hash": "4351fc5f00b2",
+"detail": ""
 },
 "dozzle": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "ecb3e68b9754"
+"date": "2027-01-01",
+"hash": "ecb3e68b9754",
+"detail": ""
 },
 "drawio": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "159feae3053f"
+"date": "2027-01-01",
+"hash": "159feae3053f",
+"detail": ""
 },
 "elasticsearch": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "399b23dc6006"
+"date": "2027-01-01",
+"hash": "399b23dc6006",
+"detail": ""
 },
 "excalidraw": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "ae8d8783bd6e"
+"date": "2027-01-01",
+"hash": "ae8d8783bd6e",
+"detail": ""
 },
 "ferretdb": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "780ddeed1db0"
+"date": "2027-01-01",
+"hash": "780ddeed1db0",
+"detail": ""
 },
 "fluent-bit": {
 "ok": true,
-"date": "2026-12-30",
+"date": "2027-01-01",
 "hash": "6bfd6db1bc21",
 "detail": ""
 },
 "fluentd": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "01ec3836e6da"
+"date": "2027-01-01",
+"hash": "01ec3836e6da",
+"detail": ""
 },
 "forgejo": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "04da04ec8e7b"
+"date": "2027-01-01",
+"hash": "04da04ec8e7b",
+"detail": ""
 },
 "gatus": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "9b8358030478"
+"date": "2027-01-01",
+"hash": "9b8358030478",
+"detail": ""
 },
 "gitea": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "8f98622536cb"
+"date": "2027-01-01",
+"hash": "8f98622536cb",
+"detail": ""
 },
 "gitlab-ce": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "45d541858e80"
+"date": "2027-01-01",
+"hash": "45d541858e80",
+"detail": ""
 },
 "gitleaks": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "f7ccef73ffd1"
+"date": "2027-01-01",
+"hash": "f7ccef73ffd1",
+"detail": ""
 },
 "grafana": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "4a9f93ee3b87"
+"date": "2027-01-01",
+"hash": "4a9f93ee3b87",
+"detail": ""
 },
 "grafana-alloy": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "04f36bde3c45"
+"date": "2027-01-01",
+"hash": "04f36bde3c45",
+"detail": ""
 },
 "grafana-tempo": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "2b39505d349a"
+"date": "2027-01-01",
+"hash": "2b39505d349a",
+"detail": ""
 },
 "hadolint": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "25e7cbff77a0"
+"date": "2027-01-01",
+"hash": "25e7cbff77a0",
+"detail": ""
 },
 "hashicorp-vault": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "5deae3ad32a5"
+"date": "2027-01-01",
+"hash": "5deae3ad32a5",
+"detail": ""
 },
 "hedgedoc": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "19fe67a0ebc4"
+"date": "2027-01-01",
+"hash": "19fe67a0ebc4",
+"detail": ""
 },
 "hurl": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "b23eeeaad445"
+"date": "2027-01-01",
+"hash": "b23eeeaad445",
+"detail": ""
 },
 "jaeger": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "c1725740e402"
+"date": "2027-01-01",
+"hash": "c1725740e402",
+"detail": ""
 },
 "jenkins": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "12b0adb8f585"
+"date": "2027-01-01",
+"hash": "12b0adb8f585",
+"detail": ""
 },
 "k6": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "d6bf86f9b9e1"
+"date": "2027-01-01",
+"hash": "d6bf86f9b9e1",
+"detail": ""
 },
 "keycloak": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "6f9a38452750"
+"date": "2027-01-01",
+"hash": "6f9a38452750",
+"detail": ""
 },
 "kong-gateway": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "d5e5974f4e85"
+"date": "2027-01-01",
+"hash": "d5e5974f4e85",
+"detail": ""
 },
 "kroki": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "13ac518a9b70"
+"date": "2027-01-01",
+"hash": "13ac518a9b70",
+"detail": ""
 },
 "langflow": {
 "ok": true,
-"date": "2026-12-30",
+"date": "2027-01-01",
 "hash": "21229d299a13",
 "detail": ""
 },
 "locust": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "0255fa3562e5"
+"date": "2027-01-01",
+"hash": "0255fa3562e5",
+"detail": ""
 },
 "loki": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "9c9fe01c2bfb"
+"date": "2027-01-01",
+"hash": "9c9fe01c2bfb",
+"detail": ""
 },
 "mailpit": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "19b0391c04ee"
+"date": "2027-01-01",
+"hash": "19b0391c04ee",
+"detail": ""
 },
 "mariadb": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "d521d8a8af26"
+"date": "2027-01-01",
+"hash": "d521d8a8af26",
+"detail": ""
 },
 "mattermost": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "82c97a7b5e0d"
+"date": "2027-01-01",
+"hash": "82c97a7b5e0d",
+"detail": ""
 },
 "meilisearch": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "10590cc07372"
+"date": "2027-01-01",
+"hash": "10590cc07372",
+"detail": ""
 },
 "metabase": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "8db43a6bf6a5"
+"date": "2027-01-01",
+"hash": "8db43a6bf6a5",
+"detail": ""
 },
 "microcks": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "68637d481098"
+"date": "2027-01-01",
+"hash": "68637d481098",
+"detail": ""
 },
 "mkdocs-material": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "ab7769a0b41e"
+"date": "2027-01-01",
+"hash": "ab7769a0b41e",
+"detail": ""
 },
 "mockoon": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "b06ad29a94c3"
+"date": "2027-01-01",
+"hash": "b06ad29a94c3",
+"detail": ""
 },
 "mongodb": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "795cc1a7527c"
+"date": "2027-01-01",
+"hash": "795cc1a7527c",
+"detail": ""
 },
 "moto": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "79ba7dcaca3a"
+"date": "2027-01-01",
+"hash": "79ba7dcaca3a",
+"detail": ""
 },
 "mysql": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "900a476405a2"
+"date": "2027-01-01",
+"hash": "900a476405a2",
+"detail": ""
 },
 "n8n": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "ef7c894c4fe1"
+"date": "2027-01-01",
+"hash": "ef7c894c4fe1",
+"detail": ""
 },
 "nats": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "bf547450d849"
+"date": "2027-01-01",
+"hash": "bf547450d849",
+"detail": ""
 },
 "nextcloud": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "cc0cb3c38011"
+"date": "2027-01-01",
+"hash": "cc0cb3c38011",
+"detail": ""
 },
 "nexus-repository": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "ec7084e8a5f3"
+"date": "2027-01-01",
+"hash": "ec7084e8a5f3",
+"detail": ""
 },
 "nginx": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "de3d03fa710c"
+"date": "2027-01-01",
+"hash": "de3d03fa710c",
+"detail": ""
 },
 "ollama": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "7783f4645fd4"
+"date": "2027-01-01",
+"hash": "7783f4645fd4",
+"detail": ""
 },
 "opa": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "e2882881df8f"
+"date": "2027-01-01",
+"hash": "e2882881df8f",
+"detail": ""
 },
 "open-webui": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "b1c1d57db031"
+"date": "2027-01-01",
+"hash": "b1c1d57db031",
+"detail": ""
 },
 "openapi-generator": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "3166da5c6c4a"
+"date": "2027-01-01",
+"hash": "3166da5c6c4a",
+"detail": ""
 },
 "openbao": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "9878969d497a"
+"date": "2027-01-01",
+"hash": "9878969d497a",
+"detail": ""
 },
 "openproject": {
 "ok": true,
-"date": "2026-12-30",
+"date": "2027-01-01",
 "hash": "d2cab584c937",
 "detail": ""
 },
 "opensearch": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "a65ac9414946"
+"date": "2027-01-01",
+"hash": "a65ac9414946",
+"detail": ""
 },
 "opentelemetry-collector": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "423637497058"
+"date": "2027-01-01",
+"hash": "423637497058",
+"detail": ""
 },
 "opentofu": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "abdacd8cb2d3"
+"date": "2027-01-01",
+"hash": "abdacd8cb2d3",
+"detail": ""
 },
 "owasp-crs": {
 "ok": true,
-"date": "2026-12-30",
+"date": "2027-01-01",
 "hash": "95b5de2885dc",
 "detail": ""
 },
 "pact-broker": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "e34d14f25ce0"
+"date": "2027-01-01",
+"hash": "e34d14f25ce0",
+"detail": ""
 },
 "plantuml-server": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "d6af430d9b02"
+"date": "2027-01-01",
+"hash": "d6af430d9b02",
+"detail": ""
 },
 "pocketbase": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "52b840d7de90"
+"date": "2027-01-01",
+"hash": "52b840d7de90",
+"detail": ""
 },
 "portainer": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "0522fa2bec02"
+"date": "2027-01-01",
+"hash": "0522fa2bec02",
+"detail": ""
 },
 "postgres": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "a6331990066d"
+"date": "2027-01-01",
+"hash": "a6331990066d",
+"detail": ""
 },
 "prism": {
 "ok": true,
-"date": "2026-12-30",
+"date": "2027-01-01",
 "hash": "c840cdbe2905",
 "detail": ""
 },
 "prometheus": {
 "ok": true,
-"date": "2026-12-30",
+"date": "2027-01-01",
 "hash": "d4e97556b73e",
 "detail": ""
 },
 "prometheus-alertmanager": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "6c577b754b33"
+"date": "2027-01-01",
+"hash": "6c577b754b33",
+"detail": ""
 },
 "qdrant": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "bb9b4bbdf701"
+"date": "2027-01-01",
+"hash": "bb9b4bbdf701",
+"detail": ""
 },
 "rabbitmq": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "658abf4062de"
+"date": "2027-01-01",
+"hash": "658abf4062de",
+"detail": ""
 },
 "redis": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "6d5b5e8c53c6"
+"date": "2027-01-01",
+"hash": "6d5b5e8c53c6",
+"detail": ""
 },
 "redmine": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "4d95d9a4b155"
+"date": "2027-01-01",
+"hash": "4d95d9a4b155",
+"detail": ""
 },
 "restic": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "13556e84bb3b"
+"date": "2027-01-01",
+"hash": "13556e84bb3b",
+"detail": ""
 },
 "robot-framework": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "94ff30668e83"
+"date": "2027-01-01",
+"hash": "94ff30668e83",
+"detail": ""
 },
 "rundeck": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "87b6cb6de50a"
+"date": "2027-01-01",
+"hash": "87b6cb6de50a",
+"detail": ""
 },
 "rustfs": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "80056b45af52"
+"date": "2027-01-01",
+"hash": "80056b45af52",
+"detail": ""
 },
 "seaweedfs": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "127846215b56"
+"date": "2027-01-01",
+"hash": "127846215b56",
+"detail": ""
 },
 "selenium-grid": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "ab9fe74aa133"
+"date": "2027-01-01",
+"hash": "ab9fe74aa133",
+"detail": ""
 },
 "semgrep": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "5be18a7284a9"
+"date": "2027-01-01",
+"hash": "5be18a7284a9",
+"detail": ""
 },
 "sonarqube": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "9eeabc2d5191"
+"date": "2027-01-01",
+"hash": "9eeabc2d5191",
+"detail": ""
 },
 "stack:ai-chat": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "c726fc08bb66"
+"date": "2027-01-01",
+"hash": "c726fc08bb66",
+"detail": ""
 },
 "stack:api-mock": {
 "ok": true,
-"date": "2026-12-30",
+"date": "2027-01-01",
 "hash": "525fe800a57d",
 "detail": ""
 },
 "stack:auth": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "53e3fb38df29"
+"date": "2027-01-01",
+"hash": "53e3fb38df29",
+"detail": ""
 },
 "stack:docs": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "94264787e492"
+"date": "2027-01-01",
+"hash": "94264787e492",
+"detail": ""
 },
 "stack:git-server": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "98d7d25e3305"
+"date": "2027-01-01",
+"hash": "98d7d25e3305",
+"detail": ""
 },
 "stack:local-dev": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "b271ce132173"
+"date": "2027-01-01",
+"hash": "b271ce132173",
+"detail": ""
 },
 "stack:monitoring": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "d3325cc815e9"
+"date": "2027-01-01",
+"hash": "d3325cc815e9",
+"detail": ""
 },
 "swagger-ui": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "0e397c421204"
+"date": "2027-01-01",
+"hash": "0e397c421204",
+"detail": ""
 },
 "syft-grype": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "862cf20d85ac"
+"date": "2027-01-01",
+"hash": "862cf20d85ac",
+"detail": ""
 },
 "temporal": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "be19a9975b01"
+"date": "2027-01-01",
+"hash": "be19a9975b01",
+"detail": ""
 },
 "toxiproxy": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "c9563c04d744"
+"date": "2027-01-01",
+"hash": "c9563c04d744",
+"detail": ""
 },
 "traefik": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "fb4532903706"
+"date": "2027-01-01",
+"hash": "fb4532903706",
+"detail": ""
 },
 "trivy": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "b8e82d9f43ef"
+"date": "2027-01-01",
+"hash": "b8e82d9f43ef",
+"detail": ""
 },
 "uptime-kuma": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "a27fb6804d91"
+"date": "2027-01-01",
+"hash": "a27fb6804d91",
+"detail": ""
 },
 "valkey": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "35d4835251b7"
+"date": "2027-01-01",
+"hash": "35d4835251b7",
+"detail": ""
 },
 "vector": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "2a64c298165b"
+"date": "2027-01-01",
+"hash": "2a64c298165b",
+"detail": ""
 },
 "victoriametrics": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "1d254b6318b1"
+"date": "2027-01-01",
+"hash": "1d254b6318b1",
+"detail": ""
 },
 "vikunja": {
 "ok": true,
-"date": "2026-12-30",
+"date": "2027-01-01",
 "hash": "466322c7c102",
 "detail": ""
 },
 "wiki-js": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "0dfcb36b5504"
+"date": "2027-01-01",
+"hash": "0dfcb36b5504",
+"detail": ""
 },
 "wiremock": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "9d63b04fef27"
+"date": "2027-01-01",
+"hash": "9d63b04fef27",
+"detail": ""
 },
 "zensical": {
 "ok": true,
-"date": "2026-12-30",
-"detail": "",
-"hash": "316034695e50"
+"date": "2027-01-01",
+"hash": "316034695e50",
+"detail": ""
 }
 }
